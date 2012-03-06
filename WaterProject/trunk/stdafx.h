@@ -43,6 +43,8 @@ using std::allocator;
 
 //전역
 #include "InfiniteGlobal/InfiniteGlobal.h"
+//
+#include "DlgInterface/IDlgInterface.h"
 //리소스 ID
 #include "resource.h"
 

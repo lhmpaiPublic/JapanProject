@@ -90,9 +90,14 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	detectdlg=new CCardDetectDlg;
 	detectdlg->Create(hWnd);
 	dlgWater.push_back(detectdlg);
+	//
+	CPointIdentifyDlg* pointidentfidlg=NULL;
+	pointidentfidlg=new CPointIdentifyDlg;
+	pointidentfidlg->Create(hWnd);
+	dlgWater.push_back(pointidentfidlg);
 
 	//
-	dlgWater[dlgpurchase]->ShowWindow(SW_SHOW);
+	dlgWater[dlgmanuselect]->Show(SW_SHOW);
 }
 //--------------------------------------------------------------
 //|
@@ -166,19 +171,37 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	BOOL b=FALSE;
 	switch(nID)
 	{
-	case IDC_MAINDLGBUT_POINTCHECK:
+	case IDC_POINTIDENTIFYDLGBTN_BUYTHIS:
 		{
-			dlgWater[dlgpurchase]->ShowWindow(SW_SHOW);
-			dlgWater[dlgpointcheck]->ShowWindow(SW_HIDE);
+			dlgWater[dlgcarddetect]->ImageChange(CCardDetectDlg::containerprepare);
+			dlgWater[dlgcarddetect]->Show(SW_SHOW);
+			dlgWater[dlgmanuselect]->Show(SW_HIDE);
+			dlgWater[dlgpointidentify]->Show(SW_HIDE);
 		}break;
-	case IDC_MAINDLGBUT_PURCHASE:
+	case IDC_POINTIDENTIFYDLGBTN_NOTBUYCLOSE:
 		{
-			dlgWater[dlgpointcheck]->ShowWindow(SW_SHOW);
-			dlgWater[dlgpurchase]->ShowWindow(SW_HIDE);
+			dlgWater[dlgcarddetect]->Show(SW_HIDE);
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+			dlgWater[dlgpointidentify]->Show(SW_HIDE);
 		}break;
-	case IDC_CLOSE:
+	case IDC_MANUSELECTDLGBTN_POINTFINDTHIS:
 		{
-			SendMessage(hWnd, WM_CLOSE, 0, 0);
+			dlgWater[dlgcarddetect]->Show(SW_HIDE);
+			dlgWater[dlgmanuselect]->Show(SW_HIDE);
+			dlgWater[dlgpointidentify]->Show(SW_SHOW);
+		}break;
+	case IDC_MANUSELECTDLGBTN_BUYTHIS:
+		{
+			dlgWater[dlgcarddetect]->ImageChange(CCardDetectDlg::screenrightcardreader);
+			dlgWater[dlgcarddetect]->Show(SW_SHOW);
+			dlgWater[dlgmanuselect]->Show(SW_HIDE);
+			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+		}break;
+	case IDC_CARDDETECTDLGBTN_BACKGO:
+		{
+			dlgWater[dlgcarddetect]->Show(SW_HIDE);
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+			dlgWater[dlgpointidentify]->Show(SW_HIDE);
 		}break;
 	}
 	return b;

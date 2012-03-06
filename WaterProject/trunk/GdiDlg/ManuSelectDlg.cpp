@@ -10,7 +10,8 @@
 CManuSelectDlg::CManuSelectDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
-hWnd(NULL)
+hWnd(NULL),
+ShowWin(SW_HIDE)
 {
 
 }
@@ -39,18 +40,18 @@ LRESULT CManuSelectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	SetWindowPos(NULL, 0, 0, imgX, imgX, 0);
 
 	//charge
-	charge.Create(m_hWnd, CRect(39, 135, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CLOSE);
+	charge.Create(m_hWnd, CRect(39, 135, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MANUSELECTDLGBTN_POINTCHARGE);
 	charge.initRgnSuperButton(IDB_BTN_POINTCHARGE, IDB_BTNMASK_02);
 
 	//포인트 체크
-	pointcheck.Create(m_hWnd, CRect(40, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MAINDLGBUT_POINTCHECK);
+	pointcheck.Create(m_hWnd, CRect(40, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MANUSELECTDLGBTN_POINTFINDTHIS);
 	pointcheck.initRgnSuperButton(IDB_BTN_POINTFINDTHIS,IDB_BTNMASK_03);
 	//구입
-	purchase.Create(m_hWnd, CRect(419, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MAINDLGBUT_PURCHASE);
+	purchase.Create(m_hWnd, CRect(419, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MANUSELECTDLGBTN_BUYTHIS);
 	purchase.initRgnSuperButton(IDB_BTN_BUYTHIS,IDB_BTNMASK_03);
 
 	waterstate.Create(m_hWnd, CRect(453, 135, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDS_STATIC);
-	waterstate.initSuperStatic(IDB_STA_WATERSUPPLYMAKING, _T("PNG"), 2, TRUE);
+	waterstate.initSuperStatic(IDB_STA_WATERSUPPLYMAKING, _T("PNG"), 2, FALSE);
 
 	//스래드 생성
 	AniThread.Create(ThreadProcess, (LPVOID)this);
@@ -180,4 +181,35 @@ BOOL CManuSelectDlg::OnEraseBkgnd(CDCHandle dc)
 void CManuSelectDlg::OnActivate(UINT nState, BOOL bMinimized, CWindow wndOther)
 {
 
+}
+//--------------------------------------------------------------
+//|
+//|//Dlg Show
+//|
+//---------------------------------------------------------------
+void CManuSelectDlg::Show(int nCmdShow)
+{
+	if(nCmdShow==SW_SHOW && ShowWin != SW_SHOW)
+	{
+		ShowWin = SW_SHOW;
+		ShowWindow(ShowWin);
+	}
+	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
+	{
+		ShowWin = SW_HIDE;
+		ShowWindow(ShowWin);
+	}
+}
+
+//--------------------------------------------------------------
+//|
+//|//이미지 선택
+//|
+//---------------------------------------------------------------
+void CManuSelectDlg::ImageChange(int _ImageNum)
+{
+	if(_ImageNum>=0 && _ImageNum < (int)backimage.size())
+	{
+		AniSelectNum=_ImageNum;
+	}
 }

@@ -10,7 +10,8 @@
 CCardDetectDlg::CCardDetectDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
-hWnd(NULL)
+hWnd(NULL),
+ShowWin(SW_HIDE)
 {
 
 }
@@ -30,7 +31,7 @@ LRESULT CCardDetectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_SCREENRIGHTCARDREADER_01,_T("PNG"), bit);
 	backimage.push_back(bit);
 	bit=NULL;
-	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_SCREENRIGHTCARDREADER_01,_T("PNG"), bit);
+	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_CONTAINERPREPARE_01,_T("PNG"), bit);
 	backimage.push_back(bit);
 	BITMAP bitmap1;
 	::GetObject(backimage[0], sizeof(BITMAP), &bitmap1); 
@@ -38,22 +39,12 @@ LRESULT CCardDetectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	int imgY = bitmap1.bmHeight;
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
 
-	//NEXT
-	dlgnext.Create(m_hWnd, CRect(10, 150, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_DLGVIEW_NEXT);
-	dlgnext.initRgnSuperButton(IDB_BTN_ZCOM_NEXT, IDB_BTNMASK_01);
-	//B NEXT
-	close.Create(m_hWnd, CRect(410, 150, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CLOSE);
-	close.initRgnSuperButton(IDB_BTN_POINTCHARGE, IDB_BTNMASK_02);
-
-	//포인트 체크
-	pointcheck.Create(m_hWnd, CRect(10, 350, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MAINDLGBUT_POINTCHECK);
-	pointcheck.initRgnSuperButton(IDB_BTN_POINTFINDTHIS,IDB_BTNMASK_03);
-	//구입
-	purchase.Create(m_hWnd, CRect(410, 350, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MAINDLGBUT_PURCHASE);
-	purchase.initRgnSuperButton(IDB_BTN_BUYTHIS,IDB_BTNMASK_03);
+	//돌아가기
+	prereturn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CARDDETECTDLGBTN_BACKGO);
+	prereturn.initRgnSuperButton(IDB_BTN_BACKGO, IDB_BTNMASK_04);
 
 	//스래드 생성
-	AniThread.Create(ThreadProcess, (LPVOID)this);
+	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	return TRUE;
 }
@@ -73,16 +64,8 @@ LRESULT CCardDetectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 		AniThread.Release();
 	}
 	bDestoryFlag=TRUE;
-	if(pointcheck.IsWindow())
-		pointcheck.DestroyWindow();
-	if(purchase.IsWindow())
-		purchase.DestroyWindow();
-	//
-
-	if(dlgnext.IsWindow())
-		dlgnext.DestroyWindow();
-	if(close.IsWindow())
-		close.DestroyWindow();
+	if(prereturn.IsWindow())
+		prereturn.DestroyWindow();
 
 	for(int i = 0; i < (int)backimage.size(); i++)
 		backimage[i].DeleteObject();
@@ -177,10 +160,32 @@ BOOL CCardDetectDlg::OnEraseBkgnd(CDCHandle dc)
 }
 //--------------------------------------------------------------
 //|
-//|
+//|//Dlg Show
 //|
 //---------------------------------------------------------------
-void CCardDetectDlg::OnActivate(UINT nState, BOOL bMinimized, CWindow wndOther)
+void CCardDetectDlg::Show(int nCmdShow)
 {
-	
+	if(nCmdShow==SW_SHOW && ShowWin != SW_SHOW)
+	{
+		ShowWin = SW_SHOW;
+		ShowWindow(ShowWin);
+	}
+	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
+	{
+		ShowWin = SW_HIDE;
+		ShowWindow(ShowWin);
+	}
+}
+
+//--------------------------------------------------------------
+//|
+//|//이미지 선택
+//|
+//---------------------------------------------------------------
+void CCardDetectDlg::ImageChange(int _ImageNum)
+{
+	if(_ImageNum>=0 && _ImageNum < (int)backimage.size())
+	{
+		AniSelectNum=_ImageNum;
+	}
 }

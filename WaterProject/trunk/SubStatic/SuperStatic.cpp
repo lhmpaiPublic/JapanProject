@@ -364,8 +364,6 @@ BOOL CSuperStatic::DivideHbitmap(CBitmap hbit, UINT imgcount, BOOL _bXCount)
 			width=bmSize.cx;
 			Height=bmSize.cy/imgcount;
 		}
-		LONG width=bmSize.cx/BUT_MAXNUM;
-		LONG Height=bmSize.cy;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);

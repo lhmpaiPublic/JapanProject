@@ -4,8 +4,10 @@
 
 #pragma once
 
-class CCardDetectDlg : public CDialogImpl<CCardDetectDlg>, public CMessageFilter
+class CCardDetectDlg : public CDialogImpl<CCardDetectDlg>,public IMainGdiDlg, public CMessageFilter
 {
+	int ShowWin;
+	
 	//배경 이미지
 	vector<CBitmapHandle> backimage;
 	//ani image num
@@ -14,12 +16,7 @@ class CCardDetectDlg : public CDialogImpl<CCardDetectDlg>, public CMessageFilter
 	CRgnHandle m_hRgn;
 
 	//close
-	CSuperButton close;
-	//dlg next
-	CSuperButton dlgnext;
-	//
-	CSuperButton pointcheck;
-	CSuperButton purchase;
+	CSuperButton prereturn;
 	//
 	CThread AniThread;
 	//
@@ -27,6 +24,11 @@ class CCardDetectDlg : public CDialogImpl<CCardDetectDlg>, public CMessageFilter
 	//
 	HWND hWnd;
 public:
+	//이미지
+	static enum BackgrandSelect{
+		screenrightcardreader=0x00,
+		containerprepare=0x01
+	};
 	enum { IDD = IDD_CARDDETECTDLG };
 
 	BEGIN_MSG_MAP(CCardDetectDlg)
@@ -36,7 +38,6 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnCloseCmd)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MSG_WM_MOUSEMOVE(OnMouseMove)
-		MSG_WM_ACTIVATE(OnActivate)
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
@@ -92,8 +93,11 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void AnimationFunc();
-	//
-	//thread 함수
+	//--------------------------------------------------------------
+	//|
+	//|//thread 함수
+	//|
+	//---------------------------------------------------------------
 	static DWORD WINAPI ThreadProcess(LPVOID lpArg);
 	//--------------------------------------------------------------
 	//|
@@ -101,10 +105,18 @@ public:
 	//|
 	//---------------------------------------------------------------
 	BOOL OnEraseBkgnd(CDCHandle dc);
+
 	//--------------------------------------------------------------
 	//|
-	//|
+	//|//Dlg Show
 	//|
 	//---------------------------------------------------------------
-	void OnActivate(UINT nState, BOOL bMinimized, CWindow wndOther);
+	virtual void Show(int nCmdShow);
+	
+	//--------------------------------------------------------------
+	//|
+	//|//이미지 선택
+	//|
+	//---------------------------------------------------------------
+	virtual void ImageChange(int _ImageNum);
 };

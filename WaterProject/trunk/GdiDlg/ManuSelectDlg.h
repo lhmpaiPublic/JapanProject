@@ -5,8 +5,9 @@
 #pragma once
 
 
-class CManuSelectDlg : public CDialogImpl<CManuSelectDlg>, public CMessageFilter
+class CManuSelectDlg : public CDialogImpl<CManuSelectDlg>,public IMainGdiDlg, public CMessageFilter
 {
+	int ShowWin;
 	//배경 이미지
 	vector<CBitmapHandle> backimage;
 	//ani image num
@@ -108,4 +109,17 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void OnActivate(UINT nState, BOOL bMinimized, CWindow wndOther);
+	//--------------------------------------------------------------
+	//|
+	//|//Dlg Show
+	//|
+	//---------------------------------------------------------------
+	virtual void Show(int nCmdShow);
+
+	//--------------------------------------------------------------
+	//|
+	//|//이미지 선택
+	//|
+	//---------------------------------------------------------------
+	virtual void ImageChange(int _ImageNum);
 };

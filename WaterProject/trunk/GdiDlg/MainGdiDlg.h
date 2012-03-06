@@ -10,13 +10,14 @@
 class CMainGdiDlg
 {
 	static enum ButState{
-		dlgpurchase=0x00,
-		dlgpointcheck=0x01
+		dlgmanuselect=0x00,
+		dlgcarddetect=0x01,
+		dlgpointidentify=0x02
 	};
 	//劝己拳等 dlg
 	ButState dlgState;
 	//dlg 积己
-	vector<CWindow*> dlgWater;
+	vector<IMainGdiDlg*> dlgWater;
 
 	//皋葛府 DC
 	CMemDC* m_memDC;
