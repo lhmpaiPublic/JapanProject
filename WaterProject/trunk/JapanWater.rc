@@ -143,8 +143,6 @@ IDB_DLGPOP_EXPIRATIONCARD PNG                     "res\\DlgImage\\pop_expiration
 IDB_DLGPOP_MAINTENANCING PNG                     "res\\DlgImage\\pop_maintenancing.png"
 IDB_DLGPOP_NOTUSING     PNG                     "res\\DlgImage\\pop_notusing.png"
 IDB_DLGPOP_NOUSING      PNG                     "res\\DlgImage\\pop_nousing.png"
-IDB_STA_WATERMAKING     PNG                     "res\\StaticImage\\watermaking.png"
-IDB_STA_WATERSUPPLY     PNG                     "res\\StaticImage\\watersupply.png"
 IDB_STA_WATERSUPPLYMAKING PNG                     "res\\StaticImage\\watersupplymaking.png"
 
 /////////////////////////////////////////////////////////////////////////////
