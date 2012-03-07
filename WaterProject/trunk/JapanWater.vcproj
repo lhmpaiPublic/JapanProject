@@ -680,6 +680,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\GdiDlg\ContainerSetDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\GdiDlg\GdiDlg.h"
 					>
 				</File>
@@ -695,12 +699,20 @@
 					RelativePath=".\GdiDlg\PointIdentifyDlg.h"
 					>
 				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterQuantitySelectDlg.h"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="Source Files"
 				>
 				<File
 					RelativePath=".\GdiDlg\CardDetectDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ContainerSetDlg.cpp"
 					>
 				</File>
 				<File
@@ -713,6 +725,10 @@
 				</File>
 				<File
 					RelativePath=".\GdiDlg\PointIdentifyDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterQuantitySelectDlg.cpp"
 					>
 				</File>
 			</Filter>
