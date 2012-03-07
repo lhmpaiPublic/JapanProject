@@ -5,7 +5,7 @@
 #include "stdafx.h"
 #include "CardDetectDlg.h"
 
-#define THREAD_LOOPTIME 1000
+//#define THREAD_LOOPTIME 1000
 
 CCardDetectDlg::CCardDetectDlg():
 bDestoryFlag(FALSE),
@@ -59,10 +59,10 @@ LRESULT CCardDetectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-	if(AniThread.IsRunning())
-	{
-		AniThread.Release();
-	}
+// 	if(AniThread.IsRunning())
+// 	{
+// 		AniThread.Release();
+// 	}
 	bDestoryFlag=TRUE;
 	if(prereturn.IsWindow())
 		prereturn.DestroyWindow();
@@ -109,32 +109,32 @@ void CCardDetectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wnd
 //|버튼 애니메이션
 //|
 //---------------------------------------------------------------
-void CCardDetectDlg::AnimationFunc()
-{
-	if(backimage.size()>0)
-	{
-		++AniSelectNum%=backimage.size();
-		InvalidateRect(NULL);
-		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-		UpdateWindow();
-	}
-}
+// void CCardDetectDlg::AnimationFunc()
+// {
+// 	if(backimage.size()>0)
+// 	{
+// 		++AniSelectNum%=backimage.size();
+// 		InvalidateRect(NULL);
+// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+// 		UpdateWindow();
+// 	}
+// }
 
 //--------------------------------------------------------------
 //|
 //| 
 //|
 //---------------------------------------------------------------
-DWORD WINAPI CCardDetectDlg::ThreadProcess(LPVOID lpArg)
-{
-	CCardDetectDlg *Dlg = (CCardDetectDlg *)lpArg;
-	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-	{
-		Dlg->AnimationFunc();
-	}
-	Dlg->AniThread.SetCloseEvent();
-	return 0;
-}
+// DWORD WINAPI CCardDetectDlg::ThreadProcess(LPVOID lpArg)
+// {
+// 	CCardDetectDlg *Dlg = (CCardDetectDlg *)lpArg;
+// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
+// 	{
+// 		Dlg->AnimationFunc();
+// 	}
+// 	Dlg->AniThread.SetCloseEvent();
+// 	return 0;
+// }
 //--------------------------------------------------------------
 //|
 //|
@@ -188,4 +188,13 @@ void CCardDetectDlg::ImageChange(int _ImageNum)
 	{
 		AniSelectNum=_ImageNum;
 	}
+}
+//--------------------------------------------------------------
+//|
+//|//배경 애니메이션
+//|
+//---------------------------------------------------------------
+void CCardDetectDlg::DrawAnimation()
+{
+
 }

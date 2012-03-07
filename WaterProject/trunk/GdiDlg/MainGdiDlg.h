@@ -12,8 +12,11 @@ class CMainGdiDlg
 	static enum ButState{
 		dlgmanuselect=0x00,
 		dlgcarddetect=0x01,
-		dlgpointidentify=0x02
+		dlgpointidentify=0x02,
+		dlgwaterquantityselect=0x03,
+		dlgcontainerset=0x04
 	};
+	ButState ActiveDlg; 
 	//劝己拳等 dlg
 	ButState dlgState;
 	//dlg 积己

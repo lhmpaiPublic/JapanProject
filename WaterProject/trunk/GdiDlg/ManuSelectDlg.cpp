@@ -5,7 +5,7 @@
 #include "stdafx.h"
 #include "ManuSelectDlg.h"
 
-#define THREAD_LOOPTIME 1000
+//#define THREAD_LOOPTIME 1000
 
 CManuSelectDlg::CManuSelectDlg():
 bDestoryFlag(FALSE),
@@ -54,7 +54,7 @@ LRESULT CManuSelectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	waterstate.initSuperStatic(IDB_STA_WATERSUPPLYMAKING, _T("PNG"), 2, FALSE);
 
 	//스래드 생성
-	AniThread.Create(ThreadProcess, (LPVOID)this);
+	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	return TRUE;
 }
@@ -69,10 +69,10 @@ LRESULT CManuSelectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-	if(AniThread.IsRunning())
-	{
-		AniThread.Release();
-	}
+// 	if(AniThread.IsRunning())
+// 	{
+// 		AniThread.Release();
+// 	}
 	bDestoryFlag=TRUE;
 	if(pointcheck.IsWindow())
 		pointcheck.DestroyWindow();
@@ -124,32 +124,32 @@ void CManuSelectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wnd
 //|버튼 애니메이션
 //|
 //---------------------------------------------------------------
-void CManuSelectDlg::AnimationFunc()
-{
-	if(backimage.size()>0)
-	{
-		++AniSelectNum%=backimage.size();
-		InvalidateRect(NULL);
-		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-		UpdateWindow();
-	}
-}
+// void CManuSelectDlg::AnimationFunc()
+// {
+// 	if(backimage.size()>0)
+// 	{
+// 		++AniSelectNum%=backimage.size();
+// 		InvalidateRect(NULL);
+// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+// 		UpdateWindow();
+// 	}
+// }
 
 //--------------------------------------------------------------
 //|
 //| 
 //|
 //---------------------------------------------------------------
-DWORD WINAPI CManuSelectDlg::ThreadProcess(LPVOID lpArg)
-{
-	CManuSelectDlg *Dlg = (CManuSelectDlg *)lpArg;
-	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-	{
-		Dlg->AnimationFunc();
-	}
-	Dlg->AniThread.SetCloseEvent();
-	return 0;
-}
+// DWORD WINAPI CManuSelectDlg::ThreadProcess(LPVOID lpArg)
+// {
+// 	CManuSelectDlg *Dlg = (CManuSelectDlg *)lpArg;
+// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
+// 	{
+// 		Dlg->AnimationFunc();
+// 	}
+// 	Dlg->AniThread.SetCloseEvent();
+// 	return 0;
+// }
 //--------------------------------------------------------------
 //|
 //|
@@ -211,5 +211,20 @@ void CManuSelectDlg::ImageChange(int _ImageNum)
 	if(_ImageNum>=0 && _ImageNum < (int)backimage.size())
 	{
 		AniSelectNum=_ImageNum;
+	}
+}
+//--------------------------------------------------------------
+//|
+//|//배경 애니메이션
+//|
+//---------------------------------------------------------------
+void CManuSelectDlg::DrawAnimation()
+{
+	if(backimage.size()>0)
+	{
+		++AniSelectNum%=backimage.size();
+		InvalidateRect(NULL);
+		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+		UpdateWindow();
 	}
 }

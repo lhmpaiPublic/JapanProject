@@ -7,9 +7,17 @@
 #endif // _MSC_VER > 1000
 #define  WM_BUTTONLICKMSG WM_USER+10
 
+//초기 메뉴 선택 창
 #include "ManuSelectDlg.h"
+//카드 접촉 메시지 창
 #include "CardDetectDlg.h"
+//포인트확인 창
 #include "PointIdentifyDlg.h"
+//물 양 선택 창
+#include "WaterQuantitySelectDlg.h"
+//용기 세팅
+#include "ContainerSetDlg.h"
+//총괄 창
 #include "MainGdiDlg.h"
 
 #endif //__GDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

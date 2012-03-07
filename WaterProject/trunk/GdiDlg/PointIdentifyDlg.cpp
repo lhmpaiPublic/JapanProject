@@ -5,7 +5,7 @@
 #include "stdafx.h"
 #include "PointIdentifyDlg.h"
 
-#define THREAD_LOOPTIME 1000
+//#define THREAD_LOOPTIME 1000
 
 CPointIdentifyDlg::CPointIdentifyDlg():
 bDestoryFlag(FALSE),
@@ -59,10 +59,10 @@ LRESULT CPointIdentifyDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-	if(AniThread.IsRunning())
-	{
-		AniThread.Release();
-	}
+// 	if(AniThread.IsRunning())
+// 	{
+// 		AniThread.Release();
+// 	}
 	bDestoryFlag=TRUE;
 	if(buythis.IsWindow())
 		buythis.DestroyWindow();
@@ -111,32 +111,32 @@ void CPointIdentifyDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow 
 //|버튼 애니메이션
 //|
 //---------------------------------------------------------------
-void CPointIdentifyDlg::AnimationFunc()
-{
-	if(backimage.size()>0)
-	{
-		++AniSelectNum%=backimage.size();
-		InvalidateRect(NULL);
-		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-		UpdateWindow();
-	}
-}
+// void CPointIdentifyDlg::AnimationFunc()
+// {
+// 	if(backimage.size()>0)
+// 	{
+// 		++AniSelectNum%=backimage.size();
+// 		InvalidateRect(NULL);
+// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+// 		UpdateWindow();
+// 	}
+// }
 
 //--------------------------------------------------------------
 //|
 //| 
 //|
 //---------------------------------------------------------------
-DWORD WINAPI CPointIdentifyDlg::ThreadProcess(LPVOID lpArg)
-{
-	CPointIdentifyDlg *Dlg = (CPointIdentifyDlg *)lpArg;
-	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-	{
-		Dlg->AnimationFunc();
-	}
-	Dlg->AniThread.SetCloseEvent();
-	return 0;
-}
+// DWORD WINAPI CPointIdentifyDlg::ThreadProcess(LPVOID lpArg)
+// {
+// 	CPointIdentifyDlg *Dlg = (CPointIdentifyDlg *)lpArg;
+// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
+// 	{
+// 		Dlg->AnimationFunc();
+// 	}
+// 	Dlg->AniThread.SetCloseEvent();
+// 	return 0;
+// }
 //--------------------------------------------------------------
 //|
 //|
@@ -190,4 +190,13 @@ void CPointIdentifyDlg::ImageChange(int _ImageNum)
 	{
 		AniSelectNum=_ImageNum;
 	}
+}
+//--------------------------------------------------------------
+//|
+//|//배경 애니메이션
+//|
+//---------------------------------------------------------------
+void CPointIdentifyDlg::DrawAnimation()
+{
+
 }

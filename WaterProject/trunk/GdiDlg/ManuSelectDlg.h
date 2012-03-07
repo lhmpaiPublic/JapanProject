@@ -23,7 +23,7 @@ class CManuSelectDlg : public CDialogImpl<CManuSelectDlg>,public IMainGdiDlg, pu
 
 	CSuperStatic waterstate;
 	//
-	CThread AniThread;
+	//CThread AniThread;
 	//
 	BOOL bDestoryFlag;
 	//
@@ -93,10 +93,10 @@ public:
 	//|
 	//|
 	//---------------------------------------------------------------
-	void AnimationFunc();
+	//void AnimationFunc();
 	//
 	//thread 함수
-	static DWORD WINAPI ThreadProcess(LPVOID lpArg);
+	//static DWORD WINAPI ThreadProcess(LPVOID lpArg);
 	//--------------------------------------------------------------
 	//|
 	//|
@@ -122,4 +122,10 @@ public:
 	//|
 	//---------------------------------------------------------------
 	virtual void ImageChange(int _ImageNum);
+	//--------------------------------------------------------------
+	//|
+	//|//배경 애니메이션
+	//|
+	//---------------------------------------------------------------
+	virtual void DrawAnimation();
 };

@@ -95,9 +95,20 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	pointidentfidlg=new CPointIdentifyDlg;
 	pointidentfidlg->Create(hWnd);
 	dlgWater.push_back(pointidentfidlg);
+	//
+	CWaterQuantitySelectDlg* waterquantitydlg=NULL;
+	waterquantitydlg=new CWaterQuantitySelectDlg;
+	waterquantitydlg->Create(hWnd);
+	dlgWater.push_back(waterquantitydlg);
+	//
+	CContainerSetDlg* containsetdlg=NULL;
+	containsetdlg=new CContainerSetDlg;
+	containsetdlg->Create(hWnd);
+	dlgWater.push_back(containsetdlg);
 
 	//
 	dlgWater[dlgmanuselect]->Show(SW_SHOW);
+	ActiveDlg = dlgmanuselect;
 }
 //--------------------------------------------------------------
 //|
@@ -173,35 +184,86 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	{
 	case IDC_POINTIDENTIFYDLGBTN_BUYTHIS:
 		{
+			ActiveDlg = dlgcarddetect;
 			dlgWater[dlgcarddetect]->ImageChange(CCardDetectDlg::containerprepare);
 			dlgWater[dlgcarddetect]->Show(SW_SHOW);
 			dlgWater[dlgmanuselect]->Show(SW_HIDE);
 			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
+			dlgWater[dlgcontainerset]->Show(SW_HIDE);
 		}break;
 	case IDC_POINTIDENTIFYDLGBTN_NOTBUYCLOSE:
 		{
+			ActiveDlg = dlgmanuselect;
 			dlgWater[dlgcarddetect]->Show(SW_HIDE);
 			dlgWater[dlgmanuselect]->Show(SW_SHOW);
 			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
+			dlgWater[dlgcontainerset]->Show(SW_HIDE);
 		}break;
 	case IDC_MANUSELECTDLGBTN_POINTFINDTHIS:
 		{
+			ActiveDlg = dlgpointidentify;
 			dlgWater[dlgcarddetect]->Show(SW_HIDE);
 			dlgWater[dlgmanuselect]->Show(SW_HIDE);
 			dlgWater[dlgpointidentify]->Show(SW_SHOW);
+			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
+			dlgWater[dlgcontainerset]->Show(SW_HIDE);
 		}break;
 	case IDC_MANUSELECTDLGBTN_BUYTHIS:
 		{
+			ActiveDlg = dlgcarddetect;
 			dlgWater[dlgcarddetect]->ImageChange(CCardDetectDlg::screenrightcardreader);
 			dlgWater[dlgcarddetect]->Show(SW_SHOW);
 			dlgWater[dlgmanuselect]->Show(SW_HIDE);
 			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
+			dlgWater[dlgcontainerset]->Show(SW_HIDE);
 		}break;
 	case IDC_CARDDETECTDLGBTN_BACKGO:
 		{
+			ActiveDlg = dlgmanuselect;
 			dlgWater[dlgcarddetect]->Show(SW_HIDE);
 			dlgWater[dlgmanuselect]->Show(SW_SHOW);
 			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
+			dlgWater[dlgcontainerset]->Show(SW_HIDE);
+		}break;
+	case IDC_MANUSELECTDLGBTN_POINTCHARGE:
+		{
+			ActiveDlg = dlgwaterquantityselect;
+			dlgWater[dlgcarddetect]->Show(SW_HIDE);
+			dlgWater[dlgmanuselect]->Show(SW_HIDE);
+			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
+			dlgWater[dlgcontainerset]->Show(SW_HIDE);
+		}break;
+	case IDC_WATERQUANTITYSELECTDLGBTN_WATER250MLBUY:
+		{
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgcarddetect]->Show(SW_HIDE);
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
+			dlgWater[dlgcontainerset]->Show(SW_HIDE);
+		}break;
+	case IDC_WATERQUANTITYSELECTDLGBTN_WATER500MLBUY:
+		{
+			ActiveDlg = dlgcontainerset;
+			dlgWater[dlgcarddetect]->Show(SW_HIDE);
+			dlgWater[dlgmanuselect]->Show(SW_HIDE);
+			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
+			dlgWater[dlgcontainerset]->Show(SW_SHOW);
+		}break;
+	case IDC_CONTAINERSETDLGBTN_GETWATERBUTTON:
+		{
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgcarddetect]->Show(SW_HIDE);
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+			dlgWater[dlgpointidentify]->Show(SW_HIDE);
+			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
+			dlgWater[dlgcontainerset]->Show(SW_HIDE);
 		}break;
 	}
 	return b;
@@ -259,13 +321,7 @@ DWORD WINAPI CMainGdiDlg::ThreadProcess(LPVOID lpArg)
 //---------------------------------------------------------------
 void CMainGdiDlg::MainThreadFunc()
 {
-// 	if(backimage[AniSelectNum].size()>0)
-// 	{
-// 		++AniNum%=backimage[AniSelectNum].size();
-// 		InvalidateRect(hWnd, NULL, FALSE);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow(hWnd);
-// 	}
+	dlgWater[ActiveDlg]->DrawAnimation();
 }
 DWORD WINAPI CMainGdiDlg::AtypEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen)
 {
