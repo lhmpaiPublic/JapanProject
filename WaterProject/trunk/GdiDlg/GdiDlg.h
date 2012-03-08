@@ -7,10 +7,24 @@
 #endif // _MSC_VER > 1000
 #define  WM_BUTTONLICKMSG WM_USER+10
 
+//UI 호출 설정값
+static enum ButState{
+	dlgcarddetect_screenrightcardreader=0x00,
+	dlgcontainersetcarddetect_containerprepare=0x01,
+	dlgcontainerset_containerset=0x02,
+	dlgmanuselect_buttontouch=0x03,	
+	dlgpointidentify_pointfind_continuouslybuy=0x04,	
+	dlgwateroutcomplete_wateroutcomplet=0x05,
+	dlgwaterout_waterout=0x06,
+	dlgwaterquantityselect_buyquantityselect=0x07,	
+};
+
 //초기 메뉴 선택 창
 #include "ManuSelectDlg.h"
 //카드 접촉 메시지 창
 #include "CardDetectDlg.h"
+//용기 장착 후 카드 접촉
+#include "ContainerSetCardDetectDlg.h"
 //포인트확인 창
 #include "PointIdentifyDlg.h"
 //물 양 선택 창

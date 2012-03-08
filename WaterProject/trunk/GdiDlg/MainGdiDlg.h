@@ -9,24 +9,12 @@
 
 class CMainGdiDlg
 {
-	static enum ButState{
-		dlgmanuselect_buttontouch=0x00,
-		dlgwaterquantityselect_buyquantityselect=0x01,
-		dlgcarddetect_containerprepare=0x02,
-		dlgcontainerset_containerset=0x03,
-		dlgpointidentify_pointfind_continuouslybuy=0x04,		
-		dlgcarddetect_screenrightcardreader=0x05,
-		dlgwaterout_waterout=0x06,
-		dlgwateroutcomplete_wateroutcomplet=0x07
-	};
 	ButState ActiveDlg; 
 	//활성화된 dlg
 	ButState dlgState;
 	//dlg 생성
 	vector<IMainGdiDlg*> dlgWater;
 
-	//메모리 DC
-	CMemDC* m_memDC;
 	//배경 이미지
 	CBitmapHandle backimage;
 	//ani image num
@@ -34,6 +22,8 @@ class CMainGdiDlg
 	int AniNum;
 	//Rgn
 	CRgnHandle m_hRgn;
+	//close
+	CSuperButton WaterClose;
 
 	CAQdeviceCmd test;
 	//Atype Call back func

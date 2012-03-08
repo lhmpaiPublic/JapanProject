@@ -15,7 +15,7 @@ class CContainerSetDlg : public CDialogImpl<CContainerSetDlg>,public IMainGdiDlg
 	//Rgn
 	CRgnHandle m_hRgn;
 
-	//close
+	//
 	CSuperButton givewaterbtn;
 	//
 	//CThread AniThread;

@@ -30,9 +30,6 @@ LRESULT CCardDetectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	CBitmapHandle bit;
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_SCREENRIGHTCARDREADER_01,_T("PNG"), bit);
 	backimage.push_back(bit);
-	bit=NULL;
-	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_CONTAINERPREPARE_01,_T("PNG"), bit);
-	backimage.push_back(bit);
 	BITMAP bitmap1;
 	::GetObject(backimage[0], sizeof(BITMAP), &bitmap1); 
 	int imgX = bitmap1.bmWidth;
