@@ -15,9 +15,10 @@
 #define IDB_BTNMASK_06                  214
 #define IDB_BTNMASK_07                  215
 #define IDB_BTNMASK_08                  216
-#define IDB_GLGMASK_01                  217
-#define IDB_GLGMASK_02                  218
+#define IDB_DLGMASK_01                  217
+#define IDB_DLGMASK_02                  218
 #define IDB_GLGMASK_03                  219
+#define IDB_DLGMASK_03                  219
 #define IDB_BTN_BACKGO                  220
 #define IDB_BTN_BUYTHIS                 221
 #define IDB_BTN_CONTINUOUSLYBUY         222
@@ -44,7 +45,6 @@
 #define IDB_DLGPOP_NOTUSING             244
 #define IDB_DLGPOP_NOUSING              245
 #define IDB_DLGPOP_WATERCOLDING         246
-#define IDB_PNG1                        247
 #define IDB_STA_WATERSUPPLYMAKING       247
 #define IDC_LIST_DEBUGMESSAGE           1000
 #define IDC_BUTTON1                     1001

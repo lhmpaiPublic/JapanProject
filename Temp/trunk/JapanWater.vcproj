@@ -660,6 +660,22 @@
 				Name="Header Files"
 				>
 				<File
+					RelativePath=".\GdiDlg\CardDetectDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ContainerSetCardDetectDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ContainerSetDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ErrorPopDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\GdiDlg\GdiDlg.h"
 					>
 				</File>
@@ -667,12 +683,68 @@
 					RelativePath=".\GdiDlg\MainGdiDlg.h"
 					>
 				</File>
+				<File
+					RelativePath=".\GdiDlg\ManuSelectDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\PointIdentifyDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterOutCompleteDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterOutDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterQuantitySelectDlg.h"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="Source Files"
 				>
 				<File
+					RelativePath=".\GdiDlg\CardDetectDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ContainerSetCardDetectDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ContainerSetDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ErrorPopDlg.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\GdiDlg\MainGdiDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ManuSelectDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\PointIdentifyDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterOutCompleteDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterOutDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterQuantitySelectDlg.cpp"
 					>
 				</File>
 			</Filter>
@@ -1032,6 +1104,14 @@
 					>
 				</File>
 			</Filter>
+		</Filter>
+		<Filter
+			Name="DlgInterface"
+			>
+			<File
+				RelativePath=".\DlgInterface\IDlgInterface.h"
+				>
+			</File>
 		</Filter>
 	</Files>
 	<Globals>

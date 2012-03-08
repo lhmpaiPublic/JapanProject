@@ -8,6 +8,8 @@
 //User Message 정의
 //디버그 메시지 출력
 #define WM_COMMANDDEBUGSTRING WM_USER+121
+//
+#define  WM_BUTTONLICKMSG WM_USER+10
 //buffer size 크기
 #define BUFFSIZE_256 256
 #define BUFFSIZE_512 512

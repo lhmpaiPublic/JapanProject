@@ -45,7 +45,8 @@ using std::allocator;
 #include "InfiniteGlobal/InfiniteGlobal.h"
 //리소스 ID
 #include "resource.h"
-
+//
+#include "DlgInterface/IDlgInterface.h"
 //전역 API
 #include "GlobalApi/GlobalApi.h"
 //Helper Class
