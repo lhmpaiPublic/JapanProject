@@ -45,10 +45,10 @@ void CMainGdiDlg::Release()
 	//
 	if(backimage)
 		backimage.DeleteObject();
-	// 	for (int dlg = 0; dlg < (int)dlgWater.size(); dlg++)
-	// 	{
-	// 		delete dlgWater[dlg];
-	// 	}
+	for (int dlg = 0; dlg < (int)dlgWater.size(); dlg++)
+	{
+		delete dlgWater[dlg];
+	}
 }
 //--------------------------------------------------------------
 //|
