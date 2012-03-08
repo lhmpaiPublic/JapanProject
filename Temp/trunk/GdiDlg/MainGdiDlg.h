@@ -12,6 +12,10 @@ interface IImage;
 
 class CMainGdiDlg
 {
+	//dlg 积己
+	vector<IMainGdiDlg*> dlgWater;
+	//劝己拳 Dlg 历厘
+	ButState ActiveDlg; 
 	//close
 	CSuperButton WaterClose;
 	//皋葛府 DC
@@ -20,8 +24,7 @@ class CMainGdiDlg
 	CBitmapHandle backimage;
 	//Rgn
 	CRgnHandle m_hRgn;
-	//
-	CSuperButton videochange;
+
 	typedef vector<IImage*> MODEIMAGE;
 	typedef vector<CString> vecApudString;
 

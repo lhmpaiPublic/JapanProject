@@ -21,7 +21,7 @@ public:
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
-		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
+		MESSAGE_HANDLER(WM_BUTTONLICKMSG, OnButtonClickedEvent)
 		MSG_WM_ERASEBKGND(OnEraseBkgnd)
 		MSG_WM_PAINT(OnPaint)
 		REFLECT_NOTIFICATIONS()
@@ -46,7 +46,7 @@ public:
 	//======================================================//
 	//			버튼의 클릭 메시지 받는다
 	//======================================================//
-	void OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl);
+	LRESULT OnButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//======================================================//
 	//			종료 함수
 	//======================================================//

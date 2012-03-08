@@ -66,3 +66,5 @@ using std::allocator;
 #include "Serial/Serial.h"
 #include "Water/Water.h"
 #include "Nfcdevice/Nfcdevice.h"
+//
+#include "GdiDlg/GdiDlg.h"

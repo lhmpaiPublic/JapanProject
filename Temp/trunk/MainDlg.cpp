@@ -3,7 +3,6 @@
 /////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-#include "GdiDlg/GdiDlg.h"
 #include "MainDlg.h"
 
 BOOL CMainDlg::PreTranslateMessage(MSG* pMsg)
@@ -101,8 +100,9 @@ void CMainDlg::OnPaint(CDCHandle dc)
 //|
 //|
 //---------------------------------------------------------------
-void CMainDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
+LRESULT CMainDlg::OnButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
-	if(maingdi.ButtonClickedMessage(uNotifyCode,nID)==FALSE)
+	if(maingdi.ButtonClickedMessage(uMsg,wParam)==FALSE)
 		SetMsgHandled(FALSE);
+	return S_OK;
 }

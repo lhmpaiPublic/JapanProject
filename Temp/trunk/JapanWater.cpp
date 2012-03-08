@@ -2,7 +2,6 @@
 //
 
 #include "stdafx.h"
-#include "GdiDlg/GdiDlg.h"
 #include "MainDlg.h"
 
 CAppModule _Module;
