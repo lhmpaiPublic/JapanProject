@@ -12,6 +12,8 @@ interface IImage;
 
 class CMainGdiDlg
 {
+	//close
+	CSuperButton WaterClose;
 	//메모리 DC
 	CMemDC* m_memDC;
 	//배경 이미지

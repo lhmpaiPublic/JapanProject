@@ -39,18 +39,6 @@ CMainGdiDlg::~CMainGdiDlg()
 void CMainGdiDlg::Release()
 {
 	test.NFCDisConnect();
-// 	int ImgSize = modeimage.size();
-// 	for(int mgcount = 0; mgcount<ImgSize; mgcount++)
-// 	{
-// 		IImage* pImage = modeimage[mgcount];
-// 		if(pImage)
-// 		{
-// 			pImage->Release(); pImage=NULL;
-// 		}
-// 	}
-// 	maingdiEvent.SetEvent();
-// 	Sleep(10);
-// 	CloseEvent.WaitForEvent();
 
 	if(videochange.IsWindow())
 		videochange.DestroyWindow();
@@ -72,18 +60,17 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	hWnd = _hWnd;
 	//========================================
 
-	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),IDB_DLGMASK_1 ,_T("PNG"),m_hRgn);
-	SetWindowRgn(hWnd, m_hRgn, false);
+	//배경 이미지
+	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), backimage);
+	BITMAP bitmap;
+	::GetObject(backimage, sizeof(BITMAP), &bitmap); 
+	int imgX = bitmap.bmWidth;
+	int imgY = bitmap.bmHeight;
+	SetWindowPos(hWnd, NULL, 0, 0, imgX, imgX, 0);
 
-	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGIMG_BACK01,_T("PNG"), backimage);
-	BITMAP bitmap1;
-	::GetObject(backimage, sizeof(BITMAP), &bitmap1); 
-	int imgX = bitmap1.bmWidth;
-	int imgY = bitmap1.bmHeight;
-	SetWindowPos(hWnd, NULL, 50, 50, imgX, imgX, 0);
-
-	videochange.Create(hWnd, CRect(10, 50, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_NEXT);
-	videochange.initRgnSuperButton(IDB_BTNIMG_NEXT, IDB_BTNMASK_NEXT);
+	//종료
+	WaterClose.Create(hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
+	WaterClose.initRgnSuperButton(IDB_BTN_BACKGO, IDB_BTNMASK_04);
 
 	DebugDlg->Write(_T("유니코드 테스트"));
 	DebugDlg->Write(_T("English 한글"));
@@ -91,38 +78,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	BOOL b = test.initAQdeviceCmd(hWnd, _T("DualDlleMbedded.dll"));
 	test.NFCAtypeConnect(this, AtypEventMessageCall, MtypEventMessageCall, DisConnectEventMessageCall);
 
-//	CBitmap h = ::SHLoadImageFile("shin.jpg"); 
 
-// 	TCHAR szPath[MAX_PATH];
-// 	vecFileStreamString file;
-// 	CString strTemp;
-// 	if(GetModuleFileName(NULL, szPath, MAX_PATH))
-// 	{
-// 		strTemp = (LPTSTR)szPath;
-// 		int nFindcount = strTemp.ReverseFind('\\'); //뒤의 마지막 위치한 파일명까지 String 수
-// 		CString textname = strTemp.Right(strTemp.GetLength()-(nFindcount+1));
-// 		int nFindname = textname.ReverseFind('.');
-// 		textname = textname.Left(nFindname+1)+"txt";
-// 		strTemp = strTemp.Left(nFindcount+1); //왼쪽부터 짤라내기(파일 이름 제외)
-// 		_GAFILESTREAM::CreateLineReadFile(strTemp+textname, file);
-// 	}
-// 	loopcount = _wtol(file[0].GetBuffer());
-// 	int filecount=1;
-// 	int imgload = (loopcount*2)+filecount;
-//  	pImgFactory = NULL;
-//  	if(SUCCEEDED(CoCreateInstance(CLSID_ImagingFactory, NULL, CLSCTX_INPROC_SERVER,	IID_IImagingFactory, (void**)&pImgFactory)))
-//  	{
-// 		IImage* pImage = NULL;
-// 		//파일로부터 이미지 로드
-// 		for(; filecount<imgload; filecount++)
-// 		{
-// 			if(SUCCEEDED(pImgFactory->CreateImageFromFile(strTemp+file[filecount], &pImage)))
-// 			{
-// 				modeimage.push_back(pImage); pImage=NULL;
-// 			}
-// 		}
-// 		pImgFactory->Release(); pImgFactory=NULL;
-//  	}
 
 }
 //--------------------------------------------------------------
@@ -136,18 +92,20 @@ BOOL CMainGdiDlg::EraseBkgnd(CDCHandle dc)
 	{
 		m_memDC = new CMemDC(hWnd);
 	}
-	// create memory DC
-	CDC * pMemDC = new CDC;
-	pMemDC -> CreateCompatibleDC(dc.m_hDC);
-	CBitmapHandle pOldBitmap;
-	pMemDC -> SetBkColor(RGB(255,0,0));
-	SIZE bmSize;
-	backimage.GetSize(bmSize);
-	pOldBitmap = pMemDC -> SelectBitmap(backimage);
-	dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-	pMemDC -> SelectBitmap(pOldBitmap);
-	delete pMemDC;
-
+	if(backimage)
+	{
+		// create memory DC
+		CDC * pMemDC = new CDC;
+		pMemDC -> CreateCompatibleDC(dc.m_hDC);
+		CBitmapHandle pOldBitmap;
+		pMemDC -> SetBkColor(RGB(255,0,0));
+		SIZE bmSize;
+		backimage.GetSize(bmSize);
+		pOldBitmap = pMemDC -> SelectBitmap(backimage);
+		dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+		pMemDC -> SelectBitmap(pOldBitmap);
+		delete pMemDC;
+	}
 	//모두 그리고 복사한다
 	m_memDC->Paint( );
 	return FALSE;
@@ -177,24 +135,7 @@ void CMainGdiDlg::DrawPaint()
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	BOOL b=FALSE;
-// 	switch(nID)
-// 	{
-// 	case IDC_MODECHANGE:
-// 		{
-// 		}break;
-// 	case IDC_HOSPITAL_1:
-// 		{
-// 
-// 		}break;
-// 	case IDC_HOSPITAL_2:
-// 		{
-// 
-// 		}break;
-// 	case IDC_HOSPITAL_3:
-// 		{
-// 
-// 		}break;
-// 	}
+
 	return b;
 }
 //--------------------------------------------------------------

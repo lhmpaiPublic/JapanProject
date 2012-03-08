@@ -8,7 +8,7 @@
 //버튼 이미지 개수
 
 
-class CSuperStatic : public CWindowImpl<CSuperStatic, CStatic>, public COwnerDraw<CSuperStatic>,public CMessageFilter
+class CSuperStatic : public CWindowImpl<CSuperStatic, CButton>, public COwnerDraw<CSuperStatic>,public CMessageFilter
 {
 	LONG xpos;
 	LONG ypos;
@@ -23,10 +23,16 @@ class CSuperStatic : public CWindowImpl<CSuperStatic, CStatic>, public COwnerDra
 	BOOL bNeedImage;
 	int mgnum;
 	//비트맵 버튼 이미지 저장
-	VECBITHANDLE staticimage;
+	VECBITHANDLE butimage;
+	//Rgn
 	CRgnHandle m_hRgn;
+#ifndef WINCE
+	//버튼의 후버를 위한 함수
+	BOOL m_bTracking;
+	BOOL m_bHover;
+#endif //WINCE
 public:
-	DECLARE_WND_SUPERCLASS(_T("SuperStatic"), _T("STATIC"))
+	DECLARE_WND_SUPERCLASS(_T("SuperStatic"), _T("BUTTON"))
 	BEGIN_MSG_MAP_EX(CSuperStatic)
 		MSG_WM_ERASEBKGND(OnEraseBkgnd)
 		MSG_WM_CREATE(OnCreate)
@@ -42,13 +48,13 @@ public:
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 	LRESULT OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//버튼 초기화 함수
-	void initSuperStatic(UINT ImageId, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(UINT ImageId, UINT imgcount, BOOL _bXCount, BOOL bOwnerDraw=TRUE);
 #ifdef WINCE
-	void initSuperStatic(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(UINT ImageId, LPCWSTR type, UINT imgcount, BOOL _bXCount, BOOL bOwnerDraw=TRUE);
 #endif //WINCE
-	void initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw=TRUE);
-	//Rgn  초기화 함수
-	void initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(CBitmap bit, UINT imgcount, BOOL _bXCount, BOOL bOwnerDraw=TRUE);
+	//Rgn 버튼 초기화 함수
+	void initRgnSuperStatic(UINT ImageId, UINT MaskId, UINT imgcount, BOOL _bXCount, BOOL bOwnerDraw=TRUE);
 	//Owner Draw 호출 함수
 	void DrawItem(LPDRAWITEMSTRUCT lpdis);
 	//버튼 그리기;
@@ -61,20 +67,14 @@ public:
 	//버튼 생성
 	int OnCreate(LPCREATESTRUCT lpCreateStruct);
 	BOOL OnEraseBkgnd(CDCHandle dc);
+	//폰트 설정
+	void SetSuperStaticFont(LOGFONT* fontinfo=NULL,COLORREF* fontcolor=NULL);
 	//이미지 삭제
 	void StaticClear();
 	//
-	BOOL DivideHbitmap(CBitmapHandle hbit);
-	//
-	void SetChangeXPos();
-	//
-	BOOL MoveXAnimation(int& xmove);
-	//
-	void SetChangeYPos(HDWP _hdwp);
-	//
-	BOOL MoveYAnimation(HDWP _hdwp, int& ymove);
+	BOOL DivideHbitmap(CBitmap hbit, UINT imgcount, BOOL _bXCount);
 #ifdef WINCE
-	BOOL MakeResource(HMODULE hMod, UINT resId, LPCWSTR type);
+	BOOL MakeResource(HMODULE hMod, UINT resId, LPCWSTR type, UINT imgcount, BOOL _bXCount);
 #endif //WINCE
 };
 #endif// __SUPERSTATIC_B7A15A9D01DC403996FC45F7F92F52D3_H__

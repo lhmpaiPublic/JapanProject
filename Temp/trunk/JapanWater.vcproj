@@ -472,7 +472,15 @@
 				Name="DlgMask"
 				>
 				<File
-					RelativePath=".\res\DlgMask\1.png"
+					RelativePath=".\res\DlgMask\01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgMask\02.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgMask\03.png"
 					>
 				</File>
 			</Filter>
@@ -480,7 +488,39 @@
 				Name="BtnImage"
 				>
 				<File
-					RelativePath=".\res\BtnImage\1.png"
+					RelativePath=".\res\BtnImage\backgo.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnImage\buythis.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnImage\continuouslybuy.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnImage\getwaterbutton.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnImage\notbuyclose.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnImage\pointcharge.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnImage\pointfindthis.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnImage\water250mlbuy.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnImage\water500mlbuy.png"
 					>
 				</File>
 			</Filter>
@@ -488,19 +528,111 @@
 				Name="BtnMask"
 				>
 				<File
-					RelativePath=".\res\BtnMask\1.png"
+					RelativePath=".\res\BtnMask\01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnMask\02.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnMask\03.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnMask\04.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnMask\05.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnMask\06.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnMask\07.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnMask\08.png"
 					>
 				</File>
 			</Filter>
 			<Filter
-				Name="MainDlgImage"
+				Name="DlgImage"
 				>
 				<File
-					RelativePath=".\res\MainDlgImage\1.PNG"
+					RelativePath=".\res\DlgImage\back_buttontouch_01.png"
 					>
 				</File>
 				<File
-					RelativePath=".\res\MainDlgImage\back01.PNG"
+					RelativePath=".\res\DlgImage\back_buttontouch_02.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\back_buyquantityselect_01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\back_buyquantityselect_02.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\back_containerprepare_01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\back_containerset_01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\back_pointfind_continuouslybuy_01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\back_screenrightcardreader_01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\back_waterout_01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\back_waterout_complete_01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\pop_agianandinquiry.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\pop_cardnotusing.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\pop_cardpointshortage.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\pop_expirationcard.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\pop_maintenancing.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\pop_notusing.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\pop_nousing.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\DlgImage\pop_watercolding.png"
 					>
 				</File>
 			</Filter>
@@ -509,6 +641,14 @@
 				>
 				<File
 					RelativePath=".\res\cursor\hand.cur"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="StaticImage"
+				>
+				<File
+					RelativePath=".\res\StaticImage\watersupplymaking.png"
 					>
 				</File>
 			</Filter>
@@ -692,15 +832,7 @@
 					>
 				</File>
 				<File
-					RelativePath=".\SubStatic\SuperStaticAnimation.h"
-					>
-				</File>
-				<File
 					RelativePath=".\SubStatic\SuperStaticId.h"
-					>
-				</File>
-				<File
-					RelativePath=".\SubStatic\SuperTextStatic.h"
 					>
 				</File>
 			</Filter>
@@ -709,14 +841,6 @@
 				>
 				<File
 					RelativePath=".\SubStatic\SuperStatic.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\SubStatic\SuperStaticAnimation.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\SubStatic\SuperTextStatic.cpp"
 					>
 				</File>
 			</Filter>

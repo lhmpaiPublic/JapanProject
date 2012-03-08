@@ -52,21 +52,6 @@ BOOL CSuperButton::SubclassWindow(HWND hWnd)
 //---------------------------------------------------------------
 void CSuperButton::initSuperButton(UINT ImageId, BOOL bOwnerDraw)
 {
-	fontinfo.lfHeight   = 12;
-	fontinfo.lfWeight   = 0;
-	fontinfo.lfEscapement  = 0;
-	fontinfo.lfOrientation  = 0;
-	fontinfo.lfWeight   = FW_BOLD;
-	fontinfo.lfItalic   = FALSE;
-	fontinfo.lfUnderline  = FALSE;
-	fontinfo.lfStrikeOut  = FALSE;
-	fontinfo.lfCharSet   = DEFAULT_CHARSET;
-	fontinfo.lfClipPrecision = CLIP_CHARACTER_PRECIS;
-	fontinfo.lfQuality   = DEFAULT_QUALITY;
-	fontinfo.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
-	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
-	fontcolor=0;
-
 	CBitmap bit;
 	bit.LoadOEMBitmap(ImageId);
 	if(DivideHbitmap(bit))
@@ -89,21 +74,6 @@ void CSuperButton::initSuperButton(UINT ImageId, BOOL bOwnerDraw)
 //---------------------------------------------------------------
 void CSuperButton::initSuperButton(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw)
 {
-	fontinfo.lfHeight   = 12;
-	fontinfo.lfWeight   = 0;
-	fontinfo.lfEscapement  = 0;
-	fontinfo.lfOrientation  = 0;
-	fontinfo.lfWeight   = FW_BOLD;
-	fontinfo.lfItalic   = FALSE;
-	fontinfo.lfUnderline  = FALSE;
-	fontinfo.lfStrikeOut  = FALSE;
-	fontinfo.lfCharSet   = DEFAULT_CHARSET;
-	fontinfo.lfClipPrecision = CLIP_CHARACTER_PRECIS;
-	fontinfo.lfQuality   = DEFAULT_QUALITY;
-	fontinfo.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
-	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
-	fontcolor=0;
-
 	if(MakeResource(GetModuleHandle(NULL),ImageId,type))
 	{
 		bNeedImage=TRUE;
@@ -124,25 +94,6 @@ void CSuperButton::initSuperButton(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw)
 //---------------------------------------------------------------
 void CSuperButton::initSuperButton(CBitmap bit, BOOL bOwnerDraw)
 {
-	fontinfo.lfHeight   = 12;
-	fontinfo.lfWeight   = 0;
-	fontinfo.lfEscapement  = 0;
-	fontinfo.lfOrientation  = 0;
-	fontinfo.lfWeight   = FW_BOLD;
-	fontinfo.lfItalic   = FALSE;
-	fontinfo.lfUnderline  = FALSE;
-	fontinfo.lfStrikeOut  = FALSE;
-	fontinfo.lfCharSet   = DEFAULT_CHARSET;
-	//CE에서 안되는 부분이다
-#ifndef WINCE
-	fontinfo.lfOutPrecision = OUT_CHARACTER_PRECIS;
-#endif //WINCE
-	fontinfo.lfClipPrecision = CLIP_CHARACTER_PRECIS;
-	fontinfo.lfQuality   = DEFAULT_QUALITY;
-	fontinfo.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
-	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
-	fontcolor=0;
-
 	if(DivideHbitmap(bit))
 	{
 		bNeedImage=TRUE;
@@ -162,21 +113,6 @@ void CSuperButton::initSuperButton(CBitmap bit, BOOL bOwnerDraw)
 //---------------------------------------------------------------
 void CSuperButton::initRgnSuperButton(UINT ImageId, UINT MaskId, BOOL bOwnerDraw)
 {
-	fontinfo.lfHeight   = 12;
-	fontinfo.lfWeight   = 0;
-	fontinfo.lfEscapement  = 0;
-	fontinfo.lfOrientation  = 0;
-	fontinfo.lfWeight   = FW_BOLD;
-	fontinfo.lfItalic   = FALSE;
-	fontinfo.lfUnderline  = FALSE;
-	fontinfo.lfStrikeOut  = FALSE;
-	fontinfo.lfCharSet   = DEFAULT_CHARSET;
-	fontinfo.lfClipPrecision = CLIP_CHARACTER_PRECIS;
-	fontinfo.lfQuality   = DEFAULT_QUALITY;
-	fontinfo.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
-	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
-	fontcolor=0;
-
 	//Rgn 이미지 저장
 	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,_T("PNG"),m_hRgn, m_hWnd);
 	SetWindowRgn(m_hRgn, TRUE);
@@ -323,7 +259,7 @@ void CSuperButton::DrawWhiteText(CDC* pDC, SIZE bmSize)
 {
 	CString title;
 	GetWindowText( title );
-	if(title.GetLength())
+	if(title.GetLength()&&fontinfo.lfFaceName)
 	{
 		CFont font;
 		font.CreateFontIndirect(&fontinfo);
