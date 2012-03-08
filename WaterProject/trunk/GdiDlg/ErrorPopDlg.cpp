@@ -38,11 +38,11 @@ LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 	//윈도우 RGN
-	_GARgn::ImageLoadRgn(GetModuleHandle(NULL),mPopImage[listsetvalue].imgid ,_T("PNG"),m_hRgn);
+	_GARgn::ImageLoadRgn(GetModuleHandle(NULL),mPopImage[listsetvalue].rgnimgid ,_T("PNG"),m_hRgn);
 	SetWindowRgn(m_hRgn, false);
 
 	CBitmapHandle bit;
-	_GARes::ImageLoad(GetModuleHandle(NULL),mPopImage[listsetvalue].rgnimgid,_T("PNG"), bit);
+	_GARes::ImageLoad(GetModuleHandle(NULL),mPopImage[listsetvalue].imgid,_T("PNG"), bit);
 	backimage.push_back(bit);
 
 	BITMAP bitmap1;
@@ -51,6 +51,7 @@ LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 	int imgY = bitmap1.bmHeight;
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
 
+	bDestoryFlag=FALSE;
 	//스래드 생성
 	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
@@ -75,6 +76,7 @@ LRESULT CErrorPopDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 
 	for(int i = 0; i < (int)backimage.size(); i++)
 		backimage[i].DeleteObject();
+	backimage.clear();
 	if(m_hRgn)
 		m_hRgn.DeleteObject();
 
@@ -165,4 +167,14 @@ BOOL CErrorPopDlg::OnEraseBkgnd(CDCHandle dc)
 		delete pMemDC;
 	}
 	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CErrorPopDlg::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	EndDialog(0);
+	GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_MANUSELECTDLGBTN_POINTCHARGE);
 }

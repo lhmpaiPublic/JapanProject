@@ -31,6 +31,7 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnCloseCmd)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MSG_WM_MOUSEMOVE(OnMouseMove)
+		MSG_WM_LBUTTONDOWN(OnLButtonDown)
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
@@ -98,6 +99,12 @@ public:
 	//|
 	//---------------------------------------------------------------
 	BOOL OnEraseBkgnd(CDCHandle dc);
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	void OnLButtonDown(UINT nFlags, CPoint point);
 
 	//--------------------------------------------------------------
 	//|

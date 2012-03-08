@@ -151,6 +151,16 @@ BOOL CWaterOutDlg::OnEraseBkgnd(CDCHandle dc)
 }
 //--------------------------------------------------------------
 //|
+//|
+//|
+//---------------------------------------------------------------
+void CWaterOutDlg::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	if(point.x < 100 && point.y < 100)
+		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
+}
+//--------------------------------------------------------------
+//|
 //|//Dlg Show
 //|
 //---------------------------------------------------------------

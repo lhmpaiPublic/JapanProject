@@ -41,11 +41,19 @@ template< bool t_bManaged >
 class CThreadT
 {
 public:
-   HANDLE m_hThread;       // Handle to thread
-   DWORD m_dwThreadID;     // Thread ID
-   bool m_bSuspended;      // Thread currently suspended?
+   HANDLE m_hThread;		// Handle to thread
+   HANDLE m_hCloseEvent;	// 종료 이벤트
+   DWORD m_dwThreadID;		// Thread ID
+   bool m_bSuspended;		// Thread currently suspended?
+   bool m_bLoop;			// Thread Loop 플래그
+   
 
-   CThreadT(HANDLE hThread = NULL) : m_hThread(hThread), m_dwThreadID(0), m_bSuspended(false)
+   CThreadT(HANDLE hThread = NULL) : 
+   m_hThread(hThread),
+	   m_hCloseEvent(INVALID_HANDLE_VALUE),
+	   m_dwThreadID(0),
+	   m_bSuspended(false),
+	   m_bLoop(TRUE)
    {
    }
 
@@ -76,10 +84,22 @@ public:
 
    BOOL Release()
    {
-      if( m_hThread == NULL ) return TRUE;
-      if( ::CloseHandle(m_hThread) == FALSE ) return FALSE;
-      m_hThread = NULL;
-      return TRUE;
+	   if( m_hThread == NULL ) return TRUE;
+	   m_hCloseEvent = ::CreateEvent(NULL, FALSE, FALSE, NULL);
+	   m_bLoop=FALSE;
+	   if(m_hCloseEvent!= INVALID_HANDLE_VALUE)
+	   {
+		   if(!(::WaitForSingleObject(m_hCloseEvent, 500) == WAIT_OBJECT_0))
+		   {
+			   Terminate();
+		   }
+		   ::CloseHandle(m_hCloseEvent);
+	   }
+	   ::CloseHandle(m_hThread);
+	   m_hThread = NULL;
+	   m_dwThreadID=0;
+	   m_hCloseEvent= INVALID_HANDLE_VALUE;
+	   return TRUE;
    }
 
    void Attach(HANDLE hThread)
@@ -133,7 +153,7 @@ public:
 
    BOOL IsRunning() const
    {
-      if( m_hThread == NULL ) return FALSE;
+      if( m_hThread == NULL || m_bLoop==FALSE ) return FALSE;
       DWORD dwCode = 0;
       ::GetExitCodeThread(m_hThread, &dwCode);
       return dwCode == STILL_ACTIVE;
@@ -162,6 +182,11 @@ public:
       ATLASSERT(m_hThread);
       ATLASSERT(pExitCode);
       return ::GetExitCodeThread(m_hThread, pExitCode);
+   }
+   BOOL SetCloseEvent()
+   {
+		ATLASSERT(m_hCloseEvent!=INVALID_HANDLE_VALUE);
+		return ::SetEvent(m_hCloseEvent);
    }
 
 #if(WINVER >= 0x0500)

@@ -38,6 +38,7 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnCloseCmd)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MSG_WM_MOUSEMOVE(OnMouseMove)
+		MSG_WM_LBUTTONDOWN(OnLButtonDown)
 		MSG_WM_ACTIVATE(OnActivate)
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
@@ -109,6 +110,12 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void OnActivate(UINT nState, BOOL bMinimized, CWindow wndOther);
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	void OnLButtonDown(UINT nFlags, CPoint point);
 	//--------------------------------------------------------------
 	//|
 	//|//Dlg Show

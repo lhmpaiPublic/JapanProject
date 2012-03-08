@@ -16,8 +16,6 @@ class CErrorPopDlg : public CDialogImpl<CErrorPopDlg>, public CMessageFilter
 	//
 	//CThread AniThread;
 	//
-	BOOL bDestoryFlag;
-	//
 	HWND hWnd;
 	static struct ErrorImageList 
 	{
@@ -26,6 +24,8 @@ class CErrorPopDlg : public CDialogImpl<CErrorPopDlg>, public CMessageFilter
 	};
 	static ErrorImageList mPopImage[MAX_ERRORIMAGE_POPIMAGE];
 public:
+	//
+	BOOL bDestoryFlag;
 	static enum ErrorImageListSet{
 		agianandinquiry=0x00,
 		cardnotusing=0x01,
@@ -48,6 +48,7 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnCloseCmd)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MSG_WM_MOUSEMOVE(OnMouseMove)
+		MSG_WM_LBUTTONDOWN(OnLButtonDown)
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
@@ -115,5 +116,11 @@ public:
 	//|
 	//---------------------------------------------------------------
 	BOOL OnEraseBkgnd(CDCHandle dc);
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	void OnLButtonDown(UINT nFlags, CPoint point);
 
 };

@@ -7,7 +7,8 @@
 //|
 //---------------------------------------------------------------
 CEvent::CEvent(HANDLE hEvent):
-m_hEvent(INVALID_HANDLE_VALUE)
+m_hEvent(INVALID_HANDLE_VALUE),
+m_bEvent(TRUE)
 { 
 
 }
@@ -42,6 +43,8 @@ BOOL CEvent::IsOpen() const
 void CEvent::Close()
 {
 	if( m_hEvent == INVALID_HANDLE_VALUE ) return;
+	m_bEvent=FALSE;
+	::SetEvent(m_hEvent);
 	::CloseHandle(m_hEvent);
 	m_hEvent = INVALID_HANDLE_VALUE;
 }
@@ -67,7 +70,7 @@ BOOL CEvent::ResetEvent()
 
 BOOL CEvent::SetEvent()
 {
-	ATLASSERT(m_hEvent!=INVALID_HANDLE_VALUE);
+	if(m_hEvent==INVALID_HANDLE_VALUE) return FALSE;
 	return ::SetEvent(m_hEvent);
 }
 
@@ -85,7 +88,9 @@ BOOL CEvent::IsSignalled() const
 
 BOOL CEvent::WaitForEvent(DWORD dwTimeout)
 {
+	if(m_bEvent==FALSE) return FALSE;
 	ATLASSERT(m_hEvent!=INVALID_HANDLE_VALUE);
+	if(dwTimeout!=INFINITE) return ::WaitForSingleObject(m_hEvent, dwTimeout) == WAIT_TIMEOUT;
 	return ::WaitForSingleObject(m_hEvent, dwTimeout) == WAIT_OBJECT_0;
 }
 CEvent::operator HANDLE() const 

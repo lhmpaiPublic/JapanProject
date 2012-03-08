@@ -10,6 +10,7 @@
 //			버튼 ID 목록
 //======================================================//
 #define IDC_CLOSE           300
+
 #define IDC_MANUSELECTDLGBTN_POINTCHARGE 301
 #define IDC_MANUSELECTDLGBTN_POINTFINDTHIS 302
 #define IDC_MANUSELECTDLGBTN_BUYTHIS 303

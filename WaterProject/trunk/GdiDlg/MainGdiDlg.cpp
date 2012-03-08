@@ -7,8 +7,7 @@
 //|
 //---------------------------------------------------------------
 //스래드 타임아웃
-#define DETECTEVENTTIME 500
-
+#define THREAD_LOOPTIME 1000
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -45,10 +44,10 @@ void CMainGdiDlg::Release()
 	//
 	if(backimage)
 		backimage.DeleteObject();
-	for (int dlg = 0; dlg < (int)dlgWater.size(); dlg++)
-	{
-		delete dlgWater[dlg];
-	}
+// 	for (int dlg = 0; dlg < (int)dlgWater.size(); dlg++)
+// 	{
+// 		delete dlgWater[dlg];
+// 	}
 }
 //--------------------------------------------------------------
 //|
@@ -126,7 +125,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//
 	dlgWater[dlgmanuselect_buttontouch]->Show(SW_SHOW);
 	ActiveDlg = dlgmanuselect_buttontouch;
-
+	//에러창
+	dlgError = new CErrorPopDlg();
+	//
+	ThreadMakeObject();
 }
 //--------------------------------------------------------------
 //|
@@ -184,6 +186,11 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	BOOL b=FALSE;
 	switch(nID)
 	{
+	case IDC_CLOSE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ShowWindow(hWnd, SW_SHOW);
+		}break;
 	case IDC_CARDDETECTDLGBTN_BACKGO:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -208,16 +215,24 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			ActiveDlg = dlgcontainerset_containerset;
 			dlgWater[dlgcontainerset_containerset]->Show(SW_SHOW);
 		}break;
-		// 	case IDC_MANUSELECTDLGBTN_BUYTHIS:
-		// 		{
-		// 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-		// 			ActiveDlg = dlgmanuselect_buttontouch;
-		// 			dlgWater[dlgmanuselect_buttontouch]->Show(SW_SHOW);
-		// 		}break;
-	case IDC_MANUSELECTDLGBTN_POINTCHARGE:
+	case IDC_MANUSELECTDLGBTN_BUYTHIS:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ShowWindow(hWnd, SW_SHOW);
+			ActiveDlg = dlgwaterout_waterout;
+			dlgWater[dlgwaterout_waterout]->Show(SW_SHOW);
+		}break;
+	case IDC_MANUSELECTDLGBTN_POINTCHARGE:
+		{
+			static int staticimagenum = 0;
+			dlgError->init((CErrorPopDlg::ErrorImageListSet)staticimagenum++);
+			dlgError->DoModal(hWnd);
+			if(CErrorPopDlg::watercolding==staticimagenum)
+			{
+				staticimagenum=0;
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgmanuselect_buttontouch;
+				dlgWater[dlgmanuselect_buttontouch]->Show(SW_SHOW);
+			}
 		}break;
 	case IDC_POINTIDENTIFYDLGBTN_BUYTHIS:
 		{
@@ -281,8 +296,6 @@ void CMainGdiDlg::ThreadMakeObject()
 {
 	////////////////////////////////////////////////////////////////
 	// 스레드 생성
-	maingdiEvent.Create();
-	CloseEvent.Create();
 	maingdithread.Create(ThreadProcess, (LPVOID)this);
 }
 //--------------------------------------------------------------
@@ -294,6 +307,12 @@ DWORD WINAPI CMainGdiDlg::ThreadProcess(LPVOID lpArg)
 {
 	CMainGdiDlg *maingdi = (CMainGdiDlg *)lpArg;
 	maingdi->MainThreadFunc();
+	CMainGdiDlg *Dlg = (CMainGdiDlg *)lpArg;
+	while (Dlg->maingdithread.IsRunning()  && Dlg->maingdithread.WaitForThread(THREAD_LOOPTIME)==FALSE)
+	{
+		Dlg->MainThreadFunc();
+	}
+	Dlg->maingdithread.SetCloseEvent();
 	return 0;
 }
 //--------------------------------------------------------------
@@ -301,8 +320,19 @@ DWORD WINAPI CMainGdiDlg::ThreadProcess(LPVOID lpArg)
 //| 
 //|
 //---------------------------------------------------------------
+static int looptemp = 0;
 void CMainGdiDlg::MainThreadFunc()
 {
+	if(dlgWater[ActiveDlg])
+		dlgWater[ActiveDlg]->DrawAnimation();
+	looptemp++;
+	if(looptemp>5)
+	{
+		looptemp = 0;
+		if(dlgError->bDestoryFlag==FALSE)
+			dlgError->EndDialog(0);
+
+	}
 }
 DWORD WINAPI CMainGdiDlg::AtypEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen)
 {

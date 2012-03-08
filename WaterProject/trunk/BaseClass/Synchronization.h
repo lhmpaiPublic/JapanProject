@@ -14,6 +14,7 @@ class CEvent
 {
 public:
 	HANDLE m_hEvent;
+	BOOL m_bEvent;
 	CEvent(HANDLE hEvent=INVALID_HANDLE_VALUE);
 	~CEvent();
 	BOOL Create(LPCTSTR pstrName = NULL, BOOL bManualReset = FALSE, BOOL bInitialState = FALSE, LPSECURITY_ATTRIBUTES pEventAttributes = NULL);

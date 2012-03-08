@@ -12,6 +12,8 @@ interface IImage;
 
 class CMainGdiDlg
 {
+	//에러 창 UI
+	CErrorPopDlg* dlgError;
 	//dlg 생성
 	vector<IMainGdiDlg*> dlgWater;
 	//활성화 Dlg 저장
@@ -48,8 +50,6 @@ public:
 	//			스래드변수
 	//======================================================//
 	CThread  maingdithread;
-	CEvent   maingdiEvent;
-	CEvent   CloseEvent;
 	MODEIMAGE modeimage;
 	//======================================================//
 	//			스래드함수

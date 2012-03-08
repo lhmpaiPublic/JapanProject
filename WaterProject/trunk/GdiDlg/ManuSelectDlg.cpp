@@ -121,6 +121,16 @@ void CManuSelectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wnd
 }
 //--------------------------------------------------------------
 //|
+//|
+//|
+//---------------------------------------------------------------
+void CManuSelectDlg::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	if(point.x < 20 && point.y < 20)
+		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
+}
+//--------------------------------------------------------------
+//|
 //|버튼 애니메이션
 //|
 //---------------------------------------------------------------
