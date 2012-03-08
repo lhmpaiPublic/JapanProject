@@ -10,13 +10,14 @@
 class CMainGdiDlg
 {
 	static enum ButState{
-		dlgmanuselect=0x00,
-		dlgcarddetect=0x01,
-		dlgpointidentify=0x02,
-		dlgwaterquantityselect=0x03,
-		dlgcontainerset=0x04,
-		dlgwaterout=0x05,
-		dlgwateroutcomplete=0x06
+		dlgmanuselect_buttontouch=0x00,
+		dlgwaterquantityselect_buyquantityselect=0x01,
+		dlgcarddetect_containerprepare=0x02,
+		dlgcontainerset_containerset=0x03,
+		dlgpointidentify_pointfind_continuouslybuy=0x04,		
+		dlgcarddetect_screenrightcardreader=0x05,
+		dlgwaterout_waterout=0x06,
+		dlgwateroutcomplete_wateroutcomplet=0x07
 	};
 	ButState ActiveDlg; 
 	//활성화된 dlg

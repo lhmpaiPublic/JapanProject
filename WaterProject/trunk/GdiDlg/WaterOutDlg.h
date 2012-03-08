@@ -22,11 +22,6 @@ class CWaterOutDlg : public CDialogImpl<CWaterOutDlg>,public IMainGdiDlg, public
 	//
 	HWND hWnd;
 public:
-	//¿ÃπÃ¡ˆ
-	static enum BackgrandSelect{
-		screenrightcardreader=0x00,
-		containerprepare=0x01
-	};
 	enum { IDD = IDD_CARDDETECTDLG };
 
 	BEGIN_MSG_MAP(CWaterOutDlg)
@@ -109,7 +104,7 @@ public:
 	//|//Dlg Show
 	//|
 	//---------------------------------------------------------------
-	virtual void Show(int nCmdShow);
+	virtual void Show(int nCmdShow, int _startImage=0);
 	
 	//--------------------------------------------------------------
 	//|

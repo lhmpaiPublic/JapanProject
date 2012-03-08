@@ -117,8 +117,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	dlgWater.push_back(wateroutcompletdlg);
 
 	//
-	dlgWater[dlgmanuselect]->Show(SW_SHOW);
-	ActiveDlg = dlgmanuselect;
+	dlgWater[dlgmanuselect_buttontouch]->Show(SW_SHOW);
+	ActiveDlg = dlgmanuselect_buttontouch;
 }
 //--------------------------------------------------------------
 //|
@@ -181,7 +181,6 @@ void CMainGdiDlg::DrawPaint(CDCHandle dc)
 	//모두 그리고 복사한다
 	m_memDC->Paint( );
 }
-
 //--------------------------------------------------------------
 //|
 //| 버튼 클릭 이벤트 메시지
@@ -189,121 +188,63 @@ void CMainGdiDlg::DrawPaint(CDCHandle dc)
 //---------------------------------------------------------------
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
+	for (int dlgidentity = 0; dlgidentity < (int) dlgWater.size(); dlgidentity++)
+	{
+		dlgWater[dlgidentity]->Show(SW_HIDE);
+	}
 	BOOL b=FALSE;
 	switch(nID)
 	{
 	case IDC_CARDDETECTDLGBTN_BACKGO:
 		{
-			ActiveDlg = dlgmanuselect;
-			dlgWater[dlgcarddetect]->Show(SW_HIDE);
-			dlgWater[dlgmanuselect]->Show(SW_SHOW);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_HIDE);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
+			ActiveDlg = dlgwaterquantityselect_buyquantityselect;
+			dlgWater[dlgwaterquantityselect_buyquantityselect]->Show(SW_SHOW);
 		}break;
 	case IDC_CONTAINERSETDLGBTN_GETWATERBUTTON:
 		{
-			ActiveDlg = dlgcarddetect;
-			dlgWater[dlgcarddetect]->ImageChange(CCardDetectDlg::screenrightcardreader);
-			dlgWater[dlgcarddetect]->Show(SW_SHOW);
-			dlgWater[dlgmanuselect]->Show(SW_HIDE);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_HIDE);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
+			ActiveDlg = dlgcarddetect_screenrightcardreader;
+			dlgWater[dlgcarddetect_screenrightcardreader]->Show(SW_SHOW);
 		}break;
 	case IDC_MANUSELECTDLGBTN_POINTFINDTHIS:
 		{
-			ActiveDlg = dlgcontainerset;
-			dlgWater[dlgcarddetect]->Show(SW_HIDE);
-			dlgWater[dlgmanuselect]->Show(SW_HIDE);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_SHOW);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
+			ActiveDlg = dlgcontainerset_containerset;
+			dlgWater[dlgcontainerset_containerset]->Show(SW_SHOW);
 		}break;
-	case IDC_MANUSELECTDLGBTN_BUYTHIS:
-		{
-			ActiveDlg = dlgpointidentify;
-			dlgWater[dlgcarddetect]->Show(SW_HIDE);
-			dlgWater[dlgmanuselect]->Show(SW_HIDE);
-			dlgWater[dlgpointidentify]->Show(SW_SHOW);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_HIDE);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
-		}break;
-	case IDC_MANUSELECTDLGBTN_POINTCHARGE:
-		{
-			ActiveDlg = dlgcarddetect;
-			dlgWater[dlgcarddetect]->ImageChange(CCardDetectDlg::containerprepare);
-			dlgWater[dlgcarddetect]->Show(SW_SHOW);
-			dlgWater[dlgmanuselect]->Show(SW_HIDE);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_HIDE);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
-		}break;
+// 	case IDC_MANUSELECTDLGBTN_BUYTHIS:
+// 		{
+// 			ActiveDlg = dlgpointidentify;
+// 			dlgWater[dlgcarddetect]->Show(SW_SHOW);
+// 		}break;
+// 	case IDC_MANUSELECTDLGBTN_POINTCHARGE:
+// 		{
+// 			ActiveDlg = dlgcarddetect;
+// 			dlgWater[dlgcarddetect]->Show(SW_SHOW);
+// 		}break;
 	case IDC_POINTIDENTIFYDLGBTN_BUYTHIS:
 		{
-			ActiveDlg = dlgwateroutcomplete;
-			dlgWater[dlgcarddetect]->Show(SW_HIDE);
-			dlgWater[dlgmanuselect]->Show(SW_HIDE);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_HIDE);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_SHOW);
+			ActiveDlg = dlgmanuselect_buttontouch;
+			dlgWater[dlgmanuselect_buttontouch]->Show(SW_SHOW);
 		}break;
-	case IDC_POINTIDENTIFYDLGBTN_NOTBUYCLOSE:
-		{
-			ActiveDlg = dlgmanuselect;
-			dlgWater[dlgcarddetect]->Show(SW_HIDE);
-			dlgWater[dlgmanuselect]->Show(SW_SHOW);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_HIDE);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
-		}break;
+// 	case IDC_POINTIDENTIFYDLGBTN_NOTBUYCLOSE:
+// 		{
+// 			ActiveDlg = dlgmanuselect;
+// 			dlgWater[dlgcarddetect]->Show(SW_SHOW);
+// 		}break;
 	case IDC_WATEROUTCOMPLETEBTN_CONTINUOUSLYBUY:
 		{
-			ActiveDlg = dlgwaterquantityselect;
-			dlgWater[dlgcarddetect]->Show(SW_HIDE);
-			dlgWater[dlgmanuselect]->Show(SW_HIDE);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
-			dlgWater[dlgcontainerset]->Show(SW_HIDE);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
+			ActiveDlg = dlgpointidentify_pointfind_continuouslybuy;
+			dlgWater[dlgpointidentify_pointfind_continuouslybuy]->Show(SW_SHOW);
 		}break;
 	case IDC_WATERQUANTITYSELECTDLGBTN_WATER250MLBUY:
 		{
-			ActiveDlg = dlgmanuselect;
-			dlgWater[dlgcarddetect]->Show(SW_HIDE);
-			dlgWater[dlgmanuselect]->Show(SW_SHOW);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_HIDE);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
+			ActiveDlg = dlgwateroutcomplete_wateroutcomplet;
+			dlgWater[dlgwateroutcomplete_wateroutcomplet]->Show(SW_SHOW);
 		}break;
-	case IDC_WATERQUANTITYSELECTDLGBTN_WATER500MLBUY:
-		{
-			ActiveDlg = dlgcontainerset;
-			dlgWater[dlgcarddetect]->Show(SW_HIDE);
-			dlgWater[dlgmanuselect]->Show(SW_HIDE);
-			dlgWater[dlgpointidentify]->Show(SW_HIDE);
-			dlgWater[dlgwaterquantityselect]->Show(SW_HIDE);
-			dlgWater[dlgcontainerset]->Show(SW_SHOW);
-			dlgWater[dlgwaterout]->Show(SW_HIDE);
-			dlgWater[dlgwateroutcomplete]->Show(SW_HIDE);
-		}break;
+// 	case IDC_WATERQUANTITYSELECTDLGBTN_WATER500MLBUY:
+// 		{
+// 			ActiveDlg = dlgcontainerset;
+// 			dlgWater[dlgcarddetect]->Show(SW_SHOW);
+// 		}break;
 	}
 	return b;
 }

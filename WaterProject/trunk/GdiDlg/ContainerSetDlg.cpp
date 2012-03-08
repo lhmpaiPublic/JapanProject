@@ -160,17 +160,25 @@ BOOL CContainerSetDlg::OnEraseBkgnd(CDCHandle dc)
 //|//Dlg Show
 //|
 //---------------------------------------------------------------
-void CContainerSetDlg::Show(int nCmdShow)
+void CContainerSetDlg::Show(int nCmdShow, int _startImage)
 {
 	if(nCmdShow==SW_SHOW && ShowWin != SW_SHOW)
 	{
 		ShowWin = SW_SHOW;
 		ShowWindow(ShowWin);
+		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		{
+			AniSelectNum=_startImage;
+		}
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
 		ShowWin = SW_HIDE;
 		ShowWindow(ShowWin);
+		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		{
+			AniSelectNum=_startImage;
+		}
 	}
 }
 

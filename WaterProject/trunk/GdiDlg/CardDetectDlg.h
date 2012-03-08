@@ -111,7 +111,7 @@ public:
 	//|//Dlg Show
 	//|
 	//---------------------------------------------------------------
-	virtual void Show(int nCmdShow);
+	virtual void Show(int nCmdShow, int _startImage=0);
 	
 	//--------------------------------------------------------------
 	//|

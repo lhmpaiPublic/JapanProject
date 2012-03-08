@@ -21,6 +21,8 @@
 #include "WaterOutDlg.h"
 //출수 완료
 #include "WaterOutCompleteDlg.h"
+//에러 출력 pop dlg
+#include "ErrorPopDlg.h"
 //총괄 창
 #include "MainGdiDlg.h"
 

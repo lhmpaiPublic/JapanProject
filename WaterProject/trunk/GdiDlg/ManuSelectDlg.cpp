@@ -187,17 +187,25 @@ void CManuSelectDlg::OnActivate(UINT nState, BOOL bMinimized, CWindow wndOther)
 //|//Dlg Show
 //|
 //---------------------------------------------------------------
-void CManuSelectDlg::Show(int nCmdShow)
+void CManuSelectDlg::Show(int nCmdShow, int _startImage)
 {
 	if(nCmdShow==SW_SHOW && ShowWin != SW_SHOW)
 	{
 		ShowWin = SW_SHOW;
 		ShowWindow(ShowWin);
+		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		{
+			AniSelectNum=_startImage;
+		}
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
 		ShowWin = SW_HIDE;
 		ShowWindow(ShowWin);
+		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		{
+			AniSelectNum=_startImage;
+		}
 	}
 }
 
