@@ -16,7 +16,7 @@ interface IMainGdiDlg
 	//Dlg 소멸자
 	virtual ~IMainGdiDlg(){};
 	//Dlg Show
-	virtual void Show(int nCmdShow)=0;
+	virtual void Show(int nCmdShow, int _startImage=0)=0;
 	//이미지 선택
 	virtual void ImageChange(int _ImageNum)=0;
 	//배경 애니메이션

@@ -680,7 +680,15 @@
 					>
 				</File>
 				<File
+					RelativePath=".\GdiDlg\ContainerSetCardDetectDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\GdiDlg\ContainerSetDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ErrorPopDlg.h"
 					>
 				</File>
 				<File
@@ -720,7 +728,15 @@
 					>
 				</File>
 				<File
+					RelativePath=".\GdiDlg\ContainerSetCardDetectDlg.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\GdiDlg\ContainerSetDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\ErrorPopDlg.cpp"
 					>
 				</File>
 				<File
