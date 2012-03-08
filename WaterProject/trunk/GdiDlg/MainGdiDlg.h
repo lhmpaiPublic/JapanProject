@@ -14,7 +14,9 @@ class CMainGdiDlg
 		dlgcarddetect=0x01,
 		dlgpointidentify=0x02,
 		dlgwaterquantityselect=0x03,
-		dlgcontainerset=0x04
+		dlgcontainerset=0x04,
+		dlgwaterout=0x05,
+		dlgwateroutcomplete=0x06
 	};
 	ButState ActiveDlg; 
 	//활성화된 dlg

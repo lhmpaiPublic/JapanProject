@@ -17,6 +17,10 @@
 #include "WaterQuantitySelectDlg.h"
 //용기 세팅
 #include "ContainerSetDlg.h"
+//출수중
+#include "WaterOutDlg.h"
+//출수 완료
+#include "WaterOutCompleteDlg.h"
 //총괄 창
 #include "MainGdiDlg.h"
 

@@ -700,6 +700,14 @@
 					>
 				</File>
 				<File
+					RelativePath=".\GdiDlg\WaterOutCompleteDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterOutDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\GdiDlg\WaterQuantitySelectDlg.h"
 					>
 				</File>
@@ -725,6 +733,14 @@
 				</File>
 				<File
 					RelativePath=".\GdiDlg\PointIdentifyDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterOutCompleteDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterOutDlg.cpp"
 					>
 				</File>
 				<File
