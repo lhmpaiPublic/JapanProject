@@ -68,3 +68,4 @@ using std::allocator;
 #include "Nfcdevice/Nfcdevice.h"
 //
 #include "GdiDlg/GdiDlg.h"
+

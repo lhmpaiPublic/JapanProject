@@ -20,7 +20,7 @@ CErrorPopDlg::ErrorImageList CErrorPopDlg::mPopImage[MAX_ERRORIMAGE_POPIMAGE]=
 	{NULL, NULL}
 };
 CErrorPopDlg::CErrorPopDlg():
-bDestoryFlag(FALSE),
+bDestoryFlag(TRUE),
 AniSelectNum(0),
 hWnd(NULL)
 {

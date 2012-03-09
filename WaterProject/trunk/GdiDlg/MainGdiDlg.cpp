@@ -8,6 +8,7 @@
 //---------------------------------------------------------------
 //스래드 타임아웃
 #define THREAD_LOOPTIME 1000
+SharData GlobalShare;
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -129,6 +130,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	dlgError = new CErrorPopDlg();
 	//
 	ThreadMakeObject();
+
+	GlobalShare.cardpoint=_T("1000");
 }
 //--------------------------------------------------------------
 //|
@@ -325,12 +328,11 @@ void CMainGdiDlg::MainThreadFunc()
 {
 	if(dlgWater[ActiveDlg])
 		dlgWater[ActiveDlg]->DrawAnimation();
-	looptemp++;
-	if(looptemp>5)
+	looptemp--;
+	if(looptemp<= 0 && dlgError->bDestoryFlag==FALSE)
 	{
 		looptemp = 0;
-		if(dlgError->bDestoryFlag==FALSE)
-			dlgError->EndDialog(0);
+		dlgError->EndDialog(0);
 
 	}
 }

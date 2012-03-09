@@ -6,6 +6,11 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
+//전체 공용 데이터
+struct SharData{
+	CString cardpoint;
+};
+extern SharData GlobalShare;
 //--------------------------------------------------------------
 //|
 //|IOutput 인터페이스

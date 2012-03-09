@@ -23,6 +23,10 @@ class CContainerSetDlg : public CDialogImpl<CContainerSetDlg>,public IMainGdiDlg
 	BOOL bDestoryFlag;
 	//
 	HWND hWnd;
+	//폰트 설정
+	LOGFONT fontinfo;
+	//폰트 칼라
+	COLORREF fontcolor;
 public:
 	enum { IDD = IDD_MAINDLG };
 
@@ -121,4 +125,6 @@ public:
 	//|
 	//---------------------------------------------------------------
 	virtual void DrawAnimation();
+	//
+	void DrawWhiteText(CDC* pDC);
 };

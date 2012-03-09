@@ -52,6 +52,9 @@ LRESULT CDebugDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 	OutputEvent.Create();
 	
 	DebugMessage.Attach(GetDlgItem(IDC_LIST_DEBUGMESSAGE));
+
+	//
+	SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE);
 	return TRUE;
 }
 //--------------------------------------------------------------

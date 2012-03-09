@@ -40,6 +40,13 @@ LRESULT CWaterOutCompleteDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 	continuebuy.Create(m_hWnd, CRect(39, 246, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_WATEROUTCOMPLETEBTN_CONTINUOUSLYBUY);
 	continuebuy.initRgnSuperButton(IDB_BTN_CONTINUOUSLYBUY, IDB_BTNMASK_08);
 
+	memset(&fontinfo, 0, sizeof(LOGFONT));
+	fontinfo.lfHeight   = 80;
+	fontinfo.lfWeight   = 40;
+	fontinfo.lfWeight   = FW_BOLD;
+	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("MS UI Gothic"));
+	fontcolor=0;
+
 	//스래드 생성
 	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
@@ -149,6 +156,7 @@ BOOL CWaterOutCompleteDlg::OnEraseBkgnd(CDCHandle dc)
 		SIZE bmSize;
 		backimage[AniSelectNum].GetSize(bmSize);
 		pOldBitmap = pMemDC -> SelectBitmap(backimage[AniSelectNum]);
+		DrawWhiteText(pMemDC);
 		dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 		pMemDC -> SelectBitmap(pOldBitmap);
 		delete pMemDC;
@@ -202,4 +210,22 @@ void CWaterOutCompleteDlg::ImageChange(int _ImageNum)
 void CWaterOutCompleteDlg::DrawAnimation()
 {
 
+}
+//--------------------------------------------------------------
+//|
+//|텍스트 쓴다
+//|
+//---------------------------------------------------------------
+void CWaterOutCompleteDlg::DrawWhiteText(CDC* pDC)
+{
+	CFont font;
+	font.CreateFontIndirect(&fontinfo);
+	int nOldMode = pDC->SetBkMode(TRANSPARENT);
+	pDC->SetTextColor(fontcolor);
+	HFONT hOldFont  = pDC->SelectFont (font);
+	CRect textrc(123,368,310,448);
+	pDC->DrawText (GlobalShare.cardpoint, -1, textrc, DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+
+	pDC->SelectFont (hOldFont);
+	pDC->SetBkMode(nOldMode);
 }
