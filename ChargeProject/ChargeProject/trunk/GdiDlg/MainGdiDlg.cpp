@@ -82,6 +82,9 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	BOOL b = test.initAQdeviceCmd(hWnd, _T("DualDlleMbedded.dll"));
 	test.NFCAtypeConnect(this, AtypEventMessageCall, MtypEventMessageCall, DisConnectEventMessageCall);
 
+	//null dlg
+	IMainGdiDlg* _dlgnull=NULL;
+	dlgWater[dlgnull]=_dlgnull;
 
 	CCardDetectDlg* carddetectdlg=NULL;
 	carddetectdlg=new CCardDetectDlg;
@@ -149,6 +152,16 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	cancelpointidentitydlg=new CCancelPointidentityDlg;
 	cancelpointidentitydlg->Create(hWnd);
 	dlgWater[dlgcancelpointidentity]=cancelpointidentitydlg;
+	//
+	CChargeidentityCardDetectDlg* chargeidentitycarddetectdlg=NULL;
+	chargeidentitycarddetectdlg=new CChargeidentityCardDetectDlg;
+	chargeidentitycarddetectdlg->Create(hWnd);
+	dlgWater[dlgchargeidentitycarddetect]=chargeidentitycarddetectdlg;
+	//
+	CChargeCancelCompleteDlg* chargecancelcompletedlg=NULL;
+	chargecancelcompletedlg=new CChargeCancelCompleteDlg;
+	chargecancelcompletedlg->Create(hWnd);
+	dlgWater[dlgchargecancelcomplete]=chargecancelcompletedlg;
 
 	//
 	dlgWater[dlgmanuselect]->Show(SW_SHOW);
@@ -333,6 +346,14 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_ZBTN_CHARGEIDENTITYCARDDETECT_BACKGO_02:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargecancelcomplete;
+			dlgWater[dlgchargecancelcomplete]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGECANCELCOMPLETE_CANCELCOMPLETE:
+		{
+
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgnull;
 			ShowWindow(hWnd, SW_SHOW);
 		}break;
 	}

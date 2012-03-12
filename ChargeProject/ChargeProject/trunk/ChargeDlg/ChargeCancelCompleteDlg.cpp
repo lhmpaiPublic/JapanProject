@@ -37,8 +37,8 @@ LRESULT CChargeCancelCompleteDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/,
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
 
 	//취소 완료
-	cancelcomplete.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CHARGEIDENTITYCARDDETECT_BACKGO_02);
-	cancelcomplete.initRgnSuperButton(IDB_ZBTN_CANCELCOMPLETE, IDB_ZBTNMASK_03);
+	cancelcomplete.Create(m_hWnd, CRect(39, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CHARGECANCELCOMPLETE_CANCELCOMPLETE);
+	cancelcomplete.initRgnSuperButton(IDB_ZBTN_CANCELCOMPLETE, IDB_ZBTNMASK_02);
 
 	//스래드 생성
 	//AniThread.Create(ThreadProcess, (LPVOID)this);

@@ -8,21 +8,25 @@
 
 //UI 호출 설정값
 static enum DlgKind{
-	dlgcarddetect=0x00,
-	dlgcontainersetcarddetect=0x01,
-	dlgcontainerset=0x02,
-	dlgmanuselect=0x03,	
-	dlgpointidentify=0x04,	
-	dlgwateroutcomplete=0x05,
-	dlgwaterout=0x06,
-	dlgwaterquantityselect=0x07,
+	//loop null
+	dlgnull=0x00,
+	//water
+	dlgcarddetect=0x01,
+	dlgcontainersetcarddetect=0x02,
+	dlgcontainerset=0x03,
+	dlgmanuselect=0x04,	
+	dlgpointidentify=0x05,	
+	dlgwateroutcomplete=0x06,
+	dlgwaterout=0x07,
+	dlgwaterquantityselect=0x08,
 	//charge dlg
-	dlgchargeselectmenu=0x08,
-	dlgpointcheckcardcharge=0x09,
-	dlgpointcheckcarddetect=0x10,
-	dlgrollbackchargeidentity=0x11,
-	dlgcancelpointidentity=0x12,
-	dlgchargeidentitycarddetect=0x13
+	dlgchargeselectmenu=0x11,
+	dlgpointcheckcardcharge=0x12,
+	dlgpointcheckcarddetect=0x13,
+	dlgrollbackchargeidentity=0x14,
+	dlgcancelpointidentity=0x15,
+	dlgchargeidentitycarddetect=0x16,
+	dlgchargecancelcomplete=0x17
 };
 
 //초기 메뉴 선택 창
@@ -52,10 +56,13 @@ static enum DlgKind{
 #include "../ChargeDlg/PointcheckCardDetectDlg.h"
 //charge rollback 확인 , 취소
 #include "../ChargeDlg/RollbackChargeidentityDlg.h"
-//
+//charge 취소 확인 창
 #include "../ChargeDlg/CancelPointidentityDlg.h"
-//
+//charge 확인 카드 접촉
 #include "../ChargeDlg/ChargeidentityCardDetectDlg.h"
+//
+#include "../ChargeDlg/ChargeCancelCompleteDlg.h"
+//
 //총괄 창
 #include "MainGdiDlg.h"
 
