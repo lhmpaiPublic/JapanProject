@@ -37,15 +37,15 @@ LRESULT CPointcheckCardChargeDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/,
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
 
 	//top
-	topbtn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_TOP);
+	topbtn.Create(m_hWnd, CRect(590, 25, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_TOP);
 	topbtn.initRgnSuperButton(IDB_ZBTN_TOP, IDB_ZBTNMASK_04);
 
 	//돌아가기
-	prereturn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01);
+	prereturn.Create(m_hWnd, CRect(39, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01);
 	prereturn.initRgnSuperButton(IDB_ZBTN_BACKGO_01, IDB_ZBTNMASK_02);
 
 	//카드 충전
-	cardcharge.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_CARDCHARGE);
+	cardcharge.Create(m_hWnd, CRect(421, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_CARDCHARGE);
 	cardcharge.initRgnSuperButton(IDB_ZBTN_CARDCHARGE, IDB_ZBTNMASK_02);
 
 	//스래드 생성
