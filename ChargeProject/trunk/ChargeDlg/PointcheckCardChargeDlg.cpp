@@ -37,16 +37,16 @@ LRESULT CPointcheckCardChargeDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/,
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
 
 	//top
-	prereturn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_TOP);
-	prereturn.initRgnSuperButton(IDB_ZBTN_TOP, IDB_ZBTNMASK_04);
+	topbtn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_TOP);
+	topbtn.initRgnSuperButton(IDB_ZBTN_TOP, IDB_ZBTNMASK_04);
 
 	//돌아가기
 	prereturn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01);
 	prereturn.initRgnSuperButton(IDB_ZBTN_BACKGO_01, IDB_ZBTNMASK_02);
 
 	//카드 충전
-	prereturn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_CARDCHARGE);
-	prereturn.initRgnSuperButton(IDB_ZBTN_CARDCHARGE, IDB_ZBTNMASK_02);
+	cardcharge.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDCHARGE_CARDCHARGE);
+	cardcharge.initRgnSuperButton(IDB_ZBTN_CARDCHARGE, IDB_ZBTNMASK_02);
 
 	//스래드 생성
 	//AniThread.Create(ThreadProcess, (LPVOID)this);
@@ -69,8 +69,12 @@ LRESULT CPointcheckCardChargeDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LP
 // 		AniThread.Release();
 // 	}
 	bDestoryFlag=TRUE;
+	if(topbtn.IsWindow())
+		topbtn.DestroyWindow();
 	if(prereturn.IsWindow())
 		prereturn.DestroyWindow();
+	if(cardcharge.IsWindow())
+		cardcharge.DestroyWindow();
 
 	for(int i = 0; i < (int)backimage.size(); i++)
 		backimage[i].DeleteObject();
@@ -107,7 +111,7 @@ void CPointcheckCardChargeDlg::OnMouseMove(UINT nFlags, CPoint point)
 //---------------------------------------------------------------
 void CPointcheckCardChargeDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 {
-	GetParent().PostMessage(WM_BUTTONLICKMSG, nID);
+	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
 }
 //--------------------------------------------------------------
 //|

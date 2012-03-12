@@ -15,9 +15,11 @@ class CMainGdiDlg
 	//에러 창 UI
 	CErrorPopDlg* dlgError;
 	//dlg 생성
-	vector<IMainGdiDlg*> dlgWater;
+	typedef CAtlMap<DlgKind,IMainGdiDlg*> MyDlg;
+	typedef CAtlMap<DlgKind,IMainGdiDlg*>::CPair* MyDlgPair;
+	MyDlg dlgWater;
 	//활성화 Dlg 저장
-	ButState ActiveDlg; 
+	DlgKind ActiveDlg; 
 	//close
 	CSuperButton WaterClose;
 	//메모리 DC
@@ -96,6 +98,8 @@ public:
 	virtual void DrawPaint();
 	//버튼 클릭 메시지(버튼 클릭 전체)
 	virtual BOOL ButtonClickedMessage(UINT uNotifyCode, int nID);
+	//charge button click message
+	virtual BOOL ChargeButtonClickedMessage(UINT uNotifyCode, int nID);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

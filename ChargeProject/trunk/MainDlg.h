@@ -22,6 +22,7 @@ public:
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		MESSAGE_HANDLER(WM_BUTTONLICKMSG, OnButtonClickedEvent)
+		MESSAGE_HANDLER(WM_CHARGEBUTTONLICKMSG, OnChargeButtonClickedEvent)
 		MSG_WM_ERASEBKGND(OnEraseBkgnd)
 		MSG_WM_PAINT(OnPaint)
 		REFLECT_NOTIFICATIONS()
@@ -47,6 +48,8 @@ public:
 	//			버튼의 클릭 메시지 받는다
 	//======================================================//
 	LRESULT OnButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	//charge button event
+	LRESULT OnChargeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//======================================================//
 	//			종료 함수
 	//======================================================//

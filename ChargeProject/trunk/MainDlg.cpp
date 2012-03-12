@@ -106,3 +106,14 @@ LRESULT CMainDlg::OnButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam
 		SetMsgHandled(FALSE);
 	return S_OK;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnChargeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(maingdi.ChargeButtonClickedMessage(uMsg,wParam)==FALSE)
+		SetMsgHandled(FALSE);
+	return S_OK;
+}

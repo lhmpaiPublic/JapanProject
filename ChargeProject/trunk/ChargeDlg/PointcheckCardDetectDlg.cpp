@@ -99,7 +99,7 @@ void CPointcheckCardDetectDlg::OnMouseMove(UINT nFlags, CPoint point)
 //---------------------------------------------------------------
 void CPointcheckCardDetectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 {
-	GetParent().PostMessage(WM_BUTTONLICKMSG, nID);
+	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
 }
 //--------------------------------------------------------------
 //|

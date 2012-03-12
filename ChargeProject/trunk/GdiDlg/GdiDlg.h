@@ -7,15 +7,19 @@
 #endif // _MSC_VER > 1000
 
 //UI 호출 설정값
-static enum ButState{
-	dlgcarddetect_screenrightcardreader=0x00,
-	dlgcontainersetcarddetect_containerprepare=0x01,
-	dlgcontainerset_containerset=0x02,
-	dlgmanuselect_buttontouch=0x03,	
-	dlgpointidentify_pointfind_continuouslybuy=0x04,	
-	dlgwateroutcomplete_wateroutcomplet=0x05,
-	dlgwaterout_waterout=0x06,
-	dlgwaterquantityselect_buyquantityselect=0x07,	
+static enum DlgKind{
+	dlgcarddetect=0x00,
+	dlgcontainersetcarddetect=0x01,
+	dlgcontainerset=0x02,
+	dlgmanuselect=0x03,	
+	dlgpointidentify=0x04,	
+	dlgwateroutcomplete=0x05,
+	dlgwaterout=0x06,
+	dlgwaterquantityselect=0x07,
+	//charge dlg
+	dlgchargeselectmenu=0x08,
+	dlgpointcheckcardcharge=0x09,
+	dlgpointcheckcarddetect=0x10
 };
 
 //초기 메뉴 선택 창
@@ -36,6 +40,13 @@ static enum ButState{
 #include "WaterOutCompleteDlg.h"
 //에러 출력 pop dlg
 #include "ErrorPopDlg.h"
+//charge dlg
+//charge 선택메뉴 창
+#include "../ChargeDlg/ChargeSelectManuDlg.h"
+//포인트확인 후 충전
+#include "../ChargeDlg/PointcheckCardChargeDlg.h"
+//포인트확인 후 카드 접촉
+#include "../ChargeDlg/PointcheckCardDetectDlg.h"
 //총괄 창
 #include "MainGdiDlg.h"
 
