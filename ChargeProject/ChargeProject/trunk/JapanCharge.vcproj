@@ -1340,6 +1340,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\ChargeDlg\PointPurchaseidentityDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\ChargeDlg\RollbackChargeidentityDlg.h"
 					>
 				</File>
@@ -1369,6 +1373,10 @@
 				</File>
 				<File
 					RelativePath=".\ChargeDlg\PointcheckCardDetectDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\PointPurchaseidentityDlg.cpp"
 					>
 				</File>
 				<File

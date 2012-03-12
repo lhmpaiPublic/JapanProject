@@ -162,6 +162,11 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	chargecancelcompletedlg=new CChargeCancelCompleteDlg;
 	chargecancelcompletedlg->Create(hWnd);
 	dlgWater[dlgchargecancelcomplete]=chargecancelcompletedlg;
+	//
+	CPointPurchaseidentityDlg* pointpurchaseidentitydlg=NULL;
+	pointpurchaseidentitydlg=new CPointPurchaseidentityDlg;
+	pointpurchaseidentitydlg->Create(hWnd);
+	dlgWater[dlgpointpurchaseidentity]=pointpurchaseidentitydlg;
 
 	//
 	dlgWater[dlgmanuselect]->Show(SW_SHOW);
@@ -351,7 +356,12 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 		}break;
 	case IDC_ZBTN_CHARGECANCELCOMPLETE_CANCELCOMPLETE:
 		{
-
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgpointpurchaseidentity;
+			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_BACKGO_01:
+		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgnull;
 			ShowWindow(hWnd, SW_SHOW);
