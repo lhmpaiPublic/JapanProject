@@ -139,6 +139,16 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	pointcheckcarddetectdlg=new CPointcheckCardDetectDlg;
 	pointcheckcarddetectdlg->Create(hWnd);
 	dlgWater[dlgpointcheckcardcharge]=pointcheckcarddetectdlg;
+	//
+	CRollbackChargeidentityDlg* rollbackchargeidentitydlg=NULL;
+	rollbackchargeidentitydlg=new CRollbackChargeidentityDlg;
+	rollbackchargeidentitydlg->Create(hWnd);
+	dlgWater[dlgrollbackchargeidentity]=rollbackchargeidentitydlg;
+	//
+	CCancelPointidentityDlg* cancelpointidentitydlg=NULL;
+	cancelpointidentitydlg=new CCancelPointidentityDlg;
+	cancelpointidentitydlg->Create(hWnd);
+	dlgWater[dlgcancelpointidentity]=cancelpointidentitydlg;
 
 	//
 	dlgWater[dlgmanuselect]->Show(SW_SHOW);
@@ -303,6 +313,24 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[dlgpointcheckcarddetect]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_POINTCHECKCARDDETECT_BACKGO_02:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgrollbackchargeidentity;
+			dlgWater[dlgrollbackchargeidentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_ROLLBACKCHARGEIDENTITY_PAYMENTCOMPLETE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgcancelpointidentity;
+			dlgWater[dlgcancelpointidentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CANCELPOINTIDENTITY_BACKGO_01:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargeidentitycarddetect;
+			dlgWater[dlgchargeidentitycarddetect]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGEIDENTITYCARDDETECT_BACKGO_02:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ShowWindow(hWnd, SW_SHOW);

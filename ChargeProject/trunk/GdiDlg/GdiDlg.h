@@ -19,7 +19,10 @@ static enum DlgKind{
 	//charge dlg
 	dlgchargeselectmenu=0x08,
 	dlgpointcheckcardcharge=0x09,
-	dlgpointcheckcarddetect=0x10
+	dlgpointcheckcarddetect=0x10,
+	dlgrollbackchargeidentity=0x11,
+	dlgcancelpointidentity=0x12,
+	dlgchargeidentitycarddetect=0x13
 };
 
 //초기 메뉴 선택 창
@@ -47,6 +50,12 @@ static enum DlgKind{
 #include "../ChargeDlg/PointcheckCardChargeDlg.h"
 //포인트확인 후 카드 접촉
 #include "../ChargeDlg/PointcheckCardDetectDlg.h"
+//charge rollback 확인 , 취소
+#include "../ChargeDlg/RollbackChargeidentityDlg.h"
+//
+#include "../ChargeDlg/CancelPointidentityDlg.h"
+//
+#include "../ChargeDlg/ChargeidentityCardDetectDlg.h"
 //총괄 창
 #include "MainGdiDlg.h"
 

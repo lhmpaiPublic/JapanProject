@@ -1316,6 +1316,18 @@
 				Name="Header Files"
 				>
 				<File
+					RelativePath=".\ChargeDlg\CancelPointidentityDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\ChargeCancelCompleteDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\ChargeidentityCardDetectDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\ChargeDlg\ChargeSelectManuDlg.h"
 					>
 				</File>
@@ -1327,10 +1339,26 @@
 					RelativePath=".\ChargeDlg\PointcheckCardDetectDlg.h"
 					>
 				</File>
+				<File
+					RelativePath=".\ChargeDlg\RollbackChargeidentityDlg.h"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="Source Files"
 				>
+				<File
+					RelativePath=".\ChargeDlg\CancelPointidentityDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\ChargeCancelCompleteDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\ChargeidentityCardDetectDlg.cpp"
+					>
+				</File>
 				<File
 					RelativePath=".\ChargeDlg\ChargeSelectManuDlg.cpp"
 					>
@@ -1341,6 +1369,10 @@
 				</File>
 				<File
 					RelativePath=".\ChargeDlg\PointcheckCardDetectDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\RollbackChargeidentityDlg.cpp"
 					>
 				</File>
 			</Filter>
