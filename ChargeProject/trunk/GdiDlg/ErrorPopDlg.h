@@ -6,8 +6,13 @@
 #define MAX_ERRORIMAGE_POPIMAGE 10
 class CErrorPopDlg : public CDialogImpl<CErrorPopDlg>, public CMessageFilter
 {
+	static struct ErrorImageList 
+	{
+		UINT imgid;
+		UINT rgnimgid;
+	};
 	//배경 이미지
-	vector<CBitmapHandle> backimage;
+	vector<UINT> backimage;
 	//ani image num
 	int AniSelectNum;
 	//Rgn
@@ -17,11 +22,6 @@ class CErrorPopDlg : public CDialogImpl<CErrorPopDlg>, public CMessageFilter
 	//CThread AniThread;
 	//
 	HWND hWnd;
-	static struct ErrorImageList 
-	{
-		UINT imgid;
-		UINT rgnimgid;
-	};
 	static ErrorImageList mPopImage[MAX_ERRORIMAGE_POPIMAGE];
 public:
 	//

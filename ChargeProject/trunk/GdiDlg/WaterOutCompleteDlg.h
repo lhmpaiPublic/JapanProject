@@ -9,7 +9,7 @@ class CWaterOutCompleteDlg : public CDialogImpl<CWaterOutCompleteDlg>,public IMa
 	int ShowWin;
 	
 	//배경 이미지
-	vector<CBitmapHandle> backimage;
+	vector<UINT> backimage;
 	//ani image num
 	int AniSelectNum;
 	//Rgn

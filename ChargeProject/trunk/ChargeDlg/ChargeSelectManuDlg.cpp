@@ -27,17 +27,17 @@ LRESULT CChargeSelectManuDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
+	backimage.push_back(IDB_ZDLGBACK_CHARGESELECTMENU_01);
+	backimage.push_back(IDB_ZDLGBACK_CHARGESELECTMENU_02);
+
 	CBitmapHandle bit;
-	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_ZDLGBACK_CHARGESELECTMENU_01,_T("PNG"), bit);
-	backimage.push_back(bit);
-	bit=NULL;
-	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_ZDLGBACK_CHARGESELECTMENU_01,_T("PNG"), bit);
-	backimage.push_back(bit);
+	_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);
 	BITMAP bitmap1;
-	::GetObject(backimage[0], sizeof(BITMAP), &bitmap1); 
+	::GetObject(bit, sizeof(BITMAP), &bitmap1); 
 	int imgX = bitmap1.bmWidth;
 	int imgY = bitmap1.bmHeight;
-	SetWindowPos(NULL, 0, 0, imgX, imgX, 0);
+	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
+	bit.DeleteObject();
 
 	//포인트 체크
 	pointcheck.Create(m_hWnd, CRect(40, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CHARGESELECTMANU_POINTIDENTITY);
@@ -73,8 +73,8 @@ LRESULT CChargeSelectManuDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM
 		charge.DestroyWindow();
 
 	//
-	for(int i = 0; i < (int)backimage.size(); i++)
-		backimage[i].DeleteObject();
+	//이미지 ID 제거
+	backimage.clear();
 	return 0;
 }
 LRESULT CChargeSelectManuDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -158,18 +158,24 @@ void CChargeSelectManuDlg::OnLButtonDown(UINT nFlags, CPoint point)
 BOOL CChargeSelectManuDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	// create memory DC
-	if( backimage.size()&&backimage[AniSelectNum]!=NULL)
+	if( backimage.size())
 	{
-		CDC * pMemDC = new CDC;
-		pMemDC -> CreateCompatibleDC(dc.m_hDC);
-		CBitmapHandle pOldBitmap;
-		pMemDC -> SetBkColor(RGB(255,0,0));
-		SIZE bmSize;
-		backimage[AniSelectNum].GetSize(bmSize);
-		pOldBitmap = pMemDC -> SelectBitmap(backimage[AniSelectNum]);
-		dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-		pMemDC -> SelectBitmap(pOldBitmap);
-		delete pMemDC;
+		CBitmapHandle bit;
+		_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);
+		if(bit)
+		{
+			CDC * pMemDC = new CDC;
+			pMemDC -> CreateCompatibleDC(dc.m_hDC);
+			CBitmapHandle pOldBitmap;
+			pMemDC -> SetBkColor(RGB(255,0,0));
+			SIZE bmSize;
+			bit.GetSize(bmSize);
+			pOldBitmap = pMemDC -> SelectBitmap(bit);
+			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+			pMemDC -> SelectBitmap(pOldBitmap);
+			delete pMemDC;
+			bit.DeleteObject();
+		}
 	}
 	return TRUE;
 }

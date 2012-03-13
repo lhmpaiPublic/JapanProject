@@ -9,7 +9,7 @@ class CContainerSetDlg : public CDialogImpl<CContainerSetDlg>,public IMainGdiDlg
 	int ShowWin;
 	
 	//배경 이미지
-	vector<CBitmapHandle> backimage;
+	vector<UINT> backimage;
 	//ani image num
 	int AniSelectNum;
 	//Rgn

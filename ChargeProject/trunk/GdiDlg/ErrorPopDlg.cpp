@@ -43,13 +43,13 @@ LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 
 	CBitmapHandle bit;
 	_GARes::ImageLoad(GetModuleHandle(NULL),mPopImage[listsetvalue].imgid,_T("PNG"), bit);
-	backimage.push_back(bit);
 
 	BITMAP bitmap1;
-	::GetObject(backimage[0], sizeof(BITMAP), &bitmap1); 
+	::GetObject(bit, sizeof(BITMAP), &bitmap1); 
 	int imgX = bitmap1.bmWidth;
 	int imgY = bitmap1.bmHeight;
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
+	bit.DeleteObject();
 
 	bDestoryFlag=FALSE;
 	//스래드 생성
@@ -74,8 +74,6 @@ LRESULT CErrorPopDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 // 	}
 	bDestoryFlag=TRUE;
 
-	for(int i = 0; i < (int)backimage.size(); i++)
-		backimage[i].DeleteObject();
 	backimage.clear();
 	if(m_hRgn)
 		m_hRgn.DeleteObject();
@@ -153,18 +151,24 @@ void CErrorPopDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCt
 BOOL CErrorPopDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	// create memory DC
-	if( backimage.size()&&backimage[AniSelectNum]!=NULL)
+	if( backimage.size())
 	{
-		CDC * pMemDC = new CDC;
-		pMemDC -> CreateCompatibleDC(dc.m_hDC);
-		CBitmapHandle pOldBitmap;
-		pMemDC -> SetBkColor(RGB(255,0,0));
-		SIZE bmSize;
-		backimage[AniSelectNum].GetSize(bmSize);
-		pOldBitmap = pMemDC -> SelectBitmap(backimage[AniSelectNum]);
-		dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-		pMemDC -> SelectBitmap(pOldBitmap);
-		delete pMemDC;
+		CBitmapHandle bit;
+		_GARes::ImageLoad(GetModuleHandle(NULL),mPopImage[listsetvalue].imgid,_T("PNG"), bit);
+		if(bit)
+		{
+			CDC * pMemDC = new CDC;
+			pMemDC -> CreateCompatibleDC(dc.m_hDC);
+			CBitmapHandle pOldBitmap;
+			pMemDC -> SetBkColor(RGB(255,0,0));
+			SIZE bmSize;
+			bit.GetSize(bmSize);
+			pOldBitmap = pMemDC -> SelectBitmap(bit);
+			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+			pMemDC -> SelectBitmap(pOldBitmap);
+			delete pMemDC;
+			bit.DeleteObject();
+		}
 	}
 	return TRUE;
 }

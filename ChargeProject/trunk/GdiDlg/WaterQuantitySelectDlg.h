@@ -9,7 +9,7 @@ class CWaterQuantitySelectDlg : public CDialogImpl<CWaterQuantitySelectDlg>,publ
 {
 	int ShowWin;
 	//배경 이미지
-	vector<CBitmapHandle> backimage;
+	vector<UINT> backimage;
 	//ani image num
 	int AniSelectNum;
 	//Rgn
