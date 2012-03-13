@@ -1316,11 +1316,19 @@
 				Name="Header Files"
 				>
 				<File
+					RelativePath=".\ChargeDlg\AllCancelInquireDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\ChargeDlg\CancelPointidentityDlg.h"
 					>
 				</File>
 				<File
 					RelativePath=".\ChargeDlg\ChargeCancelCompleteDlg.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\ChargeErrorPopDlg.h"
 					>
 				</File>
 				<File
@@ -1364,11 +1372,19 @@
 				Name="Source Files"
 				>
 				<File
+					RelativePath=".\ChargeDlg\AllCancelInquireDlg.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\ChargeDlg\CancelPointidentityDlg.cpp"
 					>
 				</File>
 				<File
 					RelativePath=".\ChargeDlg\ChargeCancelCompleteDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\ChargeErrorPopDlg.cpp"
 					>
 				</File>
 				<File

@@ -7,18 +7,6 @@
 
 //#define THREAD_LOOPTIME 1000
 
-CErrorPopDlg::ErrorImageList CErrorPopDlg::mPopImage[MAX_ERRORIMAGE_POPIMAGE]=
-{
-	{IDB_DLGPOP_AGAINANDINQUIRY, IDB_DLGMASK_02},
-	{IDB_DLGPOP_CARDNOTUSING, IDB_DLGMASK_02},
-	{IDB_DLGPOP_CARDPOINTSHORTAGE, IDB_DLGMASK_02},
-	{IDB_DLGPOP_EXPIRATIONCARD, IDB_DLGMASK_02},
-	{IDB_DLGPOP_MAINTENANCING, IDB_DLGMASK_03},
-	{IDB_DLGPOP_NOTUSING, IDB_DLGMASK_03},
-	{IDB_DLGPOP_NOUSING, IDB_DLGMASK_03},
-	{IDB_DLGPOP_WATERCOLDING, IDB_DLGMASK_03},
-	{NULL, NULL}
-};
 CErrorPopDlg::CErrorPopDlg():
 bDestoryFlag(TRUE),
 AniSelectNum(0),
@@ -37,12 +25,22 @@ LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
+
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_AGAINANDINQUIRY, IDB_DLGMASK_02));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_CARDNOTUSING, IDB_DLGMASK_02));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_CARDPOINTSHORTAGE, IDB_DLGMASK_02));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_EXPIRATIONCARD, IDB_DLGMASK_02));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_MAINTENANCING, IDB_DLGMASK_03));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_NOTUSING, IDB_DLGMASK_03));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_NOUSING, IDB_DLGMASK_03));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_WATERCOLDING, IDB_DLGMASK_03));
+
 	//À©µµ¿ì RGN
-	_GARgn::ImageLoadRgn(GetModuleHandle(NULL),mPopImage[listsetvalue].rgnimgid ,_T("PNG"),m_hRgn);
+	_GARgn::ImageLoadRgn(GetModuleHandle(NULL),backimage[listsetvalue].rgnimgid ,_T("PNG"),m_hRgn);
 	SetWindowRgn(m_hRgn, false);
 
 	CBitmapHandle bit;
-	_GARes::ImageLoad(GetModuleHandle(NULL),mPopImage[listsetvalue].imgid,_T("PNG"), bit);
+	_GARes::ImageLoad(GetModuleHandle(NULL),backimage[listsetvalue].imgid,_T("PNG"), bit);
 
 	BITMAP bitmap1;
 	::GetObject(bit, sizeof(BITMAP), &bitmap1); 
@@ -154,7 +152,7 @@ BOOL CErrorPopDlg::OnEraseBkgnd(CDCHandle dc)
 	if( backimage.size())
 	{
 		CBitmapHandle bit;
-		_GARes::ImageLoad(GetModuleHandle(NULL),mPopImage[listsetvalue].imgid,_T("PNG"), bit);
+		_GARes::ImageLoad(GetModuleHandle(NULL),backimage[listsetvalue].imgid,_T("PNG"), bit);
 		if(bit)
 		{
 			CDC * pMemDC = new CDC;
