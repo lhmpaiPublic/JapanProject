@@ -152,7 +152,7 @@ void CCancelPointidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CW
 BOOL CCancelPointidentityDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	// create memory DC
-	if( backimage.size())
+	if( backimage.size()&&backimage[AniSelectNum]!=NULL)
 	{
 		CDC * pMemDC = new CDC;
 		pMemDC -> CreateCompatibleDC(dc.m_hDC);

@@ -148,7 +148,7 @@ void CWaterQuantitySelectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CW
 BOOL CWaterQuantitySelectDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	// create memory DC
-	if( backimage.size())
+	if( backimage.size()&&backimage[AniSelectNum]!=NULL)
 	{
 		CDC * pMemDC = new CDC;
 		pMemDC -> CreateCompatibleDC(dc.m_hDC);

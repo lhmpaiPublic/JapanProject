@@ -12,6 +12,45 @@ interface IImage;
 
 class CMainGdiDlg
 {
+	CCardDetectDlg carddetectdlg;
+	//
+	CContainerSetCardDetectDlg containersetcarddetectdlg;
+	//
+	CContainerSetDlg containsetdlg;
+	//
+	CManuSelectDlg manuselectdlg;
+	//
+	CPointIdentifyDlg pointidentfidlg;
+	//
+	CWaterOutCompleteDlg wateroutcompletdlg;
+	//
+	CWaterOutDlg wateroutdlg;
+	//
+	CWaterQuantitySelectDlg waterquantitydlg;
+	//charge charge
+	//
+	CChargeSelectManuDlg chargeselectmanudlg;
+	//
+	CPointcheckCardChargeDlg pointcheckcardchargedlg;
+	//
+	CPointcheckCardDetectDlg pointcheckcarddetectdlg;
+	//
+	CRollbackChargeidentityDlg rollbackchargeidentitydlg;
+	//
+	CCancelPointidentityDlg cancelpointidentitydlg;
+	//
+	CChargeidentityCardDetectDlg chargeidentitycarddetectdlg;
+	//
+	CChargeCancelCompleteDlg chargecancelcompletedlg;
+	//
+	CPointPurchaseidentityDlg pointpurchaseidentitydlg;
+	//
+	CUserIdidentityDlg userididentitydlg;
+	//
+	CChargePurchasePointDlg chargepurchasepointdlg;
+	//
+	CChargeTotalPointDlg chargetotalpointdlg;
+
 	//에러 창 UI
 	CErrorPopDlg* dlgError;
 	//dlg 생성

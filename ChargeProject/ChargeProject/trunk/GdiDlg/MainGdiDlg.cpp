@@ -86,87 +86,64 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	IMainGdiDlg* _dlgnull=NULL;
 	dlgWater[dlgnull]=_dlgnull;
 
-	CCardDetectDlg* carddetectdlg=NULL;
-	carddetectdlg=new CCardDetectDlg;
-	carddetectdlg->Create(hWnd);
-	dlgWater[dlgcarddetect]=carddetectdlg;
+	carddetectdlg.Create(hWnd);
+	dlgWater[dlgcarddetect]=&carddetectdlg;
 	//
-	CContainerSetCardDetectDlg* containersetcarddetectdlg=NULL;
-	containersetcarddetectdlg=new CContainerSetCardDetectDlg;
-	containersetcarddetectdlg->Create(hWnd);
-	dlgWater[dlgcontainersetcarddetect]=containersetcarddetectdlg;
+	containersetcarddetectdlg.Create(hWnd);
+	dlgWater[dlgcontainersetcarddetect]=&containersetcarddetectdlg;
 	//
-	CContainerSetDlg* containsetdlg=NULL;
-	containsetdlg=new CContainerSetDlg;
-	containsetdlg->Create(hWnd);
-	dlgWater[dlgcontainerset]=containsetdlg;
+	containsetdlg.Create(hWnd);
+	dlgWater[dlgcontainerset]=&containsetdlg;
 	//
-	CManuSelectDlg* manuselectdlg=NULL;
-	manuselectdlg=new CManuSelectDlg;
-	manuselectdlg->Create(hWnd);
-	dlgWater[dlgmanuselect]=manuselectdlg;
+	manuselectdlg.Create(hWnd);
+	dlgWater[dlgmanuselect]=&manuselectdlg;
 
 	//
-	CPointIdentifyDlg* pointidentfidlg=NULL;
-	pointidentfidlg=new CPointIdentifyDlg;
-	pointidentfidlg->Create(hWnd);
-	dlgWater[dlgpointidentify]=pointidentfidlg;
+	pointidentfidlg.Create(hWnd);
+	dlgWater[dlgpointidentify]=&pointidentfidlg;
 	//
-	CWaterOutCompleteDlg* wateroutcompletdlg=NULL;
-	wateroutcompletdlg=new CWaterOutCompleteDlg;
-	wateroutcompletdlg->Create(hWnd);
-	dlgWater[dlgwateroutcomplete]=wateroutcompletdlg;
+	wateroutcompletdlg.Create(hWnd);
+	dlgWater[dlgwateroutcomplete]=&wateroutcompletdlg;
 	//
-	CWaterOutDlg* wateroutdlg=NULL;
-	wateroutdlg=new CWaterOutDlg;
-	wateroutdlg->Create(hWnd);
-	dlgWater[dlgwaterout]=wateroutdlg;
+	wateroutdlg.Create(hWnd);
+	dlgWater[dlgwaterout]=&wateroutdlg;
 	//
-	CWaterQuantitySelectDlg* waterquantitydlg=NULL;
-	waterquantitydlg=new CWaterQuantitySelectDlg;
-	waterquantitydlg->Create(hWnd);
-	dlgWater[dlgwaterquantityselect]=waterquantitydlg;
+	waterquantitydlg.Create(hWnd);
+	dlgWater[dlgwaterquantityselect]=&waterquantitydlg;
 	//charge charge
 	//
-	CChargeSelectManuDlg* chargeselectmanudlg=NULL;
-	chargeselectmanudlg=new CChargeSelectManuDlg;
-	chargeselectmanudlg->Create(hWnd);
-	dlgWater[dlgchargeselectmenu]=chargeselectmanudlg;
+	chargeselectmanudlg.Create(hWnd);
+	dlgWater[dlgchargeselectmenu]=&chargeselectmanudlg;
 	//
-	CPointcheckCardChargeDlg* pointcheckcardchargedlg=NULL;
-	pointcheckcardchargedlg=new CPointcheckCardChargeDlg;
-	pointcheckcardchargedlg->Create(hWnd);
-	dlgWater[dlgpointcheckcardcharge]=pointcheckcardchargedlg;
+	pointcheckcardchargedlg.Create(hWnd);
+	dlgWater[dlgpointcheckcardcharge]=&pointcheckcardchargedlg;
 	//
-	CPointcheckCardDetectDlg* pointcheckcarddetectdlg=NULL;
-	pointcheckcarddetectdlg=new CPointcheckCardDetectDlg;
-	pointcheckcarddetectdlg->Create(hWnd);
-	dlgWater[dlgpointcheckcardcharge]=pointcheckcarddetectdlg;
+	pointcheckcarddetectdlg.Create(hWnd);
+	dlgWater[dlgpointcheckcardcharge]=&pointcheckcarddetectdlg;
 	//
-	CRollbackChargeidentityDlg* rollbackchargeidentitydlg=NULL;
-	rollbackchargeidentitydlg=new CRollbackChargeidentityDlg;
-	rollbackchargeidentitydlg->Create(hWnd);
-	dlgWater[dlgrollbackchargeidentity]=rollbackchargeidentitydlg;
+	rollbackchargeidentitydlg.Create(hWnd);
+	dlgWater[dlgrollbackchargeidentity]=&rollbackchargeidentitydlg;
 	//
-	CCancelPointidentityDlg* cancelpointidentitydlg=NULL;
-	cancelpointidentitydlg=new CCancelPointidentityDlg;
-	cancelpointidentitydlg->Create(hWnd);
-	dlgWater[dlgcancelpointidentity]=cancelpointidentitydlg;
+	cancelpointidentitydlg.Create(hWnd);
+	dlgWater[dlgcancelpointidentity]=&cancelpointidentitydlg;
 	//
-	CChargeidentityCardDetectDlg* chargeidentitycarddetectdlg=NULL;
-	chargeidentitycarddetectdlg=new CChargeidentityCardDetectDlg;
-	chargeidentitycarddetectdlg->Create(hWnd);
-	dlgWater[dlgchargeidentitycarddetect]=chargeidentitycarddetectdlg;
+	chargeidentitycarddetectdlg.Create(hWnd);
+	dlgWater[dlgchargeidentitycarddetect]=&chargeidentitycarddetectdlg;
 	//
-	CChargeCancelCompleteDlg* chargecancelcompletedlg=NULL;
-	chargecancelcompletedlg=new CChargeCancelCompleteDlg;
-	chargecancelcompletedlg->Create(hWnd);
-	dlgWater[dlgchargecancelcomplete]=chargecancelcompletedlg;
+	chargecancelcompletedlg.Create(hWnd);
+	dlgWater[dlgchargecancelcomplete]=&chargecancelcompletedlg;
 	//
-	CPointPurchaseidentityDlg* pointpurchaseidentitydlg=NULL;
-	pointpurchaseidentitydlg=new CPointPurchaseidentityDlg;
-	pointpurchaseidentitydlg->Create(hWnd);
-	dlgWater[dlgpointpurchaseidentity]=pointpurchaseidentitydlg;
+	pointpurchaseidentitydlg.Create(hWnd);
+	dlgWater[dlgpointpurchaseidentity]=&pointpurchaseidentitydlg;
+	//
+	userididentitydlg.Create(hWnd);
+	dlgWater[dlguserididentity]=&userididentitydlg;
+	//
+	chargepurchasepointdlg.Create(hWnd);
+	dlgWater[dlgchargepurchasepoint]=&chargepurchasepointdlg;
+	//
+	chargetotalpointdlg.Create(hWnd);
+	dlgWater[dlgchargetotalpoint]=&chargetotalpointdlg;
 
 	//
 	dlgWater[dlgmanuselect]->Show(SW_SHOW);
@@ -361,6 +338,24 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_BACKGO_01:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlguserididentity;
+			dlgWater[dlguserididentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_USERIDIDENTITY_BACKGO_01:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargepurchasepoint;
+			dlgWater[dlgchargepurchasepoint]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGEPURCHASEPOINT_BACKGO_01:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargetotalpoint;
+			dlgWater[dlgchargetotalpoint]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGETOTALPOINT_PAYMENTCOMPLETE:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgnull;

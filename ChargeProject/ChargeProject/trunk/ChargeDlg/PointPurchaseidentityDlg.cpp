@@ -178,7 +178,34 @@ void CPointPurchaseidentityDlg::OnMouseMove(UINT nFlags, CPoint point)
 //---------------------------------------------------------------
 void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 {
-	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
+	switch (nID)
+	{
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_0:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_1:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_2:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_3:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_4:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_5:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_6:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_7:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_8:
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
+		{
+
+		}break;
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR:
+		{
+
+		}break;
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
+		{
+
+		}break;
+	default:
+		{
+			GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
+		}break;
+	}
 }
 //--------------------------------------------------------------
 //|
@@ -219,7 +246,7 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 BOOL CPointPurchaseidentityDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	// create memory DC
-	if( backimage.size())
+	if( backimage.size()&&backimage[AniSelectNum]!=NULL)
 	{
 		CDC * pMemDC = new CDC;
 		pMemDC -> CreateCompatibleDC(dc.m_hDC);
