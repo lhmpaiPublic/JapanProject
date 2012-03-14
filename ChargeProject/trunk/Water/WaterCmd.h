@@ -64,6 +64,8 @@ class CWaterCmd
 	void ComputeCrc(byte *Data, int Length, byte& chBlock);
 	//Command Data
 	UINT makeCommandData(CWaterCmdFormat::WateAddress cmd, byte* data, int datalen, byte* CommandData, int& CommandDatalen);
+	//
+	UINT makeCommandData(CWaterCmdFormat::WateAddress cmd, byte data, byte* CommandData, int& CommandDatalen);
 	//실제 파서할 데이터 추출 함수
 	int GetNfcLoddingData(byte* data, int& datalen);
 	//이벤트 루프
@@ -93,7 +95,7 @@ public:
 	CWaterCmdFormat::WaterErrorCode initWaterCtrl(LPVOID lpThreadParameter, WATERCHECKFUNC_ROUTINE _watercheckfunc, WATERDEBUGFUNC_ROUTINE _debugfunc);
 
 	//
-	void CommandSend(byte data);
+	void CommandSend(CWaterCmdFormat::WaterCmd data);
 
 	//디바이스 다시 초기화(시리얼 포트까지 초기화)
 	BOOL ModeReset_init();

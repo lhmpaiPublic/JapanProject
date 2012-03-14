@@ -162,6 +162,34 @@ UINT CWaterCmd::makeCommandData(CWaterCmdFormat::WateAddress cmd, byte* data, in
 }
 //--------------------------------------------------------------
 //|
+//|
+//|
+//---------------------------------------------------------------
+//Command Data
+UINT CWaterCmd::makeCommandData(CWaterCmdFormat::WateAddress cmd, byte data, byte* CommandData, int& CommandDatalen)
+{
+	memset(CommandData, NULL, CommandDatalen);
+	//cmd len + data len
+	CommandDatalen = 0;
+	//STX
+	CommandData[CommandDatalen++]=CWaterCmdFormat::stx_format;
+	//Address PC(0x53), PCB(0x5A)
+	CommandData[CommandDatalen++]=cmd;
+	//data
+	CommandData[CommandDatalen++]=data;
+	//ETX
+	CommandData[CommandDatalen++]=0x03;
+	//BBC
+	//check bit
+	byte checkbit;
+	ComputeCrc(&CommandData[0], CommandDatalen, checkbit);
+	CommandData[CommandDatalen++]=checkbit;
+	//CR
+	CommandData[CommandDatalen++]=0x0D;
+	return (CommandDatalen);
+}
+//--------------------------------------------------------------
+//|
 //| 
 //|
 //---------------------------------------------------------------
@@ -469,12 +497,12 @@ void CWaterCmd::byteEndianChangeshort(byte* _data, int& _value)
 //| 명렁어 보내기
 //|
 //---------------------------------------------------------------
-void CWaterCmd::CommandSend(byte data)
+void CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
 {
 	byte CommandData[MAX_COMMANDDATA];
 	int  CommandDatalen=MAX_COMMANDDATA;
 
-	makeCommandData(CWaterCmdFormat::address_pc, &data, 1, &CommandData[0], CommandDatalen);
+	makeCommandData(CWaterCmdFormat::address_pc, ((byte)data), &CommandData[0], CommandDatalen);
 	//디버그 메시지
 	if(waterdebug)
 		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
