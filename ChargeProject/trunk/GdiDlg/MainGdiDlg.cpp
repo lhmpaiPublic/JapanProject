@@ -84,7 +84,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 
 	//Á¤¼ö±â PCB
 	//
-	WaterCtrl.initWaterCtrl(this, WaterEventFunc);
+	WaterCtrl.initWaterCtrl(this, WaterEventFunc, DebugFunc);
 
 	//null dlg
 	IMainGdiDlg* _dlgnull=NULL;
@@ -503,5 +503,19 @@ DWORD  CMainGdiDlg::WaterEventMessage(CWaterCmdFormat::WaterCheck check)
 			DebugDlg->Write(_T("water error"));
 		}break;
 	}
+	return 0;
+}
+DWORD WINAPI CMainGdiDlg::DebugFunc(LPVOID lpThreadParameter, byte* data, int datalen, bool bsend)
+{
+	CMainGdiDlg* mdlg = (CMainGdiDlg*)lpThreadParameter;
+	return mdlg->DebugMessage(data, datalen, bsend);
+}
+DWORD  CMainGdiDlg::DebugMessage(byte* data, int datalen, bool bsend)
+{
+	CString str = _T(">> ");
+	if(bsend==false)
+		str = _T("<< ");
+	str += HCTypeChanger::byteToHexbyteValue(data, datalen);
+	DebugDlg->Write(str.GetBuffer(0));
 	return 0;
 }

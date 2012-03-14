@@ -90,7 +90,10 @@ public:
 	//소멸자
 	~CWaterCmd(void);
 	//NFC 기능 생성 메니저
-	CWaterCmdFormat::WaterErrorCode initWaterCtrl(LPVOID lpThreadParameter, WATERCHECKFUNC_ROUTINE _watercheckfunc);
+	CWaterCmdFormat::WaterErrorCode initWaterCtrl(LPVOID lpThreadParameter, WATERCHECKFUNC_ROUTINE _watercheckfunc, WATERDEBUGFUNC_ROUTINE _debugfunc);
+
+	//
+	void CommandSend(byte data);
 
 	//디바이스 다시 초기화(시리얼 포트까지 초기화)
 	BOOL ModeReset_init();

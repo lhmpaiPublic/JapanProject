@@ -88,6 +88,10 @@ class CMainGdiDlg
 	static DWORD WINAPI WaterEventFunc(LPVOID lpThreadParameter, CWaterCmdFormat::WaterCheck check);
 	//클래스 함수 호출
 	DWORD  WaterEventMessage(CWaterCmdFormat::WaterCheck check);
+	//디버그 콜백
+	static DWORD WINAPI DebugFunc(LPVOID lpThreadParameter, byte* data, int datalen, bool bsend);
+	//클래스 함수 호출
+	DWORD  DebugMessage(byte* data, int datalen, bool bsend);
 public:
 	//생성자
 	CMainGdiDlg();
