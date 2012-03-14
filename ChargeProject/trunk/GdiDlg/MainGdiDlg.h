@@ -71,6 +71,8 @@ class CMainGdiDlg
 	typedef vector<IImage*> MODEIMAGE;
 	typedef vector<CString> vecApudString;
 
+	CWaterCmd WaterCtrl;
+
 	CAQdeviceCmd test;
 	//Atype Call back func
 	static DWORD WINAPI AtypEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen);
@@ -81,6 +83,11 @@ class CMainGdiDlg
 	//disconnect Call back func
 	static DWORD WINAPI DisConnectEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen);
 	DWORD CMainGdiDlg::DisConnectEventMessage(byte* eventdata, int eventdatalen);
+
+	//water 콜백
+	static DWORD WINAPI WaterEventFunc(LPVOID lpThreadParameter, CWaterCmdFormat::WaterCheck check);
+	//클래스 함수 호출
+	DWORD  WaterEventMessage(CWaterCmdFormat::WaterCheck check);
 public:
 	//생성자
 	CMainGdiDlg();

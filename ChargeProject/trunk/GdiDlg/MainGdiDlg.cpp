@@ -82,6 +82,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	BOOL b = test.initAQdeviceCmd(hWnd, _T("DualDlleMbedded.dll"));
 	test.NFCAtypeConnect(this, AtypEventMessageCall, MtypEventMessageCall, DisConnectEventMessageCall);
 
+	//Á¤¼ö±â PCB
+	//
+	WaterCtrl.initWaterCtrl(this, WaterEventFunc);
+
 	//null dlg
 	IMainGdiDlg* _dlgnull=NULL;
 	dlgWater[dlgnull]=_dlgnull;
@@ -471,5 +475,33 @@ DWORD WINAPI CMainGdiDlg::DisConnectEventMessageCall(LPVOID lpThreadParameter, b
 DWORD CMainGdiDlg::DisConnectEventMessage(byte* eventdata, int eventdatalen)
 {
 	DebugDlg->Write(_T("Card DisConnect"));
+	return 0;
+}
+DWORD WINAPI CMainGdiDlg::WaterEventFunc(LPVOID lpThreadParameter, CWaterCmdFormat::WaterCheck check)
+{
+	CMainGdiDlg* mdlg = (CMainGdiDlg*)lpThreadParameter;
+	return mdlg->WaterEventMessage(check);
+}
+DWORD  CMainGdiDlg::WaterEventMessage(CWaterCmdFormat::WaterCheck check)
+{
+	switch(check)
+	{
+	case CWaterCmdFormat::water_ready:
+		{
+			DebugDlg->Write(_T("water ready"));
+		}break;
+	case CWaterCmdFormat::water_readycomplete:
+		{
+			DebugDlg->Write(_T("water ready complete"));
+		}break;
+	case CWaterCmdFormat::water_run:
+		{
+			DebugDlg->Write(_T("water run"));
+		}break;
+	case CWaterCmdFormat::water_error:
+		{
+			DebugDlg->Write(_T("water error"));
+		}break;
+	}
 	return 0;
 }

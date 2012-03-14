@@ -17,9 +17,9 @@ public:
 	BOOL PortClose();
 	// Set Up Serial Port
 	// default BaudRate is 115200, and Time out 5s
-	BOOL PortSetUp(DWORD dwBaudRate = CBR_115200, DWORD dwTimeOutInSec= 5);
+	BOOL PortSetUp(DWORD dwBaudRate = CBR_9600, DWORD dwTimeOutInSec= 5);
 	//데이터를 보냄
-	BOOL PortWrite(CONST TCHAR *szData);
+	BOOL PortWrite(const byte *szData, int szDatalen);
 	//Read 함수, // data read from UART port
 	BOOL PortRead(byte *RespData, int& Resplen);
 	BOOL IsOpened();

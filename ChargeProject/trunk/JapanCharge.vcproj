@@ -1124,11 +1124,11 @@
 					>
 				</File>
 				<File
-					RelativePath=".\Water\WaterControl.h"
+					RelativePath=".\Water\WaterCmd.h"
 					>
 				</File>
 				<File
-					RelativePath=".\Water\WaterFormat.h"
+					RelativePath=".\Water\WaterCmdformat.h"
 					>
 				</File>
 			</Filter>
@@ -1136,7 +1136,11 @@
 				Name="Source Files"
 				>
 				<File
-					RelativePath=".\Water\WaterControl.cpp"
+					RelativePath=".\Water\WaterCmd.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Water\WaterCmdformat.cpp"
 					>
 				</File>
 			</Filter>
