@@ -13,6 +13,8 @@ typedef DWORD (WINAPI *WATERDEBUGFUNC)(LPVOID lpThreadParameter, byte* data, int
 typedef WATERDEBUGFUNC WATERDEBUGFUNC_ROUTINE;
 class CWaterCmd
 {
+	//µø±‚»≠
+	CAutoCriticalSection section;
 	//ΩÃ±€≈œ ∞¥√º
 	static CWaterCmd* AQdeviceSingle;
 

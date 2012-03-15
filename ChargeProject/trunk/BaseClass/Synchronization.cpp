@@ -123,6 +123,8 @@ void CCriticalSection::Unlock()
 {
 	::LeaveCriticalSection(&m_sec);
 }
+
+#endif // __ATLBASE_H__
 //--------------------------------------------------------------
 //|
 //|CAutoCriticalSection
@@ -147,5 +149,5 @@ void CAutoCriticalSection::Unlock()
 {
 	::LeaveCriticalSection(&m_sec);
 }
-#endif // __ATLBASE_H__
+
 

@@ -292,7 +292,7 @@ void CAQDeviceDlg::OnBnClickedCmdsend()
 	//
 	m_cmdstring.GetWindowText(str);
 	cmddatalen = ChangeHexCord(str, cmddata, cmddatalen);
-	DebugWrite(_T("----------명령어 시작--------------------------"));
+	DebugWrite(_T("----------command start--------------------------"));
 	AQDevice.CommandSend(cmddata[0]);
-	DebugWrite(_T("-----------명령어 끝-------------------------"));
+	DebugWrite(_T("-----------command end-------------------------"));
 }

@@ -25,7 +25,7 @@ CSerial::~CSerial(void)
 BOOL CSerial::PortOpen(CONST TCHAR *szPort )
 {
 	hCom = INVALID_HANDLE_VALUE;  // 기본값
-	hCom=CreateFile(szPort ,                           // 포트명을 지정
+	   hCom=CreateFile(szPort ,                           // 포트명을 지정
 		GENERIC_READ|GENERIC_WRITE,    // 장치 접근 모드 지정
 		0,                                 // 현장치 사용 권한
 		NULL,                              // NULL
@@ -34,7 +34,7 @@ BOOL CSerial::PortOpen(CONST TCHAR *szPort )
 		NULL);                             // NULL
 	if (hCom == INVALID_HANDLE_VALUE)  return FALSE;
 	PortSetUp();
-	return TRUE; 
+	 return TRUE; 
 }
 
 BOOL CSerial::PortClose()
@@ -80,23 +80,23 @@ BOOL CSerial::PortSetUp(DWORD dwBaudRate, DWORD dwTimeOutInSec)
 	cto.WriteTotalTimeoutMultiplier = 0;
 	//설정 적용
 	if(SetCommTimeouts(hCom,&cto) == FALSE) return FALSE;
-	return TRUE;
+		return TRUE;
 }
 //데이터를 보냄
 BOOL CSerial::PortWrite(const byte *szData, int szDatalen)
 {
 	//Check Port
 	if(hCom == INVALID_HANDLE_VALUE) return FALSE;
-
-	//데이터를 보내고 보낸양을 받아 온다.
-	DWORD dwBytes;
+	
+		//데이터를 보내고 보낸양을 받아 온다.
+		DWORD dwBytes;
 	BOOL bRes = WriteFile(hCom ,      // 장치 핸들
 		szData,     // 송신데이터
 		szDatalen,  // 송신데이터 바이트수 
 		&dwBytes,    // 보낸 바이트 수
 		NULL);          // NULL
-	//전송된 데이터 성공 여부 확인
-	if(!(bRes == TRUE &&  szDatalen == dwBytes) ) return FALSE;
+		//전송된 데이터 성공 여부 확인
+		if(!(bRes == TRUE &&  szDatalen == dwBytes) ) return FALSE;
 
 	return TRUE;
 }
@@ -116,45 +116,46 @@ BOOL CSerial::PortRead(byte *RespData, int& Resplen)
 	//포트를 체크 한다.
 	if(hCom == INVALID_HANDLE_VALUE) return FALSE;
 	//통신 Mask를 설정한다.
-	if(SetCommMask(hCom, EV_RXCHAR) == FALSE) return FALSE;
+	//if(SetCommMask(hCom, EV_RXCHAR) == FALSE) return FALSE;
 	//이벤트를 기다린다.
 	//기다리던 데이터가 오면 다음으로 넘어감
-	DWORD dwEventMask; // 어떤 이벤트가 걸려서 넘여져 리턴 됬는지 담는곳
+	//DWORD dwEventMask; // 어떤 이벤트가 걸려서 넘여져 리턴 됬는지 담는곳
 	//데이터를 읽어 온다
 	CHAR  cData[MAX_BUFF_SIZE] = "";
 	DWORD dwBytes;
 	BOOL  bRes;
 	//EV_RXCHAR 마스크 플래그가 도착하는지 지켜 본다.
 
-	if(WaitCommEvent(hCom, &dwEventMask, NULL))
-	{
-		switch(dwEventMask)
-		{
-		case EV_RXCHAR://데이터가 도착했음
+// 	if(WaitCommEvent(hCom, &dwEventMask, NULL))
+// 	{
+// 		switch(dwEventMask)
+// 		{
+// 		case EV_RXCHAR://데이터가 도착했음
+// 			{
+				dwBytes  = 0; //읽은 바이트수 초기화
+				bRes     = ReadFile(hCom,      //장치 핸들
+					cData ,        //수신 데이터 
+					sizeof(cData), //읽을 바이트수
+					&dwBytes,      //읽은 바이트수
+					NULL);         //NULL
 
-			dwBytes  = 0; //읽은 바이트수 초기화
-			bRes     = ReadFile(hCom,      //장치 핸들
-				cData ,        //수신 데이터 
-				sizeof(cData), //읽을 바이트수
-				&dwBytes,      //읽은 바이트수
-				NULL);         //NULL
+				if (bRes)  //제대로 데이터를 받음
+				{
+					//Converts a sequence of multibyte characters to
+					//a corresponding sequence of wide characters.
 
-			if (bRes)  //제대로 데이터를 받음
-			{
-				//Converts a sequence of multibyte characters to
-				//a corresponding sequence of wide characters.
+					//mbstowcs(wData, cData, dwBytes) ;
+					//mbstowcs_s(0, wData,0, cData, dwBytes, _TRUNCATE) ;
 
-				//mbstowcs(wData, cData, dwBytes) ;
-				//mbstowcs_s(0, wData,0, cData, dwBytes, _TRUNCATE) ;
-
-				//OutputDebugString(wData);
-				memcpy(&RespData[0], cData, dwBytes);
-				return TRUE;
-			}
-		default:
-			return FALSE;
-		}
-	}
+					//OutputDebugString(wData);
+					memcpy(&RespData[0], cData, dwBytes);
+					return TRUE;
+				}
+// 			}break;
+// 		default:
+// 			return FALSE;
+// 		}
+// 	}
 	return FALSE;
 }
 BOOL CSerial::IsOpened()

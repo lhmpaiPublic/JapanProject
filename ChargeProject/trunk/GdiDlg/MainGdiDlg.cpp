@@ -512,9 +512,9 @@ DWORD WINAPI CMainGdiDlg::DebugFunc(LPVOID lpThreadParameter, byte* data, int da
 }
 DWORD  CMainGdiDlg::DebugMessage(byte* data, int datalen, bool bsend)
 {
-	CString str = _T(">> ");
+	CString str = _T("PCB>> ");
 	if(bsend==false)
-		str = _T("<< ");
+		str = _T("PCB<< ");
 	str += HCTypeChanger::byteToHexbyteValue(data, datalen);
 	DebugDlg->Write(str.GetBuffer(0));
 	return 0;

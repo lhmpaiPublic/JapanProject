@@ -51,6 +51,7 @@ public:
 	void Lock(); 
 	void Unlock(); 
 };
+#endif // __ATLBASE_H__
 //--------------------------------------------------------------
 //|
 //|CAutoCriticalSection
@@ -67,6 +68,5 @@ public:
 	void Unlock(); 
 };
 
-#endif // __ATLBASE_H__
 #endif __SYNCHRONIZATION_B7A15A9D01DC403996FC45F7F92F52D3_H__
 
