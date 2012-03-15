@@ -1,7 +1,7 @@
 
 #include "stdAfx.h"
 
-#define THREAD_LOOPTIME 200
+#define THREAD_LOOPTIME 1000
 //--------------------------------------------------------------
 //|
 //|»ý¼ºÀÚ

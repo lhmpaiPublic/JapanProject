@@ -41,6 +41,11 @@ protected:
 	//클래스 함수 호출
 	DWORD  ReadEventMessage(CWaterCmdFormat::WaterCheck check);
 
+	//디버그 콜백
+	static DWORD WINAPI DebugFunc(LPVOID lpThreadParameter, byte* data, int datalen, bool bsend);
+	//클래스 함수 호출
+	DWORD  DebugMessage(byte* data, int datalen, bool bsend);
+
 	void  DebugWrite(CString data);
 
 	// 생성된 메시지 맵 함수
@@ -52,4 +57,10 @@ protected:
 public:
 	afx_msg void OnDestroy();
 	CListBox m_DebugView;
+	CComboBox m_watercmd;
+	CEdit m_cmdstring;
+	// 명령어 data 값
+	CString m_cmdstringvalue;
+	afx_msg void OnCbnSelchangeWatercmd();
+	afx_msg void OnBnClickedCmdsend();
 };

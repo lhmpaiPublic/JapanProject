@@ -21,6 +21,10 @@ void CJapanTestDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_LIST1, m_DebugView);
+	DDX_Control(pDX, IDC_WATERCMD, m_watercmd);
+	DDX_Control(pDX, IDC_CMDSTRING, m_cmdstring);
+	DDX_Text(pDX, IDC_CMDSTRING, m_cmdstringvalue);
+	DDV_MaxChars(pDX, m_cmdstringvalue, 2);
 }
 
 BEGIN_MESSAGE_MAP(CJapanTestDlg, CDialog)
@@ -29,6 +33,8 @@ BEGIN_MESSAGE_MAP(CJapanTestDlg, CDialog)
 #endif
 	//}}AFX_MSG_MAP
 	ON_WM_DESTROY()
+	ON_CBN_SELCHANGE(IDC_WATERCMD, &CJapanTestDlg::OnCbnSelchangeWatercmd)
+	ON_BN_CLICKED(IDC_CMDSEND, &CJapanTestDlg::OnBnClickedCmdsend)
 END_MESSAGE_MAP()
 
 
@@ -44,8 +50,17 @@ BOOL CJapanTestDlg::OnInitDialog()
 	SetIcon(m_hIcon, FALSE);		// 작은 아이콘을 설정합니다.
 
 	// TODO: 여기에 추가 초기화 작업을 추가합니다.
+	m_watercmd.SetItemHeight(-1,20);
+	m_watercmd.AddString(_T("4F"));
+	m_watercmd.AddString(_T("46"));
+	m_watercmd.AddString(_T("80"));
+	m_watercmd.SetCurSel(0);
+
+	CString comboitem;
+	m_watercmd.GetLBText(m_watercmd.GetCurSel(), comboitem);
+	m_cmdstring.SetWindowText(comboitem);
 	//
-	AQDevice.initAQNFC(this, ReadEventFunc);
+	AQDevice.initWaterCtrl(this, ReadEventFunc, DebugFunc);
 
 	BOOL b = test.initAQdeviceCmd(m_hWnd, _T("DualDlleMbedded.dll"));
 	test.NFCAtypeConnect(this, AtypEventMessageCall, MtypEventMessageCall, DisConnectEventMessageCall);
@@ -211,4 +226,39 @@ void  CJapanTestDlg::DebugWrite(CString data)
 	m_DebugView.AddString(data);
 	int count = m_DebugView.GetCount();
 	m_DebugView.SetCurSel(m_DebugView.GetCount()-1);
+}
+DWORD WINAPI CJapanTestDlg::DebugFunc(LPVOID lpThreadParameter, byte* data, int datalen, bool bsend)
+{
+	CJapanTestDlg* mdlg = (CJapanTestDlg*)lpThreadParameter;
+	return mdlg->DebugMessage(data, datalen, bsend);
+}
+DWORD  CJapanTestDlg::DebugMessage(byte* data, int datalen, bool bsend)
+{
+	CString str = _T("PCB>> ");
+	if(bsend==false)
+		str = _T("PCB<< ");
+	str += byteToHexbyteValue(data, datalen);
+	DebugWrite(str.GetBuffer(0));
+	return 0;
+}
+void CJapanTestDlg::OnCbnSelchangeWatercmd()
+{
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	CString comboitem;
+	m_watercmd.GetLBText(m_watercmd.GetCurSel(), comboitem);
+	m_cmdstring.SetWindowText(comboitem);
+}
+
+void CJapanTestDlg::OnBnClickedCmdsend()
+{
+	// TODO: 여기에 컨트롤 알림 처리기 코드를 추가합니다.
+	CString str;
+	byte cmddata[MAX_COMMANDDATA];
+	int cmddatalen = MAX_COMMANDDATA;
+	//
+	m_cmdstring.GetWindowText(str);
+	cmddatalen = ChangeHexCord(str, cmddata, cmddatalen);
+	DebugWrite(_T("----------command start--------------------------"));
+	AQDevice.CommandSend((CWaterCmdFormat::WaterCmd)cmddata[0]);
+	DebugWrite(_T("-----------command end-------------------------"));
 }

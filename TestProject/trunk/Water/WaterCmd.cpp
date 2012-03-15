@@ -3,8 +3,11 @@
 #include <tchar.h>
 #define  MAX_REGDATA 4096
 #define  MAX_REGDATABIG 65536
-#define  RESP_WAITTIMEOUT 700
+#define  RESP_WAITTIMEOUT 5000
 #define  STATEEVENT_WAITTIMEOUT 1000
+
+#define THREAD_LOOPTIME 200
+#define EVENTTHREAD_LOOPTIME 3000
 
 //싱글턴 객체
 CWaterCmd* CWaterCmd::AQdeviceSingle=NULL;
@@ -32,6 +35,7 @@ CWaterCmd::CWaterCmd(void):
 RespFuncFlag(CWaterCmdFormat::water_none),
 NfcReceivelen(0),
 watercheckfunc(NULL),
+waterdebug(NULL),
 lpEventTaget(NULL)
 {
 }
@@ -68,11 +72,12 @@ void CWaterCmd::Release(void)
 //|NFC 기능 생성 메니저
 //|
 //---------------------------------------------------------------
-CWaterCmdFormat::WaterErrorCode CWaterCmd::initAQNFC(LPVOID lpThreadParameter, WATERCHECKFUNC_ROUTINE _watercheckfunc)
+CWaterCmdFormat::WaterErrorCode CWaterCmd::initWaterCtrl(LPVOID lpThreadParameter, WATERCHECKFUNC_ROUTINE _watercheckfunc, WATERDEBUGFUNC_ROUTINE _debugfunc)
 {
 	CWaterCmdFormat::WaterErrorCode ErrorCode = CWaterCmdFormat::Any_E_None;
 	lpEventTaget=lpThreadParameter;
 	watercheckfunc= _watercheckfunc;
+	waterdebug = _debugfunc;
 	//COM 포트 레지스트리 검색
 	//에러 출력 데이터 버퍼
 	memset(&RespErrorData[0], NULL, MAX_COMMANDDATA);
@@ -157,6 +162,34 @@ UINT CWaterCmd::makeCommandData(CWaterCmdFormat::WateAddress cmd, byte* data, in
 }
 //--------------------------------------------------------------
 //|
+//|
+//|
+//---------------------------------------------------------------
+//Command Data
+UINT CWaterCmd::makeCommandData(CWaterCmdFormat::WateAddress cmd, byte data, byte* CommandData, int& CommandDatalen)
+{
+	memset(CommandData, NULL, CommandDatalen);
+	//cmd len + data len
+	CommandDatalen = 0;
+	//STX
+	CommandData[CommandDatalen++]=CWaterCmdFormat::stx_format;
+	//Address PC(0x53), PCB(0x5A)
+	CommandData[CommandDatalen++]=cmd;
+	//data
+	CommandData[CommandDatalen++]=data;
+	//ETX
+	CommandData[CommandDatalen++]=0x03;
+	//BBC
+	//check bit
+	byte checkbit;
+	ComputeCrc(&CommandData[0], CommandDatalen, checkbit);
+	CommandData[CommandDatalen++]=checkbit;
+	//CR
+	CommandData[CommandDatalen++]=0x0D;
+	return (CommandDatalen);
+}
+//--------------------------------------------------------------
+//|
 //| 
 //|
 //---------------------------------------------------------------
@@ -169,7 +202,7 @@ int CWaterCmd::GetNfcLoddingData(byte* data, int& datalen)
 		BYTE checkBool=0xFF;
 		if(NfcReceiveData[0]==0x02&& NfcReceiveData[5]==0x0D)
 		{
-			datalen=5;
+			datalen=6;
 			if(checkBool)
 			{
 				memcpy(&data[0], &NfcReceiveData[0], datalen);
@@ -231,7 +264,7 @@ BOOL CWaterCmd::NfcLoop()
 				}break;
 			default:
 				{
-
+					RespEvent.SetEvent();
 				}break;
 			}
 		}
@@ -249,13 +282,15 @@ CWaterCmdFormat::WaterErrorCode CWaterCmd::NfcResponseLoop(CWaterCmdFormat::Wate
 	Resplen=MAX_COMMANDDATA;
 	//check bit
 	byte checkbit;
-	ComputeCrc(&data[0], readlen-1, checkbit);
+	ComputeCrc(&data[0], readlen-2, checkbit);
 
 	//
-	if((data[readlen-1]^checkbit)==CWaterCmdFormat::Any_Ok)
+	if((data[readlen-2]^checkbit)==CWaterCmdFormat::Any_Ok)
 	{
 		//Response command
 		func=(CWaterCmdFormat::WaterCheck)data[2];
+		Resplen = readlen;
+		memcpy(&RespData[0], &data[0], Resplen);
 		//
 		return CWaterCmdFormat::Any_Ok;
 	}
@@ -271,10 +306,11 @@ BOOL CWaterCmd::NfcEventLoop()
 	//
 	byte CommandData[MAX_COMMANDDATA];
 	int  CommandDatalen=MAX_COMMANDDATA;
-	byte SendData[MAX_COMMANDDATA];
-	int  SendDatalen = 1;
-	SendData[0] = CWaterCmdFormat::watercmd_watercheck;
-	makeCommandData(CWaterCmdFormat::address_pc, &SendData[0], SendDatalen, &CommandData[0], CommandDatalen);
+	makeCommandData(CWaterCmdFormat::address_pc, (byte)CWaterCmdFormat::watercmd_watercheck, &CommandData[0], CommandDatalen);
+	//디버그 메시지
+	if(waterdebug)
+		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
+	section.Lock();
 	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
 	//1초 대기
 	EventRespEvent.WaitForEvent(RESP_WAITTIMEOUT);
@@ -285,12 +321,16 @@ BOOL CWaterCmd::NfcEventLoop()
 	case CWaterCmdFormat::water_run:
 	case CWaterCmdFormat::water_error:
 		{
+			//받은 디버그 데이터
+			if(waterdebug)
+				waterdebug(lpEventTaget, &RespData[0], Resplen, false);
 			if(watercheckfunc)
 			{
 				watercheckfunc(lpEventTaget, RespFuncFlag);
 			}
 		}break;
 	}
+	section.Unlock();
 	return 0;
 }
 
@@ -450,4 +490,30 @@ void CWaterCmd::byteEndianChangeshort(byte* _data, int& _value)
 	_value=0;
 	_value |= (((int)_data[0])<<8)&0x0000FF00;
 	_value |= ((int)_data[1])&0x000000FF;
+}
+//--------------------------------------------------------------
+//|
+//| 명렁어 보내기
+//|
+//---------------------------------------------------------------
+void CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
+{
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	makeCommandData(CWaterCmdFormat::address_pc, ((byte)data), &CommandData[0], CommandDatalen);
+	//디버그 메시지
+	if(waterdebug)
+		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
+	section.Lock();
+	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
+
+	//2초 대기
+	if(RespEvent.WaitForEvent(RESP_WAITTIMEOUT)==FALSE)
+	{
+		//
+		if(waterdebug)
+			waterdebug(lpEventTaget, &RespData[0], Resplen, false);
+	}
+	section.Unlock();
 }

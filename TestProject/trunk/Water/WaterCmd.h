@@ -8,13 +8,20 @@
 //Reader Event Func
 typedef DWORD (WINAPI *WATERCHECKFUNC)(LPVOID lpThreadParameter, CWaterCmdFormat::WaterCheck check);
 typedef WATERCHECKFUNC WATERCHECKFUNC_ROUTINE;
+//디버그용 함수(Water
+typedef DWORD (WINAPI *WATERDEBUGFUNC)(LPVOID lpThreadParameter, byte* data, int datalen, bool bsend);
+typedef WATERDEBUGFUNC WATERDEBUGFUNC_ROUTINE;
 class CWaterCmd
 {
+	//동기화
+	CAutoCriticalSection section;
 	//싱글턴 객체
 	static CWaterCmd* AQdeviceSingle;
 
 	//Reader Func
 	WATERCHECKFUNC_ROUTINE watercheckfunc;
+	//debug func
+	WATERDEBUGFUNC_ROUTINE waterdebug;
 	//이벤트를 받을 클래스 객체
 	LPVOID lpEventTaget;
 
@@ -59,6 +66,8 @@ class CWaterCmd
 	void ComputeCrc(byte *Data, int Length, byte& chBlock);
 	//Command Data
 	UINT makeCommandData(CWaterCmdFormat::WateAddress cmd, byte* data, int datalen, byte* CommandData, int& CommandDatalen);
+	//
+	UINT makeCommandData(CWaterCmdFormat::WateAddress cmd, byte data, byte* CommandData, int& CommandDatalen);
 	//실제 파서할 데이터 추출 함수
 	int GetNfcLoddingData(byte* data, int& datalen);
 	//이벤트 루프
@@ -85,7 +94,10 @@ public:
 	//소멸자
 	~CWaterCmd(void);
 	//NFC 기능 생성 메니저
-	CWaterCmdFormat::WaterErrorCode initAQNFC(LPVOID lpThreadParameter, WATERCHECKFUNC_ROUTINE _watercheckfunc);
+	CWaterCmdFormat::WaterErrorCode initWaterCtrl(LPVOID lpThreadParameter, WATERCHECKFUNC_ROUTINE _watercheckfunc, WATERDEBUGFUNC_ROUTINE _debugfunc);
+
+	//
+	void CommandSend(CWaterCmdFormat::WaterCmd data);
 
 	//디바이스 다시 초기화(시리얼 포트까지 초기화)
 	BOOL ModeReset_init();
