@@ -53,6 +53,13 @@ LRESULT CCancelPointidentityDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, 
 	//스래드 생성
 	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
+	memset(&fontinfo, 0, sizeof(LOGFONT));
+	fontinfo.lfHeight   = 60;
+	fontinfo.lfWeight   = 30;
+	fontinfo.lfWeight   = FW_BOLD;
+	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("MS UI Gothic"));
+	fontcolor=0;
+
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -166,6 +173,7 @@ BOOL CCancelPointidentityDlg::OnEraseBkgnd(CDCHandle dc)
 			SIZE bmSize;
 			bit.GetSize(bmSize);
 			pOldBitmap = pMemDC -> SelectBitmap(bit);
+			DrawWhiteText(pMemDC);
 			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 			pMemDC -> SelectBitmap(pOldBitmap);
 			delete pMemDC;
@@ -221,4 +229,24 @@ void CCancelPointidentityDlg::ImageChange(int _ImageNum)
 void CCancelPointidentityDlg::DrawAnimation()
 {
 
+}
+//--------------------------------------------------------------
+//|
+//|텍스트 쓴다
+//|
+//---------------------------------------------------------------
+void CCancelPointidentityDlg::DrawWhiteText(CDC* pDC)
+{
+	CFont font;
+	font.CreateFontIndirect(&fontinfo);
+	int nOldMode = pDC->SetBkMode(TRANSPARENT);
+	pDC->SetTextColor(fontcolor);
+	HFONT hOldFont  = pDC->SelectFont (font);
+	//취소 포인트
+	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(491,144,686,180), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	//취소금액
+	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(491,260,686,301), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+
+	pDC->SelectFont (hOldFont);
+	pDC->SetBkMode(nOldMode);
 }

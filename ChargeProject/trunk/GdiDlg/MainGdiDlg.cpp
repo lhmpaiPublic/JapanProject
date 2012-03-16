@@ -159,7 +159,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//
 	ThreadMakeObject();
 
-	GlobalShare.cardpoint=_T("1000");
+	GlobalShare.cardpoint=_T("4000");
+	GlobalShare.chargepoint=_T("2000");
+	GlobalShare.chargemoney=_T("3000");
+	GlobalShare.balancepoint=_T("4000");
 }
 //--------------------------------------------------------------
 //|

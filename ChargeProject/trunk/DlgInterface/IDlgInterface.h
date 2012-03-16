@@ -9,6 +9,9 @@
 //전체 공용 데이터
 struct SharData{
 	CString cardpoint;
+	CString chargepoint;
+	CString chargemoney;
+	CString balancepoint;
 };
 extern SharData GlobalShare;
 //--------------------------------------------------------------

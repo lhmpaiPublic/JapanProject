@@ -162,6 +162,7 @@ BOOL CContainerSetDlg::OnEraseBkgnd(CDCHandle dc)
 			SIZE bmSize;
 			bit.GetSize(bmSize);
 			pOldBitmap = pMemDC -> SelectBitmap(bit);
+			DrawWhiteText(pMemDC);
 			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 			pMemDC -> SelectBitmap(pOldBitmap);
 			delete pMemDC;

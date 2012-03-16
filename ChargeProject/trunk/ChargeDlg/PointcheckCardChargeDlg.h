@@ -27,6 +27,10 @@ class CPointcheckCardChargeDlg : public CDialogImpl<CPointcheckCardChargeDlg>,pu
 	BOOL bDestoryFlag;
 	//
 	HWND hWnd;
+	//폰트 설정
+	LOGFONT fontinfo;
+	//폰트 칼라
+	COLORREF fontcolor;
 public:
 	//이미지
 	static enum BackgrandSelect{
@@ -130,4 +134,6 @@ public:
 	//|
 	//---------------------------------------------------------------
 	virtual void DrawAnimation();
+	//
+	void DrawWhiteText(CDC* pDC);
 };
