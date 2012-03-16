@@ -53,6 +53,8 @@ class CMainGdiDlg
 
 	//에러 창 UI
 	CErrorPopDlg* dlgError;
+	//충전 에러장 UI
+	CChargeErrorPopDlg* dlgChargeError;
 	//dlg 생성
 	typedef CAtlMap<DlgKind,IMainGdiDlg*> MyDlg;
 	typedef CAtlMap<DlgKind,IMainGdiDlg*>::CPair* MyDlgPair;

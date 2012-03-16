@@ -11,6 +11,8 @@
 #include <InitGuid.h>
 #include <imaging.h>
 #endif //WINCE
+
+#define BUT_MAXNUM	3
 //--------------------------------------------------------------
 //|
 //|»ý¼ºÀÚ

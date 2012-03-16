@@ -27,7 +27,7 @@ LRESULT CPointPurchaseidentityDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
-	backimage.push_back(IDB_ZDLGBACK_NOWPOINT_01);
+	backimage.push_back(IDB_ZDLGBACK_BUYPOINT_01);
 
 	CBitmapHandle bit;
 	_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);

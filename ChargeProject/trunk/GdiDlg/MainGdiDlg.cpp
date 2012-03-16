@@ -154,6 +154,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	ActiveDlg = dlgmanuselect;
 	//에러창
 	dlgError = new CErrorPopDlg();
+	//충전 에러창
+	dlgChargeError = new CChargeErrorPopDlg();
 	//
 	ThreadMakeObject();
 
@@ -211,6 +213,7 @@ void CMainGdiDlg::DrawPaint()
 //|
 //---------------------------------------------------------------
 static int looptemp = 0;
+static int loopchargetemp = 0;
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	BOOL b=FALSE;
@@ -306,6 +309,13 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgpointcheckcardcharge;
 			dlgWater[dlgpointcheckcardcharge]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGESELECTMANU_CARDCHARGE:
+		{
+			static int staticchargeerror = 0;
+			loopchargetemp = 5;
+			dlgChargeError->init((CChargeErrorPopDlg::ChargeErrorImageListSet)staticchargeerror++);
+			dlgChargeError->DoModal(hWnd);
 		}break;
 	case IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01:
 		{
@@ -432,6 +442,13 @@ void CMainGdiDlg::MainThreadFunc()
 	{
 		looptemp = 0;
 		dlgError->EndDialog(0);
+
+	}
+	loopchargetemp--;
+	if(loopchargetemp<= 0 && dlgChargeError->bDestoryFlag==FALSE)
+	{
+		loopchargetemp = 0;
+		dlgChargeError->EndDialog(0);
 
 	}
 }

@@ -344,6 +344,16 @@ void CSuperStatic::StaticClear()
 		m_hRgn.DeleteObject();
 	}
 }
+void CSuperStatic::DrawImageChange(int _mgnum)
+{
+	if(_mgnum >= 0 && _mgnum < (int)butimage.size())
+	{
+		mgnum=_mgnum;
+		InvalidateRect(NULL);
+		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+		UpdateWindow();
+	}
+}
 //--------------------------------------------------------------
 //|
 //|버튼 이미지 저장(이미지만 4단계의 이미지로 분리한다)
@@ -378,7 +388,7 @@ BOOL CSuperStatic::DivideHbitmap(CBitmap hbit, UINT imgcount, BOOL _bXCount)
 		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
 		CBitmap hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
 
-		for(int divide = 0; divide<BUT_MAXNUM; divide++)
+		for(int divide = 0; divide<(int)imgcount; divide++)
 		{
 			void *pBmpBits = NULL;
 			CBitmapHandle h32BitBmp;
@@ -392,13 +402,11 @@ BOOL CSuperStatic::DivideHbitmap(CBitmap hbit, UINT imgcount, BOOL _bXCount)
 				//최종 이미지
 				if(_bXCount)
 				{
-					::StretchBlt(hMemDC, 0, 0, width*divide, Height,hBmpDC, bmpInfo32.bmWidth - (width*divide), 0, width*divide,Height, SRCCOPY);
-					::StretchBlt(hMemDC, width* divide, 0, bmpInfo32.bmWidth - (width*divide), Height,hBmpDC, 0, 0, bmpInfo32.bmWidth - (width*divide),Height, SRCCOPY);	
+					::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, Height,hBmpDC, width*divide, 0, bmpInfo32.bmWidth,Height, SRCCOPY);	
 				}
 				else
 				{
-					::StretchBlt(hMemDC, 0, 0, width, Height*divide,hBmpDC, 0, bmpInfo32.bmHeight - (Height*divide), width, Height*divide, SRCCOPY);
-					::StretchBlt(hMemDC, 0, Height* divide, width, bmpInfo32.bmHeight - (Height*divide),hBmpDC, 0, 0, width,bmpInfo32.bmHeight - (Height*divide), SRCCOPY);					
+					::StretchBlt(hMemDC, 0, 0, width, bmpInfo32.bmHeight, hBmpDC, 0, Height*divide, width,bmpInfo32.bmHeight, SRCCOPY);					
 				}	
 				::SelectObject(hMemDC, hOldBmp);
 				butimage.push_back(h32BitBmp);
@@ -408,7 +416,7 @@ BOOL CSuperStatic::DivideHbitmap(CBitmap hbit, UINT imgcount, BOOL _bXCount)
 		::DeleteDC(hBmpDC);
 		::DeleteDC(hMemDC);
 		::DeleteDC(hdc);
-		if(butimage.size()==BUT_MAXNUM)
+		if(butimage.size()==imgcount)
 			return TRUE;
 	}
 	return FALSE;

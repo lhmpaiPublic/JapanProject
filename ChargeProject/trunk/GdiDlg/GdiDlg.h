@@ -74,6 +74,8 @@ static enum DlgKind{
 #include "../ChargeDlg/ChargePurchasePointDlg.h"
 //구매 충전 토탈 포인트 확인
 #include "../ChargeDlg/ChargeTotalPointDlg.h"
+//충전 에러 출력 창
+#include "../ChargeDlg/ChargeErrorPopDlg.h"
 
 //
 //총괄 창

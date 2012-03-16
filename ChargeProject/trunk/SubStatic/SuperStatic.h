@@ -72,6 +72,8 @@ public:
 	//이미지 삭제
 	void StaticClear();
 	//
+	void DrawImageChange(int _mgnum);
+	//
 	BOOL DivideHbitmap(CBitmap hbit, UINT imgcount, BOOL _bXCount);
 #ifdef WINCE
 	BOOL MakeResource(HMODULE hMod, UINT resId, LPCWSTR type, UINT imgcount, BOOL _bXCount);

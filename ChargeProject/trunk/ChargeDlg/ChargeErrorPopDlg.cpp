@@ -16,6 +16,10 @@ hWnd(NULL)
 }
 void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset)
 {
+	if(_listset > overflowpoint ||_listset < blackcard)
+	{
+		_listset=blackcard;
+	}
 	listsetvalue = _listset;
 }
 

@@ -16,6 +16,10 @@ hWnd(NULL)
 }
 void CErrorPopDlg::init(ErrorImageListSet _listset)
 {
+	if(_listset > watercolding ||_listset < agianandinquiry)
+	{
+		_listset=agianandinquiry;
+	}
 	listsetvalue = _listset;
 }
 

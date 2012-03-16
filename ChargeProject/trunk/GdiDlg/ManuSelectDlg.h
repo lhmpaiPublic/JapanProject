@@ -43,6 +43,10 @@ public:
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
+	static enum WaterListSet{
+		wateruse=0x00,
+		watermaking=0x01,
+	};
 	//======================================================//
 	//			
 	//======================================================//

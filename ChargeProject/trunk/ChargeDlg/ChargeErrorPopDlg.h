@@ -27,10 +27,10 @@ public:
 	//
 	BOOL bDestoryFlag;
 	static enum ChargeErrorImageListSet{
-		agianandinquiry=0x00,
-		cardnotusing=0x01,
-		cardpointshortage=0x02,
-		expirationcard=0x03,
+		blackcard=0x00,
+		expirationcard=0x01,
+		callcenter=0x02,
+		overflowpoint=0x03
 	};
 	//팝업 이미지 list id
 	ChargeErrorImageListSet listsetvalue;

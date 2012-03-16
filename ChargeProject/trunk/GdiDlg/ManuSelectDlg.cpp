@@ -81,6 +81,9 @@ LRESULT CManuSelectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 
 	if(charge.IsWindow())
 		charge.DestroyWindow();
+	if(waterstate.IsWindow())
+		waterstate.DestroyWindow();
+
 
 	//이미지 ID 제거
 	backimage.clear();
@@ -127,6 +130,12 @@ void CManuSelectDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
 	if(point.x < 100 && point.y < 100)
 		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
+	else
+	{
+		static int imgnum = 0;
+		waterstate.DrawImageChange(imgnum++);
+		imgnum%=2;
+	}
 }
 //--------------------------------------------------------------
 //|
