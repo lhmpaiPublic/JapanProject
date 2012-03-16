@@ -123,7 +123,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	dlgWater[dlgpointcheckcardcharge]=&pointcheckcardchargedlg;
 	//
 	pointcheckcarddetectdlg.Create(hWnd);
-	dlgWater[dlgpointcheckcardcharge]=&pointcheckcarddetectdlg;
+	dlgWater[dlgpointcheckcarddetect]=&pointcheckcarddetectdlg;
 	//
 	rollbackchargeidentitydlg.Create(hWnd);
 	dlgWater[dlgrollbackchargeidentity]=&rollbackchargeidentitydlg;
@@ -210,6 +210,7 @@ void CMainGdiDlg::DrawPaint()
 //| 버튼 클릭 이벤트 메시지
 //|
 //---------------------------------------------------------------
+static int looptemp = 0;
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	BOOL b=FALSE;
@@ -247,6 +248,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_MANUSELECTDLGBTN_BUYTHIS:
 		{
 			static int staticimagenum = 0;
+			looptemp = 5;
 			dlgError->init((CErrorPopDlg::ErrorImageListSet)staticimagenum++);
 			dlgError->DoModal(hWnd);
 		}break;
@@ -421,7 +423,6 @@ DWORD WINAPI CMainGdiDlg::ThreadProcess(LPVOID lpArg)
 //| 
 //|
 //---------------------------------------------------------------
-static int looptemp = 0;
 void CMainGdiDlg::MainThreadFunc()
 {
 	if(dlgWater[ActiveDlg])

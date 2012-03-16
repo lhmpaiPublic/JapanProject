@@ -54,7 +54,7 @@ LRESULT CDebugDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 	DebugMessage.Attach(GetDlgItem(IDC_LIST_DEBUGMESSAGE));
 
 	//
-	SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE);
+	//SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE);
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -171,7 +171,7 @@ void CDebugDlg::OutputString()
 			//if(SUCCEEDED(SendMessageTimeout( _listbox, LB_ADDSTRING, 0, (LPARAM) pdt,SMTO_ABORTIFHUNG,500,&dwresult)))
 			//{
 			// 리스트 박스의 컨텐츠 개수만큼 커서를 아래로 이동시킨다.
-			dwresult = DebugMessage.GetCount();
+			dwresult = DebugMessage.GetCount()-1;
 			DebugMessage.SetCurSel(dwresult);
 			//추가 후 하나 제거
 			qData.pop();
