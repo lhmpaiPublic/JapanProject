@@ -112,7 +112,22 @@ CString HCTypeChanger::Changbytetohex(BYTE* byt, int len)
 		return rest;
 	return "";
 }
-
+//--------------------------------------------------------------
+//|
+//|BYTE를 string으로 변환
+//|
+//---------------------------------------------------------------
+CString HCTypeChanger::Changbytetostring(BYTE* byt, int len)
+{
+	CString temp;
+	CString rest="";
+	for( int i = 0; i < (int)len; i++ )
+	{
+		temp.Format(_T("%d"), byt[i]);
+		rest += temp;
+	}
+	return rest;
+}
 //--------------------------------------------------------------
 //|
 //|Hex스트링을값을 문자스트링값으로 변환한다(예 "303041413961"=>"00AA9a"

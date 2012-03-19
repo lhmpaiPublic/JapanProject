@@ -54,6 +54,9 @@ class CUserIdidentityDlg : public CDialogImpl<CUserIdidentityDlg>,public IMainGd
 	LOGFONT fontinfo;
 	//폰트 칼라
 	COLORREF fontcolor;
+	//id
+	byte userid[MAXLEN_CRADDATA];
+	int useridlen;
 public:
 	//이미지
 	static enum BackgrandSelect{

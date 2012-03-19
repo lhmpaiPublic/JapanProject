@@ -41,6 +41,8 @@ public:
 	static CString Changcharbyhex(CString pass);
 	//
 	static CString Changbytetohex(BYTE* byt, int len);
+	//
+	static CString Changbytetostring(BYTE* byt, int len);
 	//1Byte문자를 Hex2Byte로
 	static CString Chang1Byteby2Hex(CString pass);
 	//핵사 스트링값을 문자 스트링값으로 변환

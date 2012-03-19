@@ -113,6 +113,7 @@ void CAllCancelInquireDlg::OnMouseMove(UINT nFlags, CPoint point)
 //---------------------------------------------------------------
 void CAllCancelInquireDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 {
+	EndDialog(0);
 	GetParent().PostMessage(WM_BUTTONLICKMSG, nID);
 }
 //--------------------------------------------------------------

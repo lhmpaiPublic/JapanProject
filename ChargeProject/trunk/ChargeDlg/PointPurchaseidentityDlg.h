@@ -54,6 +54,9 @@ class CPointPurchaseidentityDlg : public CDialogImpl<CPointPurchaseidentityDlg>,
 	LOGFONT fontinfo;
 	//폰트 칼라
 	COLORREF fontcolor;
+	//money
+	byte chargemoney[MAXLEN_CRADDATA];
+	int chargelen;
 public:
 	//이미지
 	static enum BackgrandSelect{

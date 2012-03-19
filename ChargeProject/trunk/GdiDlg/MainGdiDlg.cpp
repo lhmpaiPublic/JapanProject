@@ -8,7 +8,10 @@
 //---------------------------------------------------------------
 //스래드 타임아웃
 #define THREAD_LOOPTIME 1000
+//정수기 공유 data
 SharData GlobalShare;
+//카드 Data
+CardSharData CardShare;
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -38,7 +41,7 @@ CMainGdiDlg::~CMainGdiDlg()
 //---------------------------------------------------------------
 void CMainGdiDlg::Release()
 {
-	test.NFCDisConnect();
+	cardTtrl.NFCDisConnect();
 
 	if(WaterClose.IsWindow())
 		WaterClose.DestroyWindow();
@@ -79,8 +82,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	DebugDlg->Write(_T("유니코드 테스트"));
 	DebugDlg->Write(_T("English 한글"));
 
-	BOOL b = test.initAQdeviceCmd(hWnd, _T("DualDlleMbedded.dll"));
-	test.NFCAtypeConnect(this, AtypEventMessageCall, MtypEventMessageCall, DisConnectEventMessageCall);
+	BOOL b = cardTtrl.initAQdeviceCmd(hWnd, _T("DualDlleMbedded.dll"));
+	cardTtrl.NFCAtypeConnect(this, AtypEventMessageCall, MtypEventMessageCall, DisConnectEventMessageCall);
 
 	//정수기 PCB
 	//
@@ -156,6 +159,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	dlgError = new CErrorPopDlg();
 	//충전 에러창
 	dlgChargeError = new CChargeErrorPopDlg();
+	//충전 전체 취소 확인 창
+	chargeallcancel = new CAllCancelInquireDlg();
 	//
 	ThreadMakeObject();
 
@@ -163,6 +168,9 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	GlobalShare.chargepoint=_T("2000");
 	GlobalShare.chargemoney=_T("3000");
 	GlobalShare.balancepoint=_T("4000");
+
+	//카드 접촉을 왜 했는지 판단하는 flage
+	CardShare.detecflage=carddetectflage_none;
 }
 //--------------------------------------------------------------
 //|
@@ -309,28 +317,42 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 	{
 	case IDC_ZBTN_CHARGESELECTMANU_POINTIDENTITY:
 		{
-			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgpointcheckcardcharge;
-			dlgWater[dlgpointcheckcardcharge]->Show(SW_SHOW);
-		}break;
-	case IDC_ZBTN_CHARGESELECTMANU_CARDCHARGE:
-		{
-			static int staticchargeerror = 0;
-			loopchargetemp = 5;
-			dlgChargeError->init((CChargeErrorPopDlg::ChargeErrorImageListSet)staticchargeerror++);
-			dlgChargeError->DoModal(hWnd);
-		}break;
-	case IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01:
-		{
+			//카드 접촉을 왜 했는지 판단하는 flage
+			CardShare.detecflage=carddetectflage_pointcheckcarddetect;
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgpointcheckcarddetect;
 			dlgWater[dlgpointcheckcarddetect]->Show(SW_SHOW);
 		}break;
+// 	case IDC_ZBTN_CHARGESELECTMANU_CARDCHARGE:
+// 		{
+// 			static int staticchargeerror = 0;
+// 			loopchargetemp = 5;
+// 			dlgChargeError->init((CChargeErrorPopDlg::ChargeErrorImageListSet)staticchargeerror++);
+// 			dlgChargeError->DoModal(hWnd);
+// 		}break;
+	case IDC_ZBTN_CHARGESELECTMANU_CARDCHARGE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgpointpurchaseidentity;
+			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_POINTCHECKCARDCHARGE_CARDCHARGE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgpointpurchaseidentity;
+			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
+		}break;
 	case IDC_ZBTN_POINTCHECKCARDDETECT_BACKGO_02:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgrollbackchargeidentity;
-			dlgWater[dlgrollbackchargeidentity]->Show(SW_SHOW);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_ROLLBACKCHARGEIDENTITY_PAYMENTCOMPLETE:
 		{
@@ -341,22 +363,36 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_ZBTN_CANCELPOINTIDENTITY_BACKGO_01:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargetotalpoint;
+			dlgWater[dlgchargetotalpoint]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CANCELPOINTIDENTITY_CHARGECANCEL:
+		{
+			//카드 접촉을 왜 했는지 판단하는 flage
+			CardShare.detecflage=carddetectflage_cancelpointidentity;
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgchargeidentitycarddetect;
 			dlgWater[dlgchargeidentitycarddetect]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_CHARGEIDENTITYCARDDETECT_BACKGO_02:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgchargecancelcomplete;
-			dlgWater[dlgchargecancelcomplete]->Show(SW_SHOW);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_CHARGECANCELCOMPLETE_CANCELCOMPLETE:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgpointpurchaseidentity;
-			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_BACKGO_01:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_POINTPURCHASEIDENTITY_CARDCHARGE:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlguserididentity;
@@ -365,20 +401,50 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_ZBTN_USERIDIDENTITY_BACKGO_01:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgpointpurchaseidentity;
+			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_USERIDIDENTITY_CARDCHARGE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgchargepurchasepoint;
 			dlgWater[dlgchargepurchasepoint]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_CHARGEPURCHASEPOINT_BACKGO_01:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgchargetotalpoint;
-			dlgWater[dlgchargetotalpoint]->Show(SW_SHOW);
+			ActiveDlg = dlguserididentity;
+			dlgWater[dlguserididentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGEPURCHASEPOINT_CARDCHARGE:
+		{
+			//카드 접촉을 왜 했는지 판단하는 flage
+			CardShare.detecflage=carddetectflage_chargeidentity;
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargeidentitycarddetect;
+			dlgWater[dlgchargeidentitycarddetect]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGEPURCHASEPOINT_TOP:
+		{
+			chargeallcancel->DoModal(hWnd);
 		}break;
 	case IDC_ZBTN_CHARGETOTALPOINT_PAYMENTCOMPLETE:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgnull;
-			ShowWindow(hWnd, SW_SHOW);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGETOTALPOINT_CANCELLATION:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgcancelpointidentity;
+			dlgWater[dlgcancelpointidentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_ALLCANCELINQUIRE_YES:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
 		}break;
 	}
 	return b;
@@ -481,10 +547,51 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 	senddata[3]=0x34;
 	senddata[4]=0x00;
 	senddata[5]=0x00;
-	NFCErrorCode err = test.DEA_Authkey(senddata, 4);
+	NFCErrorCode err = cardTtrl.DEA_Authkey(senddata, 4);
 	if(err == DE_OK)
 	{
-		DebugDlg->Write(_T("Mifare type key 인증"));
+		DebugDlg->Write(_T("Mifare type key AUTH"));
+		int outdatalen;
+		BYTE outdata[BUFFSIZE_1024];
+		DebugDlg->Write(_T("print Card data"));
+		for(int i = 0; i < 3; i++)
+		{
+			outdatalen=0;
+			err = cardTtrl.DEA_Read(4+i, &outdatalen, outdata);
+			if(err == DE_OK)
+			{
+				CString str;;
+				memcpy(&CardShare.serial[(CardDataKind)i][0], &outdata[1], MAXLEN_CRADDATA);
+				str.Format(_T("blockno:%d, data:%s"), 4+i, HCTypeChanger::byteToHexbyteValue(outdata, outdatalen));
+				DebugDlg->Write(str.GetBuffer(0));
+			}
+		}
+		//카드가 접촉 상태에서 어떤 상태에서 카드가 접촉했는지 판단하기 위한 루틴
+		switch (CardShare.detecflage)
+		{
+		case carddetectflage_none:
+			{
+
+			}break;
+		case carddetectflage_pointcheckcarddetect:
+			{
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgpointcheckcardcharge;
+				dlgWater[dlgpointcheckcardcharge]->Show(SW_SHOW);
+			}break;
+		case carddetectflage_chargeidentity:
+			{
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgchargetotalpoint;
+				dlgWater[dlgchargetotalpoint]->Show(SW_SHOW);
+			}break;
+		case carddetectflage_cancelpointidentity:
+			{
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgchargecancelcomplete;
+				dlgWater[dlgchargecancelcomplete]->Show(SW_SHOW);
+			}break;
+		}
 	}
 	return 0;
 }

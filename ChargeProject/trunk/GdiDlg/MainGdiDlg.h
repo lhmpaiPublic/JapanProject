@@ -55,6 +55,8 @@ class CMainGdiDlg
 	CErrorPopDlg* dlgError;
 	//충전 에러장 UI
 	CChargeErrorPopDlg* dlgChargeError;
+	//충전 전체 취소 확인 창
+	CAllCancelInquireDlg* chargeallcancel;
 	//dlg 생성
 	typedef CAtlMap<DlgKind,IMainGdiDlg*> MyDlg;
 	typedef CAtlMap<DlgKind,IMainGdiDlg*>::CPair* MyDlgPair;
@@ -75,7 +77,7 @@ class CMainGdiDlg
 
 	CWaterCmd WaterCtrl;
 
-	CAQdeviceCmd test;
+	CAQdeviceCmd cardTtrl;
 	//Atype Call back func
 	static DWORD WINAPI AtypEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen);
 	DWORD CMainGdiDlg::AtypEventMessage(byte* eventdata, int eventdatalen);
