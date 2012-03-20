@@ -188,7 +188,7 @@ void CChargeidentityCardDetectDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//카드 접촉을 왜 했는지 판단하는 flage
-		CardShare.detecflage=carddetectflage_none;
+		CardShare.detecflage=CWaterCmdFormat::carddetectflage_none;
 	}
 }
 

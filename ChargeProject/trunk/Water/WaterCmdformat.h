@@ -6,6 +6,11 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
+//공용 데이터
+//카드 read공유 데이터
+#define MAX_CARDDATA 3
+#define MAXLEN_CRADDATA 16
+
 class CWaterCmdFormat
 {
 public:
@@ -54,7 +59,49 @@ public:
 		Any_E_NotSerialPort = 0x02,
 		Any_E_None=0xFF
 	};
+	//카드 read 종류(시리얼번호, 사용가능포인트, 날짜)
+	static enum CardDataKind{
+		//0 블록
+		carddata_serial=0x00,
+		//1 블록
+		carddata_point=0x01,
+		//2 블록
+		carddata_date=0x02
+	};
+	//카드 접촉할 때 왜 했는지 알기 위한 flage
+	static enum CardDetectFlage{
+		//아무것도 아닌상태에서 카드 접촉
+		carddetectflage_none=0x00,
+		//pointcheck card detect
+		carddetectflage_pointcheckcarddetect=0x01,
+		//charge 확인 detect
+		carddetectflage_chargeidentity=0x02,
+		//충전 취소 detect
+		carddetectflage_cancelpointidentity=0x03,
+		//250ml 물 구매
+		carddetectflage_water250mlbuy=0x04,
+		//500ml 물 구매
+		carddetectflage_water500mlbuy=0x05
+	};
 };
+//전체 공용 데이터
+struct SharData{
+	CString cardpoint;
+	CString chargepoint;
+	CString chargemoney;
+	CString balancepoint;
+};
+extern SharData GlobalShare;
 
+
+struct CardSharData{
+	CWaterCmdFormat::CardDetectFlage detecflage;
+	byte serial[MAX_CARDDATA][MAXLEN_CRADDATA];
+};
+extern CardSharData CardShare;
+struct WaterPurchaseShareData{
+	CWaterCmdFormat::WaterCheck watercheckflage;
+};
+extern WaterPurchaseShareData WaterShare;
 #endif //__WATERCMDFORMAT_74F736E25AB94b5dA789E4730F58F2A1_H__
 
