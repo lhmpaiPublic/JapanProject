@@ -201,7 +201,10 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
 		{
 			if(chargelen<MAXLEN_CRADDATA)
+			{
 				chargemoney[chargelen++]=nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0;
+				memcpy(&ChargeShare.PurchaseMoney, &chargemoney[0], chargelen);
+			}
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			UpdateWindow();
@@ -348,7 +351,7 @@ void CPointPurchaseidentityDlg::DrawWhiteText(CDC* pDC)
 		money = HCTypeChanger::Changbytetostring(chargemoney, chargelen);
 	pDC->DrawText (money, -1, CRect(233,109,397,149), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//구입 포인트
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

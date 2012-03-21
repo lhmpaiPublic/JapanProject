@@ -232,7 +232,7 @@ void CChargeCancelCompleteDlg::DrawWhiteText(CDC* pDC)
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//현재 포인트 잔고
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(491,204,689,240), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(491,204,689,240), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

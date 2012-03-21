@@ -243,7 +243,7 @@ void CPointcheckCardChargeDlg::DrawWhiteText(CDC* pDC)
 	int nOldMode = pDC->SetBkMode(TRANSPARENT);
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(468,198,677,239), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(468,198,677,239), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

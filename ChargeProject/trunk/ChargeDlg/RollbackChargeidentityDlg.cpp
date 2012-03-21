@@ -238,11 +238,11 @@ void CRollbackChargeidentityDlg::DrawWhiteText(CDC* pDC)
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//충전 금액
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(491,116,683,161), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(491,116,683,161), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//금회 추가 포인트
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(491,199,683,240), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(491,199,683,240), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//함계 포인트
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(491,284,683,323), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(491,284,683,323), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

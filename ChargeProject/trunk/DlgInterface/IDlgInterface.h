@@ -6,46 +6,6 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-////전체 공용 데이터
-//struct SharData{
-//	CString cardpoint;
-//	CString chargepoint;
-//	CString chargemoney;
-//	CString balancepoint;
-//};
-//extern SharData GlobalShare;
-//
-////공용 데이터
-////카드 read공유 데이터
-//#define MAX_CARDDATA 3
-//#define MAXLEN_CRADDATA 16
-//enum CardDataKind{
-//	carddata_serial=0x00,
-//	carddata_point=0x01,
-//	carddata_date=0x02
-//};
-//enum CardDetectFlage{
-//	//아무것도 아닌상태에서 카드 접촉
-//	carddetectflage_none=0x00,
-//	//pointcheck card detect
-//	carddetectflage_pointcheckcarddetect=0x01,
-//	//charge 확인 detect
-//	carddetectflage_chargeidentity=0x02,
-//	//충전 취소 detect
-//	carddetectflage_cancelpointidentity=0x03,
-//	//250ml 물 구매
-//	carddetectflage_water250mlbuy=0x04,
-//	//500ml 물 구매
-//	carddetectflage_water500mlbuy=0x05
-//};
-//struct CardSharData{
-//	CardDetectFlage detecflage;
-//	byte serial[MAX_CARDDATA][MAXLEN_CRADDATA];
-//};
-//extern CardSharData CardShare;
-//struct WaterPurchaseSharData{
-//
-//};
 //--------------------------------------------------------------
 //|
 //|IOutput 인터페이스

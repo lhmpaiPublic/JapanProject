@@ -43,6 +43,8 @@ public:
 	static CString Changbytetohex(BYTE* byt, int len);
 	//
 	static CString Changbytetostring(BYTE* byt, int len);
+	//hex byte 배열 32 => 2로 변환
+	static CString byte2hextobyteValue(byte* data, int len) ;
 	//1Byte문자를 Hex2Byte로
 	static CString Chang1Byteby2Hex(CString pass);
 	//핵사 스트링값을 문자 스트링값으로 변환
@@ -55,5 +57,12 @@ public:
 	static int  ChangeHexCord(CString data, BYTE* hex, int& hexlen);
 	//처음부터 케릭터 문자들을 검색한다
 	static LPCTSTR FindChars(LPCTSTR p1, LPCTSTR p2);
+	//byte배열에서 길이 만큼의 스트링을 리턴한다
+	static CString byteTostringValue(byte* data, int len) ;
+
+	//string Long64로
+	static BOOL  stringtolong64(CString strdata, LONG64& long64data);
+	//Long64 string로
+	static BOOL  long64tostring(LONG64 long64data, CString& strdata);
 };
 #endif// __HCTYPECHANGER_B7A15A9D01DC403996FC45F7F92F52D3_H__

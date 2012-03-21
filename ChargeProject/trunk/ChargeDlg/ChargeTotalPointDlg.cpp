@@ -238,11 +238,11 @@ void CChargeTotalPointDlg::DrawWhiteText(CDC* pDC)
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//충전 금액
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(451,118,694,163), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(451,118,694,163), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//금회 추가 포인트
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(451,202,694,240), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(451,202,694,240), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//함계포인트
-	pDC->DrawText (GlobalShare.balancepoint, -1, CRect(451,285,694,325), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(451,285,694,325), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

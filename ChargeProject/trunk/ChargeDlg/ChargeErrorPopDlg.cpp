@@ -10,6 +10,7 @@
 CChargeErrorPopDlg::CChargeErrorPopDlg():
 bDestoryFlag(TRUE),
 AniSelectNum(0),
+listsetvalue(blackcard),
 hWnd(NULL)
 {
 
@@ -177,6 +178,6 @@ BOOL CChargeErrorPopDlg::OnEraseBkgnd(CDCHandle dc)
 //---------------------------------------------------------------
 void CChargeErrorPopDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	EndDialog(0);
-	GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_MANUSELECTDLGBTN_POINTCHARGE);
+	//EndDialog(0);
+	//GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_MANUSELECTDLGBTN_POINTCHARGE);
 }

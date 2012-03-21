@@ -1,6 +1,5 @@
 #include "stdafx.h"
 
-#define MAX_BUFF_SIZE 1024
 
 //--------------------------------------------------------------
 //|
@@ -121,7 +120,7 @@ BOOL CSerial::PortRead(byte *RespData, int& Resplen)
 	//기다리던 데이터가 오면 다음으로 넘어감
 	//DWORD dwEventMask; // 어떤 이벤트가 걸려서 넘여져 리턴 됬는지 담는곳
 	//데이터를 읽어 온다
-	CHAR  cData[MAX_BUFF_SIZE] = "";
+	CHAR  cData[BUFFSIZE_1024] = "";
 	DWORD dwBytes;
 	BOOL  bRes;
 	//EV_RXCHAR 마스크 플래그가 도착하는지 지켜 본다.

@@ -179,7 +179,7 @@ int HCTypeChanger::HexStringToCharString(CString st,CString& revel,CString bk)
 }
 //--------------------------------------------------------------
 //|
-//|스크링을 1바이트 문자를 2바이트 HEX로 변환한다
+//|1바이트 string를 2바이트 HEX string 로 변환한다
 //|
 //---------------------------------------------------------------
 CString HCTypeChanger::Chang1Byteby2Hex(CString pass)
@@ -269,6 +269,44 @@ CString HCTypeChanger::byteToHexbyteValue(byte* data, int len)
 }
 //--------------------------------------------------------------
 //|
+//|//byte배열에서 길이 만큼의 스트링을 리턴한다
+//|
+//---------------------------------------------------------------
+CString HCTypeChanger::byteTostringValue(byte* data, int len) 
+{
+	CString hex="";
+	for (int i = 0; i < len; i++) {
+		if(data[i]==NULL) break;
+		hex += data[i];
+	}
+	return hex;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+CString HCTypeChanger::byte2hextobyteValue(byte* data, int len) 
+{
+	CString hexstring="";
+	char charhex;
+	for(int i = 0 ; i < len ; i++ )
+	{
+		charhex = (data[(i*2)] & 0x0F) << 4;
+
+		if( data[(i*2)] > 0x39 )
+			charhex += 0x90;
+
+		charhex |= data[(i*2+1)] & 0x0F;
+
+		if( data[(i*2+1)] > 0x39 )
+			charhex += 0x09;
+		hexstring+=charhex;
+	}
+	return hexstring;
+}
+//--------------------------------------------------------------
+//|
 //|스트링2바이트의값을 BYTE핵사 값으로 변환한다
 //|
 //---------------------------------------------------------------
@@ -289,4 +327,32 @@ int  HCTypeChanger::ChangeHexCord(CString data, BYTE* hex, int& hexlen)
 			hex[i] += 0x09;
 	}
 	return hexlen;
+}
+//--------------------------------------------------------------
+//|
+//|byte 배열을 int64
+//|
+//---------------------------------------------------------------
+BOOL  HCTypeChanger::stringtolong64(CString strdata, LONG64& long64data)
+{
+	int stringlen = strdata.GetLength();
+	if(stringlen==0) return FALSE;
+	long64data=0;
+	for(int i = 0 ; i < stringlen; i++ )
+	{
+		long64data=long64data*10;
+		long64data+=strdata.GetAt(i)-0x30;
+	}
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL  HCTypeChanger::long64tostring(LONG64 long64data, CString& strdata)
+{
+	if(long64data<=0) return FALSE;
+	strdata.Format(_T("%d"), long64data);
+	return TRUE;
 }

@@ -10,6 +10,7 @@
 CErrorPopDlg::CErrorPopDlg():
 bDestoryFlag(TRUE),
 AniSelectNum(0),
+listsetvalue(agianandinquiry),
 hWnd(NULL)
 {
 
@@ -56,7 +57,8 @@ LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 	bDestoryFlag=FALSE;
 	//스래드 생성
 	//AniThread.Create(ThreadProcess, (LPVOID)this);
-	
+	//
+	SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE);	
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -181,6 +183,6 @@ BOOL CErrorPopDlg::OnEraseBkgnd(CDCHandle dc)
 //---------------------------------------------------------------
 void CErrorPopDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	EndDialog(0);
-	GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_MANUSELECTDLGBTN_POINTCHARGE);
+	//EndDialog(0);
+	//GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_MANUSELECTDLGBTN_POINTCHARGE);
 }

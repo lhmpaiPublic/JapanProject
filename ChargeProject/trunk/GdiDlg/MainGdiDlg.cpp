@@ -14,6 +14,8 @@ SharData GlobalShare;
 CardSharData CardShare;
 //물 data
 WaterPurchaseShareData WaterShare;
+//충전 FLOW 공유 데이터
+ChargePurchaseShareData ChargeShare;
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -159,17 +161,18 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	ActiveDlg = dlgmanuselect;
 	//에러창
 	dlgError = new CErrorPopDlg();
+	dlgError->Create(hWnd);
 	//충전 에러창
 	dlgChargeError = new CChargeErrorPopDlg();
+	dlgChargeError->Create(hWnd);
 	//충전 전체 취소 확인 창
 	chargeallcancel = new CAllCancelInquireDlg();
+	chargeallcancel->Create(hWnd);
 	//
 	ThreadMakeObject();
 
-	GlobalShare.cardpoint=_T("4000");
-	GlobalShare.chargepoint=_T("2000");
-	GlobalShare.chargemoney=_T("3000");
-	GlobalShare.balancepoint=_T("4000");
+	//카드 detect 시 flow가 충전이나 판매나 아니면 아무것도 아니냐 판단
+	CardShare.flowflage = CWaterCmdFormat::flowflage_none;
 
 	//카드 접촉을 왜 했는지 판단하는 flage
 	CardShare.detecflage=CWaterCmdFormat::carddetectflage_none;
@@ -261,9 +264,11 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		}break;
 	case IDC_MANUSELECTDLGBTN_POINTFINDTHIS:
 		{
+			//카드 접촉을 왜 했는지 판단하는 flage
+			CardShare.detecflage=CWaterCmdFormat::carddetectflage_waterpurchasepointcheck;
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgcontainerset;
-			dlgWater[dlgcontainerset]->Show(SW_SHOW);
+			ActiveDlg = dlgcarddetect;
+			dlgWater[dlgcarddetect]->Show(SW_SHOW);
 		}break;
 	case IDC_MANUSELECTDLGBTN_BUYTHIS:
 		{
@@ -280,15 +285,15 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_POINTIDENTIFYDLGBTN_BUYTHIS:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgwaterout;
-			dlgWater[dlgwaterout]->Show(SW_SHOW);
+			ActiveDlg = dlgwaterquantityselect;
+			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
 		}break;
-		// 	case IDC_POINTIDENTIFYDLGBTN_NOTBUYCLOSE:
-		// 		{
-		// 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-		// 			ActiveDlg = dlgmanuselect;
-		// 			dlgWater[dlgmanuselect]->Show(SW_SHOW);
-		// 		}break;
+	case IDC_POINTIDENTIFYDLGBTN_NOTBUYCLOSE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+		}break;
 	case IDC_WATEROUTCOMPLETEBTN_CONTINUOUSLYBUY:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -332,18 +337,13 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			ActiveDlg = dlgpointcheckcarddetect;
 			dlgWater[dlgpointcheckcarddetect]->Show(SW_SHOW);
 		}break;
-// 	case IDC_ZBTN_CHARGESELECTMANU_CARDCHARGE:
-// 		{
-// 			static int staticchargeerror = 0;
-// 			loopchargetemp = 5;
-// 			dlgChargeError->init((CChargeErrorPopDlg::ChargeErrorImageListSet)staticchargeerror++);
-// 			dlgChargeError->DoModal(hWnd);
-// 		}break;
 	case IDC_ZBTN_CHARGESELECTMANU_CARDCHARGE:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgpointpurchaseidentity;
 			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
+			dlgChargeError->init(CChargeErrorPopDlg::blackcard);
+			dlgChargeError->ShowWindow(SW_SHOW);
 		}break;
 	case IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01:
 		{
@@ -400,6 +400,8 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgchargeselectmenu;
 			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
+			dlgChargeError->init(CChargeErrorPopDlg::blackcard);
+			dlgChargeError->ShowWindow(SW_HIDE);
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CARDCHARGE:
 		{
@@ -515,20 +517,6 @@ void CMainGdiDlg::MainThreadFunc()
 {
 	if(dlgWater[ActiveDlg])
 		dlgWater[ActiveDlg]->DrawAnimation();
-	looptemp--;
-	if(looptemp<= 0 && dlgError->bDestoryFlag==FALSE)
-	{
-		looptemp = 0;
-		dlgError->EndDialog(0);
-
-	}
-	loopchargetemp--;
-	if(loopchargetemp<= 0 && dlgChargeError->bDestoryFlag==FALSE)
-	{
-		loopchargetemp = 0;
-		dlgChargeError->EndDialog(0);
-
-	}
 }
 DWORD WINAPI CMainGdiDlg::AtypEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen)
 {
@@ -570,10 +558,32 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			if(err == DE_OK)
 			{
 				CString str;;
-				memcpy(&CardShare.serial[(CWaterCmdFormat::CardDataKind)i][0], &outdata[1], MAXLEN_CRADDATA);
+				memcpy(&CardShare.cardlowedata[(CWaterCmdFormat::CardDataKind)i][0], &outdata[1], MAXLEN_CRADDATA);
 				str.Format(_T("blockno:%d, data:%s"), 4+i, HCTypeChanger::byteToHexbyteValue(outdata, outdatalen));
 				DebugDlg->Write(str.GetBuffer(0));
-			}
+
+				switch ((CWaterCmdFormat::CardDataKind)i)
+				{
+				case CWaterCmdFormat::carddata_serial:
+					{
+						CardShare.cardserialnumber=HCTypeChanger::byteTostringValue(&outdata[1], 16);
+					}break;
+				case CWaterCmdFormat::carddata_point:
+					{
+						CardShare.cardpoint=HCTypeChanger::byteTostringValue(&outdata[1], 8);
+						LONG64 templ;
+						CString tempstrl;
+						HCTypeChanger::stringtolong64(CardShare.cardpoint, templ);
+						HCTypeChanger::long64tostring(templ, tempstrl);
+						CardShare.usecount=HCTypeChanger::byteTostringValue(&outdata[9], 8);
+					}break;
+				case CWaterCmdFormat::carddata_date:
+					{
+						CardShare.expiredate=HCTypeChanger::byteTostringValue(&outdata[1], 8);
+						CardShare.beforedate=HCTypeChanger::byteTostringValue(&outdata[9], 8);
+					}break;
+				}
+			}			
 		}
 		//카드가 접촉 상태에서 어떤 상태에서 카드가 접촉했는지 판단하기 위한 루틴
 		switch (CardShare.detecflage)
@@ -611,6 +621,12 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 				ActiveDlg = dlgcontainerset;
 				dlgWater[dlgcontainerset]->Show(SW_SHOW);
+			}break;
+		case CWaterCmdFormat::carddetectflage_waterpurchasepointcheck:
+			{
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgpointidentify;
+				dlgWater[dlgpointidentify]->Show(SW_SHOW);
 			}break;
 		}
 	}
@@ -662,7 +678,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(CWaterCmdFormat::WaterCheck check)
 	case CWaterCmdFormat::water_run:
 		{
 			//급수 중 UI 표기용
-			if(WaterShare.watercheckflage==CWaterCmdFormat::water_ready||WaterShare.watercheckflage==CWaterCmdFormat::water_readycomplete)
+			if(WaterShare.watercheckflage==CWaterCmdFormat::water_readycomplete)
 			{
 
 			}

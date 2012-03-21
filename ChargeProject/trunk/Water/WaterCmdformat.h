@@ -72,7 +72,7 @@ public:
 	static enum CardDetectFlage{
 		//아무것도 아닌상태에서 카드 접촉
 		carddetectflage_none=0x00,
-		//pointcheck card detect
+		//charge pointcheck card detect
 		carddetectflage_pointcheckcarddetect=0x01,
 		//charge 확인 detect
 		carddetectflage_chargeidentity=0x02,
@@ -81,27 +81,47 @@ public:
 		//250ml 물 구매
 		carddetectflage_water250mlbuy=0x04,
 		//500ml 물 구매
-		carddetectflage_water500mlbuy=0x05
+		carddetectflage_water500mlbuy=0x05,
+		//water purchase point check detect
+		carddetectflage_waterpurchasepointcheck=0x06
+	};
+	static enum FlowFlage{
+		//FLOW 진행 상태 파악
+		flowflage_none = 0x00,
+		flowflage_water = 0x01,
+		flowflage_charge = 0x02
 	};
 };
 //전체 공용 데이터
 struct SharData{
-	CString cardpoint;
-	CString chargepoint;
-	CString chargemoney;
-	CString balancepoint;
 };
 extern SharData GlobalShare;
 
-
 struct CardSharData{
+	//카드 detect UI에서 UI가 HIDE에서 초기화됨
 	CWaterCmdFormat::CardDetectFlage detecflage;
-	byte serial[MAX_CARDDATA][MAXLEN_CRADDATA];
+	//카드를 접촉을 했을 때 충전, 물판매, 잔액확인 FLOW 상태 저장
+	//Charge Select, Water Menu Select 시 초기화
+	CWaterCmdFormat::FlowFlage flowflage;
+	CString cardserialnumber;
+	CString cardpoint;
+	CString usecount;
+	CString expiredate;
+	CString beforedate;
+	byte cardlowedata[MAX_CARDDATA][MAXLEN_CRADDATA];
+
 };
 extern CardSharData CardShare;
 struct WaterPurchaseShareData{
 	CWaterCmdFormat::WaterCheck watercheckflage;
 };
 extern WaterPurchaseShareData WaterShare;
+struct ChargePurchaseShareData{
+	LONG64 PurchaseMoney;
+	LONG64 BeforePoint;
+	LONG64 PurchasePoint;
+	LONG64 TotalPoint;
+};
+extern ChargePurchaseShareData ChargeShare;
 #endif //__WATERCMDFORMAT_74F736E25AB94b5dA789E4730F58F2A1_H__
 
