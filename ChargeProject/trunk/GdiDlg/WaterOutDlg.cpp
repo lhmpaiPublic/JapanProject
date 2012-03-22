@@ -39,8 +39,8 @@ LRESULT CWaterOutDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 	bit.DeleteObject();
 
 	memset(&fontinfo, 0, sizeof(LOGFONT));
-	fontinfo.lfHeight   = 80;
-	fontinfo.lfWeight   = 40;
+	fontinfo.lfHeight   = 50;
+	fontinfo.lfWeight   = 30;
 	fontinfo.lfWeight   = FW_BOLD;
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("MS UI Gothic"));
 	fontcolor=0;

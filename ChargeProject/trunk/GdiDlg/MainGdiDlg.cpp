@@ -550,14 +550,15 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 		DebugDlg->Write(_T("Mifare type key AUTH"));
 		int outdatalen;
 		BYTE outdata[BUFFSIZE_1024];
+		CString str;
 		DebugDlg->Write(_T("print Card data"));
 		for(int i = 0; i < 3; i++)
 		{
+			str=_T("");
 			outdatalen=0;
 			err = cardTtrl.DEA_Read(4+i, &outdatalen, outdata);
 			if(err == DE_OK)
 			{
-				CString str;;
 				memcpy(&CardShare.cardlowedata[(CWaterCmdFormat::CardDataKind)i][0], &outdata[1], MAXLEN_CRADDATA);
 				str.Format(_T("blockno:%d, data:%s"), 4+i, HCTypeChanger::byteToHexbyteValue(outdata, outdatalen));
 				DebugDlg->Write(str.GetBuffer(0));
@@ -571,10 +572,6 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				case CWaterCmdFormat::carddata_point:
 					{
 						CardShare.cardpoint=HCTypeChanger::byteTostringValue(&outdata[1], 8);
-						LONG64 templ;
-						CString tempstrl;
-						HCTypeChanger::stringtolong64(CardShare.cardpoint, templ);
-						HCTypeChanger::long64tostring(templ, tempstrl);
 						CardShare.usecount=HCTypeChanger::byteTostringValue(&outdata[9], 8);
 					}break;
 				case CWaterCmdFormat::carddata_date:
@@ -612,12 +609,54 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			}break;
 		case CWaterCmdFormat::carddetectflage_water250mlbuy:
 			{
+				LONG64 templ;
+				char tempstrl[MAX_PATH];
+				memset(&tempstrl[0], 0, MAX_PATH);
+				HCTypeChanger::stringtolong64(CardShare.cardpoint, templ);
+				if(templ>=10)
+				{
+					//1포인트 다운
+					templ-=10;
+					sprintf_s(tempstrl, MAX_PATH, "%d", templ);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempstrl, strlen(tempstrl));
+
+					NFCErrorCode rwerr;
+					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CRADDATA, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
+					CardShare.cardpoint=HCTypeChanger::byteTostringValue(&outdata[1], 8);
+					CardShare.usecount=HCTypeChanger::byteTostringValue(&outdata[9], 8);
+					str=_T("");
+					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(outdata, outdatalen));
+					DebugDlg->Write(str.GetBuffer(0));
+				}
+
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 				ActiveDlg = dlgcontainerset;
 				dlgWater[dlgcontainerset]->Show(SW_SHOW);
 			}break;
 		case CWaterCmdFormat::carddetectflage_water500mlbuy:
 			{
+				LONG64 templ;
+				char tempstrl[MAX_PATH];
+				memset(&tempstrl[0], 0, MAX_PATH);
+				HCTypeChanger::stringtolong64(CardShare.cardpoint, templ);
+				if(templ>=30)
+				{
+					//1포인트 다운
+					templ-=30;
+					sprintf_s(tempstrl, MAX_PATH, "%d", templ);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempstrl, strlen(tempstrl));
+
+					NFCErrorCode rwerr;
+					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CRADDATA, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
+					CardShare.cardpoint=HCTypeChanger::byteTostringValue(&outdata[1], 8);
+					CardShare.usecount=HCTypeChanger::byteTostringValue(&outdata[9], 8);
+					str=_T("");
+					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(outdata, outdatalen));
+					DebugDlg->Write(str.GetBuffer(0));
+				}
+
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 				ActiveDlg = dlgcontainerset;
 				dlgWater[dlgcontainerset]->Show(SW_SHOW);

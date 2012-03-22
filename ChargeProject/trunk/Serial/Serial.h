@@ -7,6 +7,7 @@
 
 class CSerial
 {
+	OVERLAPPED ov;
 	HANDLE hCom;
 public:
 	//생성자
@@ -17,12 +18,14 @@ public:
 	BOOL PortClose();
 	// Set Up Serial Port
 	// default BaudRate is 115200, and Time out 5s
-	BOOL PortSetUp(DWORD dwBaudRate = CBR_9600, DWORD dwTimeOutInSec= 5);
+	BOOL PortSetUp(DWORD dwBaudRate = CBR_9600, DWORD dwTimeOutInSec= 1);
 	//데이터를 보냄
 	BOOL PortWrite(const byte *szData, int szDatalen);
 	//Read 함수, // data read from UART port
 	BOOL PortRead(byte *RespData, int& Resplen);
 	BOOL IsOpened();
+	//마스크 이벤트
+	BOOL SetMaskEvent();
 };
 
 #endif //__SERIAL_B7A15A9D01DC403996FC45F7F92F52D3_H__

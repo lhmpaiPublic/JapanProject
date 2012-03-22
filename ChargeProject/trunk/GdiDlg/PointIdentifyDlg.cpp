@@ -46,7 +46,7 @@ LRESULT CPointIdentifyDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM
 	buyclose.initRgnSuperButton(IDB_BTN_NOTBUYCLOSE, IDB_BTNMASK_03);
 
 	memset(&fontinfo, 0, sizeof(LOGFONT));
-	fontinfo.lfHeight   = 50;
+	fontinfo.lfHeight   = 30;
 	fontinfo.lfWeight   = 20;
 	fontinfo.lfWeight   = FW_BOLD;
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("MS UI Gothic"));

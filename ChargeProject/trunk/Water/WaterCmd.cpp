@@ -312,6 +312,7 @@ BOOL CWaterCmd::NfcEventLoop()
 		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
 	section.Lock();
 	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
+	nfcserial.SetMaskEvent();
 	//1√  ¥Î±‚
 	EventRespEvent.WaitForEvent(RESP_WAITTIMEOUT);
 	switch(RespFuncFlag)
