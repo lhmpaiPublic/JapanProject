@@ -3,7 +3,7 @@
 #include <tchar.h>
 #define  MAX_REGDATA 4096
 #define  MAX_REGDATABIG 65536
-#define  RESP_WAITTIMEOUT 5000
+#define  RESP_WAITTIMEOUT 3000
 #define  STATEEVENT_WAITTIMEOUT 1000
 
 #define THREAD_LOOPTIME 200
@@ -32,7 +32,7 @@ void CWaterCmd::ReleaseInstance()
 //|
 //---------------------------------------------------------------
 CWaterCmd::CWaterCmd(void):
-RespFuncFlag(CWaterCmdFormat::water_none),
+RespFuncFlag(0),
 NfcReceivelen(0),
 watercheckfunc(NULL),
 waterdebug(NULL),
@@ -63,7 +63,6 @@ void CWaterCmd::Release(void)
 	{
 		CmdEventThread.Release();
 	}
-	RespFuncFlag=CWaterCmdFormat::water_none;
 	//컴포트 닫기
 	nfcserial.PortClose();
 }
@@ -107,7 +106,6 @@ BOOL CWaterCmd::ModeReset_init()
 	nfcserial.PortClose();
 	//
 	NfcReceivelen=0;
-	RespFuncFlag=CWaterCmdFormat::water_none;
 	memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
 	memset(&RespData[0], NULL, MAX_COMMANDDATA);
 	memset(&RespErrorData[0], NULL, MAX_COMMANDDATA);
@@ -231,15 +229,15 @@ int CWaterCmd::GetNfcLoddingData(byte* data, int& datalen)
 //---------------------------------------------------------------
 BOOL CWaterCmd::NfcLoop()
 {
-	if(NfcReceivelen==0)
-	{
+// 	if(NfcReceivelen==0)
+// 	{
 		if(nfcserial.IsOpened())
 		{
 			memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
 			NfcReceivelen=MAX_COMMANDDATA;
 			NfcReceivelen = nfcserial.PortRead(NfcReceiveData, NfcReceivelen);
 		}
-	}
+	//}
 	// 받은 데이터 길이
 	int datalen=0;
 	byte data[MAX_COMMANDDATA];
@@ -255,16 +253,22 @@ BOOL CWaterCmd::NfcLoop()
 		{
 			switch(RespFuncFlag)
 			{
-			case CWaterCmdFormat::water_ready:
-			case CWaterCmdFormat::water_readycomplete:
-			case CWaterCmdFormat::water_run:
-			case CWaterCmdFormat::water_error:
+			case CWaterCmdFormat::watercmdresp_sellflushing:
+			case CWaterCmdFormat::watercmdresp_sell500mlon:
+			case CWaterCmdFormat::watercmdresp_sell250mlon:
+			case CWaterCmdFormat::watercmdresp_autodrain200:
+			case CWaterCmdFormat::watercmdresp_autodrain240:
+			case CWaterCmdFormat::watercmdresp_regularflushing:
+			case CWaterCmdFormat::watererrorcheck_coolingsenser:
+			case CWaterCmdFormat::watererrorcheck_waterlevelsenser:
+			case CWaterCmdFormat::watererrorcheck_waterlowcondition:
+			case CWaterCmdFormat::watererrorcheck_pcbfunction:
 				{
-					EventRespEvent.SetEvent();
+					RespEvent.SetEvent();
 				}break;
 			default:
 				{
-					RespEvent.SetEvent();
+					EventRespEvent.SetEvent();
 				}break;
 			}
 		}
@@ -277,7 +281,7 @@ BOOL CWaterCmd::NfcLoop()
 //|
 //---------------------------------------------------------------
 //Serial Polling Loop
-CWaterCmdFormat::WaterErrorCode CWaterCmd::NfcResponseLoop(CWaterCmdFormat::WaterCheck& func, byte* data, int readlen)
+CWaterCmdFormat::WaterErrorCode CWaterCmd::NfcResponseLoop(byte& func, byte* data, int readlen)
 {
 	Resplen=MAX_COMMANDDATA;
 	//check bit
@@ -288,7 +292,7 @@ CWaterCmdFormat::WaterErrorCode CWaterCmd::NfcResponseLoop(CWaterCmdFormat::Wate
 	if((data[readlen-2]^checkbit)==CWaterCmdFormat::Any_Ok)
 	{
 		//Response command
-		func=(CWaterCmdFormat::WaterCheck)data[2];
+		func=data[2];
 		Resplen = readlen;
 		memcpy(&RespData[0], &data[0], Resplen);
 		//
@@ -312,24 +316,16 @@ BOOL CWaterCmd::NfcEventLoop()
 		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
 	section.Lock();
 	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
-	nfcserial.SetMaskEvent();
 	//1초 대기
-	EventRespEvent.WaitForEvent(RESP_WAITTIMEOUT);
-	switch(RespFuncFlag)
+	if(EventRespEvent.WaitForEvent(RESP_WAITTIMEOUT)==FALSE)
 	{
-	case CWaterCmdFormat::water_ready:
-	case CWaterCmdFormat::water_readycomplete:
-	case CWaterCmdFormat::water_run:
-	case CWaterCmdFormat::water_error:
+		//받은 디버그 데이터
+		if(waterdebug)
+			waterdebug(lpEventTaget, &RespData[0], Resplen, false);
+		if(watercheckfunc)
 		{
-			//받은 디버그 데이터
-			if(waterdebug)
-				waterdebug(lpEventTaget, &RespData[0], Resplen, false);
-			if(watercheckfunc)
-			{
-				watercheckfunc(lpEventTaget, RespFuncFlag);
-			}
-		}break;
+			watercheckfunc(lpEventTaget, RespFuncFlag);
+		}
 	}
 	section.Unlock();
 	return 0;

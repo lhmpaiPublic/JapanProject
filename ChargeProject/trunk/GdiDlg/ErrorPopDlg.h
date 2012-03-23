@@ -62,7 +62,9 @@ public:
 	//생성자
 	CErrorPopDlg();
 	//초기값 설정함수
-	void init(ErrorImageListSet _listset);
+	void init(ErrorImageListSet _listset, HWND hWnd);
+	//
+	void destory();
 	//Dlg 종료 함수
 	void DlgClose();
 	//Dlg 초기화 

@@ -58,7 +58,9 @@ public:
 	//생성자
 	CChargeErrorPopDlg();
 	//초기값 설정함수
-	void init(ChargeErrorImageListSet _listset);
+	void init(ChargeErrorImageListSet _listset, HWND hWnd);
+	//
+	void destory();
 	//Dlg 종료 함수
 	void DlgClose();
 	//Dlg 초기화 

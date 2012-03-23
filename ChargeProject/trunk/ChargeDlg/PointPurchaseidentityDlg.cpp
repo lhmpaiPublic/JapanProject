@@ -98,8 +98,8 @@ LRESULT CPointPurchaseidentityDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/
 	//AniThread.Create(ThreadProcess, (LPVOID)this);
 
 	memset(&fontinfo, 0, sizeof(LOGFONT));
-	fontinfo.lfHeight   = 60;
-	fontinfo.lfWeight   = 30;
+	fontinfo.lfHeight   = 50;
+	fontinfo.lfWeight   = 20;
 	fontinfo.lfWeight   = FW_BOLD;
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("MS UI Gothic"));
 	fontcolor=0;
@@ -200,14 +200,14 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_8:
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
 		{
-			if(chargelen<MAXLEN_CRADDATA)
+			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&chargelen==0) break;
+			if((chargelen<MAXLEN_CRADDATA))
 			{
 				chargemoney[chargelen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
-				memcpy(&ChargeShare.PurchaseMoney, &chargemoney[0], chargelen);
+				InvalidateRect(NULL);
+				//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+				UpdateWindow();
 			}
-			InvalidateRect(NULL);
-			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			UpdateWindow();
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR:
 		{
@@ -218,7 +218,8 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
 		{
-
+			ChargeShare.PurchaseMoney= &chargemoney[0];
+			//ChargeShare.PurchaseMoney= HCTypeChanger::byteTostringValue(chargemoney, chargelen);
 		}break;
 	default:
 		{
@@ -348,7 +349,7 @@ void CPointPurchaseidentityDlg::DrawWhiteText(CDC* pDC)
 	//구입 금액
 	CString money=_T("0");
 	if(chargelen>0)
-		money = HCTypeChanger::Changbytetostring(chargemoney, chargelen);
+		money = HCTypeChanger::byteTostringValue(chargemoney, chargelen);
 	pDC->DrawText (money, -1, CRect(233,109,397,149), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//구입 포인트
 	pDC->DrawText (money, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);

@@ -244,9 +244,9 @@ void CChargePurchasePointDlg::DrawWhiteText(CDC* pDC)
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//금회구입금액
-	pDC->DrawText (CardShare.cardpoint, -1, CRect(466,143,694,187), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (ChargeShare.PurchaseMoney, -1, CRect(466,143,694,187), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//금회추가 포인트
-	pDC->DrawText (CardShare.cardpoint, -1, CRect(466,258,694,298), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (ChargeShare.PurchaseMoney, -1, CRect(466,258,694,298), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

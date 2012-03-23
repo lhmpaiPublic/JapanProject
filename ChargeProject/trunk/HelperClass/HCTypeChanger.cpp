@@ -269,7 +269,7 @@ CString HCTypeChanger::byteToHexbyteValue(byte* data, int len)
 }
 //--------------------------------------------------------------
 //|
-//|//byte배열에서 길이 만큼의 스트링을 리턴한다
+//|//byte배열에서 길이 만큼의 스트링을 리턴한다(NULL이면 그만)
 //|
 //---------------------------------------------------------------
 CString HCTypeChanger::byteTostringValue(byte* data, int len) 

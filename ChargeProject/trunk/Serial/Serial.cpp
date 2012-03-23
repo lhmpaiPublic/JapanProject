@@ -118,22 +118,22 @@ BOOL CSerial::PortRead(byte *RespData, int& Resplen)
 	//포트를 체크 한다.
 	if(hCom == INVALID_HANDLE_VALUE) return FALSE;
 	//통신 Mask를 설정한다.
-	if(SetCommMask(hCom, EV_CTS|EV_DSR|EV_RXCHAR) == FALSE) return FALSE;
+	//if(SetCommMask(hCom, EV_CTS|EV_DSR|EV_RXCHAR) == FALSE) return FALSE;
 	//이벤트를 기다린다.
 	//기다리던 데이터가 오면 다음으로 넘어감
-	DWORD dwEventMask; // 어떤 이벤트가 걸려서 넘여져 리턴 됬는지 담는곳
+	//DWORD dwEventMask; // 어떤 이벤트가 걸려서 넘여져 리턴 됬는지 담는곳
 	//데이터를 읽어 온다
 	CHAR  cData[BUFFSIZE_1024] = "";
 	DWORD dwBytes;
 	BOOL  bRes;
 	//EV_RXCHAR 마스크 플래그가 도착하는지 지켜 본다.
 
-	if(WaitCommEvent(hCom, &dwEventMask, &ov))
-	{
-		switch(dwEventMask)
-		{
-		case EV_RXCHAR://데이터가 도착했음
-			{
+// 	if(WaitCommEvent(hCom, &dwEventMask, &ov))
+// 	{
+// 		switch(dwEventMask)
+// 		{
+// 		case EV_RXCHAR://데이터가 도착했음
+// 			{
 				dwBytes  = 0; //읽은 바이트수 초기화
 				bRes     = ReadFile(hCom,      //장치 핸들
 					cData ,        //수신 데이터 
@@ -153,19 +153,19 @@ BOOL CSerial::PortRead(byte *RespData, int& Resplen)
 					memcpy(&RespData[0], cData, dwBytes);
 					return TRUE;
 				}
-				else
-				{
-					if( GetLastError() == ERROR_IO_PENDING ){
-						WaitForSingleObject( ov.hEvent, 2000 );
-						return( (int) dwBytes );
-					}
-					return( 0 );
-				}
-			}break;
-		default:
-			return FALSE;
-		}
-	}
+// 				else
+// 				{
+// 					if( GetLastError() == ERROR_IO_PENDING ){
+// 						WaitForSingleObject( ov.hEvent, 2000 );
+// 						return( (int) dwBytes );
+// 					}
+// 					return( 0 );
+// 				}
+// 			}break;
+// 		default:
+// 			return FALSE;
+// 		}
+// 	}
 	return FALSE;
 }
 BOOL CSerial::IsOpened()

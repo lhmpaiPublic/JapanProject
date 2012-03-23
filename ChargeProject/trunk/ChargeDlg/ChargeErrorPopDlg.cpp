@@ -15,13 +15,21 @@ hWnd(NULL)
 {
 
 }
-void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset)
+void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset, HWND hWnd)
 {
 	if(_listset > overflowpoint ||_listset < blackcard)
 	{
 		_listset=blackcard;
 	}
 	listsetvalue = _listset;
+	Create(hWnd);
+	ShowWindow(SW_SHOW);
+}
+//
+//
+void CChargeErrorPopDlg::destory()
+{
+	DestroyWindow();
 }
 
 LRESULT CChargeErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)

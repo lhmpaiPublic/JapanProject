@@ -205,8 +205,6 @@ void CChargeSelectManuDlg::Show(int nCmdShow, int _startImage)
 		}
 		//카드 detect 시 flow가 충전이나 판매나 아니면 아무것도 아니냐 판단
 		CardShare.flowflage = CWaterCmdFormat::flowflage_none;
-		//충전 FLOW에서 공유 데이터 초기화
-		memset(&ChargeShare, 0, sizeof(ChargeShare));
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{

@@ -161,13 +161,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	ActiveDlg = dlgmanuselect;
 	//에러창
 	dlgError = new CErrorPopDlg();
-	dlgError->Create(hWnd);
 	//충전 에러창
 	dlgChargeError = new CChargeErrorPopDlg();
-	dlgChargeError->Create(hWnd);
 	//충전 전체 취소 확인 창
 	chargeallcancel = new CAllCancelInquireDlg();
-	chargeallcancel->Create(hWnd);
 	//
 	ThreadMakeObject();
 
@@ -243,20 +240,21 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_CARDDETECTDLGBTN_BACKGO:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgwaterquantityselect;
-			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
 		}break;
 	case IDC_CONTAINERSETCARDDETECTDLGBTN_BACKGO:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgcarddetect;
-			dlgWater[dlgcarddetect]->Show(SW_SHOW);
+			ActiveDlg = dlgwaterquantityselect;
+			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
 		}break;
 	case IDC_CONTAINERSETDLGBTN_GETWATERBUTTON:
 		{
+			//출수 명령어
 			byte wateroutcmd = 0x4F;
 			DebugDlg->Write(_T("----------water out command start--------------------------"));
-			WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellon);
+			WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sell500mlon);
 			DebugDlg->Write(_T("-----------water out command end-------------------------"));
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgwaterout;
@@ -342,8 +340,6 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgpointpurchaseidentity;
 			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
-			dlgChargeError->init(CChargeErrorPopDlg::blackcard);
-			dlgChargeError->ShowWindow(SW_SHOW);
 		}break;
 	case IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01:
 		{
@@ -400,8 +396,6 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgchargeselectmenu;
 			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
-			dlgChargeError->init(CChargeErrorPopDlg::blackcard);
-			dlgChargeError->ShowWindow(SW_HIDE);
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CARDCHARGE:
 		{
@@ -609,11 +603,9 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			}break;
 		case CWaterCmdFormat::carddetectflage_water250mlbuy:
 			{
-				LONG64 templ;
-				char tempstrl[MAX_PATH];
-				memset(&tempstrl[0], 0, MAX_PATH);
-				HCTypeChanger::stringtolong64(CardShare.cardpoint, templ);
-				if(templ>=10)
+				LONG64 long64cardpoint;
+				HCTypeChanger::stringtolong64(CardShare.cardpoint, long64cardpoint);
+				if(long64cardpoint>=100)
 				{
 					//============================================
 					// 날짜 시간 얻기
@@ -624,10 +616,20 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					strtime.Format(_T("date:%04d%02d%02d"),oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
 					DebugDlg->Write(strtime.GetBuffer(0));
 
-					//1포인트 다운
-					templ-=10;
-					sprintf_s(tempstrl, MAX_PATH, "%d", templ);
+					char tempstrl[MAX_PATH];
+					memset(&tempstrl[0], 0, MAX_PATH);
+					//10포인트 차감
+					long64cardpoint-=100;
+					sprintf_s(tempstrl, MAX_PATH, "%d", long64cardpoint);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempstrl, strlen(tempstrl));
+					//count 증가
+					LONG64 long64usecount;
+					HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
+					//Max 99999
+					++long64usecount%=99999;
+					memset(&tempstrl[0], 0, MAX_PATH);
+					sprintf_s(tempstrl, MAX_PATH, "%d", long64usecount);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempstrl, strlen(tempstrl));
 
 					NFCErrorCode rwerr;
 					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CRADDATA, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
@@ -645,11 +647,9 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			}break;
 		case CWaterCmdFormat::carddetectflage_water500mlbuy:
 			{
-				LONG64 templ;
-				char tempstrl[MAX_PATH];
-				memset(&tempstrl[0], 0, MAX_PATH);
-				HCTypeChanger::stringtolong64(CardShare.cardpoint, templ);
-				if(templ>=30)
+				LONG64 long64cardpoint;
+				HCTypeChanger::stringtolong64(CardShare.cardpoint, long64cardpoint);
+				if(long64cardpoint>=300)
 				{
 					//============================================
 					// 날짜 시간 얻기
@@ -660,10 +660,20 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					strtime.Format(_T("date:%04d%02d%02d"),oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
 					DebugDlg->Write(strtime.GetBuffer(0));
 
-					//1포인트 다운
-					templ-=30;
-					sprintf_s(tempstrl, MAX_PATH, "%d", templ);
+					char tempstrl[MAX_PATH];
+					memset(&tempstrl[0], 0, MAX_PATH);
+					//10포인트 차감
+					long64cardpoint-=300;
+					sprintf_s(tempstrl, MAX_PATH, "%d", long64cardpoint);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempstrl, strlen(tempstrl));
+					//count 증가
+					LONG64 long64usecount;
+					HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
+					//Max 99999
+					++long64usecount%=99999;
+					memset(&tempstrl[0], 0, MAX_PATH);
+					sprintf_s(tempstrl, MAX_PATH, "%d", long64usecount);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempstrl, strlen(tempstrl));
 
 					NFCErrorCode rwerr;
 					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CRADDATA, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
@@ -699,54 +709,40 @@ DWORD CMainGdiDlg::DisConnectEventMessage(byte* eventdata, int eventdatalen)
 	DebugDlg->Write(_T("Card DisConnect"));
 	return 0;
 }
-DWORD WINAPI CMainGdiDlg::WaterEventFunc(LPVOID lpThreadParameter, CWaterCmdFormat::WaterCheck check)
+DWORD WINAPI CMainGdiDlg::WaterEventFunc(LPVOID lpThreadParameter, byte check)
 {
 	CMainGdiDlg* mdlg = (CMainGdiDlg*)lpThreadParameter;
 	return mdlg->WaterEventMessage(check);
 }
-DWORD  CMainGdiDlg::WaterEventMessage(CWaterCmdFormat::WaterCheck check)
+DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 {
-	switch(check)
+	if(check&CWaterCmdFormat::watercheck_sensererror)
 	{
-	case CWaterCmdFormat::water_ready:
-		{
-			//급수완료 UI 표기용
-			if(WaterShare.watercheckflage==CWaterCmdFormat::water_run)
-			{
-				dlgWater[ActiveDlg]->Show(SW_HIDE);
-				ActiveDlg = dlgwateroutcomplete;
-				dlgWater[dlgwateroutcomplete]->Show(SW_SHOW);
-			}
-			WaterShare.watercheckflage=CWaterCmdFormat::water_ready;
-			DebugDlg->Write(_T("water ready"));
-		}break;
-	case CWaterCmdFormat::water_readycomplete:
-		{
-			//급수완료 UI 표기용
-			if(WaterShare.watercheckflage==CWaterCmdFormat::water_run)
-			{
-				dlgWater[ActiveDlg]->Show(SW_HIDE);
-				ActiveDlg = dlgwateroutcomplete;
-				dlgWater[dlgwateroutcomplete]->Show(SW_SHOW);
-			}
-			WaterShare.watercheckflage=CWaterCmdFormat::water_readycomplete;
-			DebugDlg->Write(_T("water ready complete"));
-		}break;
-	case CWaterCmdFormat::water_run:
-		{
-			//급수 중 UI 표기용
-			if(WaterShare.watercheckflage==CWaterCmdFormat::water_readycomplete)
-			{
 
-			}
-			WaterShare.watercheckflage=CWaterCmdFormat::water_run;
-			DebugDlg->Write(_T("water run"));
-		}break;
-	case CWaterCmdFormat::water_error:
-		{
-			WaterShare.watercheckflage=CWaterCmdFormat::water_error;
-			DebugDlg->Write(_T("water error"));
-		}break;
+	}
+	if(check&CWaterCmdFormat::watercheck_regularflushing)
+	{
+
+	}
+	if(check&CWaterCmdFormat::watercheck_susosucooling)
+	{
+
+	}
+	if(check&CWaterCmdFormat::watercheck_susomaking)
+	{
+
+	}
+	if(check&CWaterCmdFormat::watercheck_autodrain)
+	{
+
+	}
+	if(check&CWaterCmdFormat::watercheck_waterselling)
+	{
+
+	}
+	if(check&CWaterCmdFormat::watercheck_sellflushing)
+	{
+
 	}
 	return 0;
 }

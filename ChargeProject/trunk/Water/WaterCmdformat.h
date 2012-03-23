@@ -9,7 +9,7 @@
 //공용 데이터
 //카드 read공유 데이터
 #define MAX_CARDDATA 3
-#define MAXLEN_CRADDATA 16
+#define MAXLEN_CRADDATA 5
 
 class CWaterCmdFormat
 {
@@ -31,26 +31,40 @@ public:
 	};
 	//PC에서 보내는 Command 값
 	static enum WaterCmd{
-		watercmd_sellon = 0x4F,
-		watercmd_selloff = 0x46,
+		watercmd_sellflushing = 0x40,
+		watercmd_sell500mlon = 0x42,
+		watercmd_sell250mlon = 0x44,
+		watercmd_autodrain200 = 0x46,
+		watercmd_autodrain240 = 0x48,
+		watercmd_regularflushing = 0x4A,
 		watercmd_watercheck = 0x50,
-		watercmd_watererrorcheck = 0x80,
-		watercmd_corkcheck = 0x90
+		watercmd_errorcheck = 0x70
+	};
+	static enum WaterCmdResp{
+		watercmdresp_sellflushing = 0x40,
+		watercmdresp_sell500mlon = 0x42,
+		watercmdresp_sell250mlon = 0x44,
+		watercmdresp_autodrain200 = 0x46,
+		watercmdresp_autodrain240 = 0x48,
+		watercmdresp_regularflushing = 0x4A
 	};
 	// 50에 대한 PCB 응답값
 	static enum WaterCheck{
-		water_ready = 0x51,
-		water_readycomplete = 0x52,
-		water_run = 0x53,
-		water_error = 0x54,
-		water_none=0xFF
+		watercheck_sensererror = 0x80,
+		watercheck_allclear = 0x40,
+		watercheck_regularflushing = 0x20,
+		watercheck_susosucooling = 0x10,
+		watercheck_susomaking = 0x08,
+		watercheck_autodrain = 0x04,
+		watercheck_waterselling = 0x02,
+		watercheck_sellflushing = 0x01
 	};
 	//80에 대한 PCB 응답값
 	static enum WaterErrorCheck{
-		sensererror_error = 0x81,
-		watererror_low = 0x82,
-		watererror_mid = 0x84,
-		watererror_high = 0x88,
+		watererrorcheck_coolingsenser = 0x72,
+		watererrorcheck_waterlevelsenser = 0x74,
+		watererrorcheck_waterlowcondition = 0x76,
+		watererrorcheck_pcbfunction = 0x79,
 	};
 	//Error 정의
 	static enum WaterErrorCode{
@@ -117,10 +131,10 @@ struct WaterPurchaseShareData{
 };
 extern WaterPurchaseShareData WaterShare;
 struct ChargePurchaseShareData{
-	LONG64 PurchaseMoney;
-	LONG64 BeforePoint;
-	LONG64 PurchasePoint;
-	LONG64 TotalPoint;
+	CString PurchaseMoney;
+	CString BeforePoint;
+	CString PurchasePoint;
+	CString TotalPoint;
 };
 extern ChargePurchaseShareData ChargeShare;
 #endif //__WATERCMDFORMAT_74F736E25AB94b5dA789E4730F58F2A1_H__

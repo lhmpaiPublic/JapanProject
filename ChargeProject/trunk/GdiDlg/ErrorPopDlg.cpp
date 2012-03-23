@@ -15,13 +15,21 @@ hWnd(NULL)
 {
 
 }
-void CErrorPopDlg::init(ErrorImageListSet _listset)
+void CErrorPopDlg::init(ErrorImageListSet _listset, HWND hWnd)
 {
 	if(_listset > watercolding ||_listset < agianandinquiry)
 	{
 		_listset=agianandinquiry;
 	}
 	listsetvalue = _listset;
+	Create(hWnd);
+	ShowWindow(SW_SHOW);
+}
+//
+//
+void CErrorPopDlg::destory()
+{
+	DestroyWindow();
 }
 
 LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)

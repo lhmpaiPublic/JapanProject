@@ -6,7 +6,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 //Reader Event Func
-typedef DWORD (WINAPI *WATERCHECKFUNC)(LPVOID lpThreadParameter, CWaterCmdFormat::WaterCheck check);
+typedef DWORD (WINAPI *WATERCHECKFUNC)(LPVOID lpThreadParameter, byte check);
 typedef WATERCHECKFUNC WATERCHECKFUNC_ROUTINE;
 //디버그용 함수(Water
 typedef DWORD (WINAPI *WATERDEBUGFUNC)(LPVOID lpThreadParameter, byte* data, int datalen, bool bsend);
@@ -28,7 +28,7 @@ class CWaterCmd
 	//시리얼 통신 클래스
 	CSerial nfcserial;
 	//Resp Func Code
-	CWaterCmdFormat::WaterCheck RespFuncFlag;
+	byte RespFuncFlag;
 	//Resp Error Code
 	CWaterCmdFormat::WaterErrorCode RespErrorCode;
 	// 받은 데이터 길이
@@ -75,7 +75,7 @@ class CWaterCmd
 	//이벤트 루프
 	BOOL NfcEventLoop();
 	//Serial Polling Loop
-	CWaterCmdFormat::WaterErrorCode NfcResponseLoop(CWaterCmdFormat::WaterCheck& func, byte* data, int readlen);
+	CWaterCmdFormat::WaterErrorCode NfcResponseLoop(byte& func, byte* data, int readlen);
 
 	//클래스 객체를 초기 상태로 복귀
 	void Release(void);
