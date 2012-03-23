@@ -615,6 +615,15 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				HCTypeChanger::stringtolong64(CardShare.cardpoint, templ);
 				if(templ>=10)
 				{
+					//============================================
+					// 날짜 시간 얻기
+					//=============================================
+					COleDateTime oletime;
+					oletime = COleDateTime::GetCurrentTime();
+					CString strtime;
+					strtime.Format(_T("date:%04d%02d%02d"),oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
+					DebugDlg->Write(strtime.GetBuffer(0));
+
 					//1포인트 다운
 					templ-=10;
 					sprintf_s(tempstrl, MAX_PATH, "%d", templ);
@@ -642,6 +651,15 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				HCTypeChanger::stringtolong64(CardShare.cardpoint, templ);
 				if(templ>=30)
 				{
+					//============================================
+					// 날짜 시간 얻기
+					//=============================================
+					COleDateTime oletime;
+					oletime = COleDateTime::GetCurrentTime();
+					CString strtime;
+					strtime.Format(_T("date:%04d%02d%02d"),oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
+					DebugDlg->Write(strtime.GetBuffer(0));
+
 					//1포인트 다운
 					templ-=30;
 					sprintf_s(tempstrl, MAX_PATH, "%d", templ);
