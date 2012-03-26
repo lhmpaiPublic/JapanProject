@@ -55,7 +55,7 @@ class CPointPurchaseidentityDlg : public CDialogImpl<CPointPurchaseidentityDlg>,
 	//폰트 칼라
 	COLORREF fontcolor;
 	//money
-	byte chargemoney[MAXLEN_CRADDATA];
+	byte chargemoney[MAXLEN_MAXMONEY];
 	int chargelen;
 public:
 	//이미지

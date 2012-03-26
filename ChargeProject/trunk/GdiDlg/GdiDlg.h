@@ -30,7 +30,8 @@ static enum DlgKind{
 	dlgpointpurchaseidentity=0x18,
 	dlguserididentity=0x19,
 	dlgchargepurchasepoint=0x20,
-	dlgchargetotalpoint=0x21
+	dlgchargetotalpoint=0x21,
+	dlgwaterflushing=0x22
 };
 
 //초기 메뉴 선택 창
@@ -78,6 +79,9 @@ static enum DlgKind{
 #include "../ChargeDlg/AllCancelInquireDlg.h"
 //충전 에러 출력 창
 #include "../ChargeDlg/ChargeErrorPopDlg.h"
+//water Flow 추가 부분
+//판매 전 flushing으로 꼭지의 이미질 제거 후 판매 기능
+#include "WaterFlushingDlg.h"
 
 //
 //총괄 창

@@ -9,7 +9,9 @@
 //공용 데이터
 //카드 read공유 데이터
 #define MAX_CARDDATA 3
-#define MAXLEN_CRADDATA 5
+#define MAXLEN_MAXMONEY 5
+#define MAXLEN_CHARGEINPUTID 4
+#define MAXLEN_CARDBLOCK 16
 
 class CWaterCmdFormat
 {
@@ -38,16 +40,18 @@ public:
 		watercmd_autodrain240 = 0x48,
 		watercmd_regularflushing = 0x4A,
 		watercmd_watercheck = 0x50,
-		watercmd_errorcheck = 0x70
+		watercmd_errorcheck = 0x70,
+		watercmd_none = 0xFF
 	};
-	static enum WaterCmdResp{
-		watercmdresp_sellflushing = 0x40,
-		watercmdresp_sell500mlon = 0x42,
-		watercmdresp_sell250mlon = 0x44,
-		watercmdresp_autodrain200 = 0x46,
-		watercmdresp_autodrain240 = 0x48,
-		watercmdresp_regularflushing = 0x4A
-	};
+// 	static enum WaterCmdResp{
+// 		watercmdresp_sellflushing = 0x40,
+// 		watercmdresp_sell500mlon = 0x42,
+// 		watercmdresp_sell250mlon = 0x44,
+// 		watercmdresp_autodrain200 = 0x46,
+// 		watercmdresp_autodrain240 = 0x48,
+// 		watercmdresp_regularflushing = 0x4A,
+// 		watercmdresp_none=0x4F
+// 	};
 	// 50에 대한 PCB 응답값
 	static enum WaterCheck{
 		watercheck_sensererror = 0x80,
@@ -89,7 +93,7 @@ public:
 		//charge pointcheck card detect
 		carddetectflage_pointcheckcarddetect=0x01,
 		//charge 확인 detect
-		carddetectflage_chargeidentity=0x02,
+		carddetectflage_chargepurchasepoint=0x02,
 		//충전 취소 detect
 		carddetectflage_cancelpointidentity=0x03,
 		//250ml 물 구매
@@ -122,7 +126,7 @@ struct CardSharData{
 	CString usecount;
 	CString expiredate;
 	CString beforedate;
-	byte cardlowedata[MAX_CARDDATA][MAXLEN_CRADDATA];
+	byte cardlowedata[MAX_CARDDATA][MAXLEN_CARDBLOCK];
 
 };
 extern CardSharData CardShare;
@@ -131,9 +135,10 @@ struct WaterPurchaseShareData{
 };
 extern WaterPurchaseShareData WaterShare;
 struct ChargePurchaseShareData{
+	CString ChargeId;
 	CString PurchaseMoney;
-	CString BeforePoint;
 	CString PurchasePoint;
+	CString BeforePoint;
 	CString TotalPoint;
 };
 extern ChargePurchaseShareData ChargeShare;

@@ -200,7 +200,7 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 	case IDC_ZBTN_USERIDIDENTITY_8:
 	case IDC_ZBTN_USERIDIDENTITY_9:
 		{
-			if(useridlen<MAXLEN_CRADDATA)
+			if(useridlen<MAXLEN_CHARGEINPUTID)
 				userid[useridlen++]=nID-IDC_ZBTN_USERIDIDENTITY_0;
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
@@ -216,7 +216,7 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 		}break;
 	case IDC_ZBTN_USERIDIDENTITY_DECIDE:
 		{
-
+			ChargeShare.ChargeId= HCTypeChanger::byteTostringValue(userid, useridlen);
 		}break;
 	default:
 		{
@@ -301,7 +301,7 @@ void CUserIdidentityDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//id
-		memset(&userid[0], 0, MAXLEN_CRADDATA);
+		memset(&userid[0], 0, MAXLEN_CHARGEINPUTID);
 		useridlen=0;
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)

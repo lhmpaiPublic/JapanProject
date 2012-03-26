@@ -155,6 +155,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//
 	chargetotalpointdlg.Create(hWnd);
 	dlgWater[dlgchargetotalpoint]=&chargetotalpointdlg;
+	//추가
+	//flushing
+	waterflushingdlg.Create(hWnd);
+	dlgWater[dlgwaterflushing]=&waterflushingdlg;
 
 	//
 	dlgWater[dlgmanuselect]->Show(SW_SHOW);
@@ -379,6 +383,10 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			ActiveDlg = dlgchargeidentitycarddetect;
 			dlgWater[dlgchargeidentitycarddetect]->Show(SW_SHOW);
 		}break;
+	case IDC_ZBTN_CANCELPOINTIDENTITY_TOP:
+		{
+			chargeallcancel->DoModal(hWnd);
+		}break;
 	case IDC_ZBTN_CHARGEIDENTITYCARDDETECT_BACKGO_02:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -424,7 +432,7 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_ZBTN_CHARGEPURCHASEPOINT_CARDCHARGE:
 		{
 			//카드 접촉을 왜 했는지 판단하는 flage
-			CardShare.detecflage=CWaterCmdFormat::carddetectflage_chargeidentity;
+			CardShare.detecflage=CWaterCmdFormat::carddetectflage_chargepurchasepoint;
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgchargeidentitycarddetect;
 			dlgWater[dlgchargeidentitycarddetect]->Show(SW_SHOW);
@@ -553,8 +561,8 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			err = cardTtrl.DEA_Read(4+i, &outdatalen, outdata);
 			if(err == DE_OK)
 			{
-				memcpy(&CardShare.cardlowedata[(CWaterCmdFormat::CardDataKind)i][0], &outdata[1], MAXLEN_CRADDATA);
-				str.Format(_T("blockno:%d, data:%s"), 4+i, HCTypeChanger::byteToHexbyteValue(outdata, outdatalen));
+				memcpy(&CardShare.cardlowedata[(CWaterCmdFormat::CardDataKind)i][0], &outdata[1], MAXLEN_CARDBLOCK);
+				str.Format(_T("blockno:%d, data:%s"), 4+i, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[(CWaterCmdFormat::CardDataKind)i], MAXLEN_CARDBLOCK));
 				DebugDlg->Write(str.GetBuffer(0));
 
 				switch ((CWaterCmdFormat::CardDataKind)i)
@@ -589,14 +597,109 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				ActiveDlg = dlgpointcheckcardcharge;
 				dlgWater[dlgpointcheckcardcharge]->Show(SW_SHOW);
 			}break;
-		case CWaterCmdFormat::carddetectflage_chargeidentity:
+		case CWaterCmdFormat::carddetectflage_chargepurchasepoint:
 			{
+
+				//============================================
+				// 날짜 시간 얻기 date block
+				//=============================================
+				char tempmakechar[MAX_PATH];
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				COleDateTime oletime;
+				oletime = COleDateTime::GetCurrentTime();
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				//충전 시 유효날자 2013년 12월 31일 세팅
+				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", 2013,12, 31);
+				//유효 날짜
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, strlen(tempmakechar));
+				//
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
+				//오늘날짜
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, strlen(tempmakechar));
+				CString nowdate=tempmakechar;
+				DebugDlg->Write(nowdate.GetBuffer(0));
+
+				//============================================
+				// point block
+				//=============================================
+				LONG64 long64cardpoint;
+				LONG64 long64PurchasePoint;
+				LONG64 long64TotalPoint;
+				//충전하기 전에 Card point backup
+				ChargeShare.BeforePoint=CardShare.cardpoint;
+				//카드 point 형변환 string -> long64
+				HCTypeChanger::stringtolong64(CardShare.cardpoint, long64cardpoint);
+				//구매 point 형변환 string -> long64
+				HCTypeChanger::stringtolong64(ChargeShare.PurchasePoint, long64PurchasePoint);
+
+				//포인트 함계 write
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				//total point
+				long64TotalPoint=long64cardpoint+long64PurchasePoint;
+				sprintf_s(tempmakechar, MAX_PATH, "%d", long64TotalPoint);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, strlen(tempmakechar));
+				//공유 데이터에 함계 포인트 저장
+				ChargeShare.TotalPoint = tempmakechar;
+
+				NFCErrorCode rwerr;
+				//point count block write
+				rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+				//유효날자, 오늘날자 write
+				rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_date, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_date]);
+
+				//point block read 다시 저정
+				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
+				//카드 point, count
+				CardShare.cardpoint=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], 8);
+				CardShare.usecount=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], 8);
+				//날자 block
+				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
+
+				str=_T("");
+				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
+				DebugDlg->Write(str.GetBuffer(0));
+				str=_T("");
+				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
+				DebugDlg->Write(str.GetBuffer(0));
+
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 				ActiveDlg = dlgchargetotalpoint;
 				dlgWater[dlgchargetotalpoint]->Show(SW_SHOW);
 			}break;
 		case CWaterCmdFormat::carddetectflage_cancelpointidentity:
 			{
+				//============================================
+				// point block
+				//=============================================
+				
+				LONG64 long64beforepoint;
+				//카드 point 형변환 string -> long64
+				HCTypeChanger::stringtolong64(ChargeShare.BeforePoint, long64beforepoint);
+
+				//충전 전 포인트로 다시 write 데이터 make
+				char tempmakechar[MAX_PATH];
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				sprintf_s(tempmakechar, MAX_PATH, "%d", long64beforepoint);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, strlen(tempmakechar));
+
+				NFCErrorCode rwerr;
+				//point count block write
+				rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+
+				//point block read 다시 저정
+				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
+				//카드 point, count
+				CardShare.cardpoint=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], 8);
+				CardShare.usecount=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], 8);
+
+				str=_T("");
+				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
+				DebugDlg->Write(str.GetBuffer(0));
+
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 				ActiveDlg = dlgchargecancelcomplete;
 				dlgWater[dlgchargecancelcomplete]->Show(SW_SHOW);
@@ -608,86 +711,133 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				if(long64cardpoint>=100)
 				{
 					//============================================
-					// 날짜 시간 얻기
+					// 날짜 시간 얻기 date block
 					//=============================================
+					char tempmakechar[MAX_PATH];
+					memset(&tempmakechar[0], 0, MAX_PATH);
 					COleDateTime oletime;
 					oletime = COleDateTime::GetCurrentTime();
-					CString strtime;
-					strtime.Format(_T("date:%04d%02d%02d"),oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
-					DebugDlg->Write(strtime.GetBuffer(0));
+					memset(&tempmakechar[0], 0, MAX_PATH);
+					sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
+					//유효 날짜
+					//memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, strlen(tempmakechar));
+					//오늘날짜
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, strlen(tempmakechar));
+					CString nowdate=tempmakechar;
+					DebugDlg->Write(nowdate.GetBuffer(0));
 
-					char tempstrl[MAX_PATH];
-					memset(&tempstrl[0], 0, MAX_PATH);
-					//10포인트 차감
+					//============================================
+					// point block
+					//=============================================
+					//포인트 카운드 write 데이터 make
+					memset(&tempmakechar[0], 0, MAX_PATH);
+					//100포인트 차감
 					long64cardpoint-=100;
-					sprintf_s(tempstrl, MAX_PATH, "%d", long64cardpoint);
-					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempstrl, strlen(tempstrl));
+					sprintf_s(tempmakechar, MAX_PATH, "%d", long64cardpoint);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, strlen(tempmakechar));
 					//count 증가
 					LONG64 long64usecount;
 					HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
 					//Max 99999
 					++long64usecount%=99999;
-					memset(&tempstrl[0], 0, MAX_PATH);
-					sprintf_s(tempstrl, MAX_PATH, "%d", long64usecount);
-					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempstrl, strlen(tempstrl));
+					memset(&tempmakechar[0], 0, MAX_PATH);
+					sprintf_s(tempmakechar, MAX_PATH, "%d", long64usecount);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, strlen(tempmakechar));
 
 					NFCErrorCode rwerr;
-					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CRADDATA, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+					//point count block write
+					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+					//유효날자, 오늘날자 write
+					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_date, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_date]);
+
+					//point block read 다시 저정
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
-					CardShare.cardpoint=HCTypeChanger::byteTostringValue(&outdata[1], 8);
-					CardShare.usecount=HCTypeChanger::byteTostringValue(&outdata[9], 8);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
+					//카드 point, count
+					CardShare.cardpoint=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], 8);
+					CardShare.usecount=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], 8);
+					//날자 block
+					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
+
 					str=_T("");
-					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(outdata, outdatalen));
+					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
+					DebugDlg->Write(str.GetBuffer(0));
+					str=_T("");
+					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
 					DebugDlg->Write(str.GetBuffer(0));
 				}
-
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
-				ActiveDlg = dlgcontainerset;
-				dlgWater[dlgcontainerset]->Show(SW_SHOW);
+				ActiveDlg = dlgwaterflushing;
+				dlgWater[dlgwaterflushing]->Show(SW_SHOW);
+
 			}break;
 		case CWaterCmdFormat::carddetectflage_water500mlbuy:
 			{
 				LONG64 long64cardpoint;
 				HCTypeChanger::stringtolong64(CardShare.cardpoint, long64cardpoint);
-				if(long64cardpoint>=300)
+				if(long64cardpoint>=500)
 				{
 					//============================================
-					// 날짜 시간 얻기
+					// 날짜 시간 얻기 date block
 					//=============================================
+					char tempmakechar[MAX_PATH];
+					memset(&tempmakechar[0], 0, MAX_PATH);
 					COleDateTime oletime;
 					oletime = COleDateTime::GetCurrentTime();
-					CString strtime;
-					strtime.Format(_T("date:%04d%02d%02d"),oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
-					DebugDlg->Write(strtime.GetBuffer(0));
+					memset(&tempmakechar[0], 0, MAX_PATH);
+					sprintf_s(tempmakechar, MAX_PATH, "date:%04d%02d%02d", oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
+					//유효 날짜
+					//memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, strlen(tempmakechar));
+					//오늘날짜
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, strlen(tempmakechar));
+					CString nowdate=tempmakechar;
+					DebugDlg->Write(nowdate.GetBuffer(0));
 
-					char tempstrl[MAX_PATH];
-					memset(&tempstrl[0], 0, MAX_PATH);
-					//10포인트 차감
-					long64cardpoint-=300;
-					sprintf_s(tempstrl, MAX_PATH, "%d", long64cardpoint);
-					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempstrl, strlen(tempstrl));
+					//============================================
+					// point block
+					//=============================================
+					//포인트 카운드 write 데이터 make
+					memset(&tempmakechar[0], 0, MAX_PATH);
+					//500포인트 차감
+					long64cardpoint-=500;
+					sprintf_s(tempmakechar, MAX_PATH, "%d", long64cardpoint);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, strlen(tempmakechar));
 					//count 증가
 					LONG64 long64usecount;
 					HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
 					//Max 99999
 					++long64usecount%=99999;
-					memset(&tempstrl[0], 0, MAX_PATH);
-					sprintf_s(tempstrl, MAX_PATH, "%d", long64usecount);
-					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempstrl, strlen(tempstrl));
+					memset(&tempmakechar[0], 0, MAX_PATH);
+					sprintf_s(tempmakechar, MAX_PATH, "%d", long64usecount);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, strlen(tempmakechar));
 
 					NFCErrorCode rwerr;
-					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CRADDATA, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+					//point count block write
+					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+					//유효날자, 오늘날자 write
+					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_date, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_date]);
+
+					//point block read 다시 저정
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
-					CardShare.cardpoint=HCTypeChanger::byteTostringValue(&outdata[1], 8);
-					CardShare.usecount=HCTypeChanger::byteTostringValue(&outdata[9], 8);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
+					//카드 point, count
+					CardShare.cardpoint=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], 8);
+					CardShare.usecount=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], 8);
+					//날자 block
+					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
+
 					str=_T("");
-					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(outdata, outdatalen));
+					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
+					DebugDlg->Write(str.GetBuffer(0));
+					str=_T("");
+					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
 					DebugDlg->Write(str.GetBuffer(0));
 				}
-
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
-				ActiveDlg = dlgcontainerset;
-				dlgWater[dlgcontainerset]->Show(SW_SHOW);
+				ActiveDlg = dlgwaterflushing;
+				dlgWater[dlgwaterflushing]->Show(SW_SHOW);
 			}break;
 		case CWaterCmdFormat::carddetectflage_waterpurchasepointcheck:
 			{

@@ -201,7 +201,7 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
 		{
 			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&chargelen==0) break;
-			if((chargelen<MAXLEN_CRADDATA))
+			if((chargelen<MAXLEN_MAXMONEY))
 			{
 				chargemoney[chargelen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
 				InvalidateRect(NULL);
@@ -212,14 +212,18 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR:
 		{
 			chargelen=0;
+			ChargeShare.PurchasePoint=_T("0");
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			UpdateWindow();
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
 		{
-			ChargeShare.PurchaseMoney= &chargemoney[0];
-			//ChargeShare.PurchaseMoney= HCTypeChanger::byteTostringValue(chargemoney, chargelen);
+			ChargeShare.PurchaseMoney= HCTypeChanger::byteTostringValue(chargemoney, chargelen);
+			ChargeShare.PurchasePoint= HCTypeChanger::byteTostringValue(chargemoney, chargelen);
+			InvalidateRect(NULL);
+			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+			UpdateWindow();
 		}break;
 	default:
 		{
@@ -304,7 +308,7 @@ void CPointPurchaseidentityDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//money 입력 데이터
-		memset(&chargemoney[0], 0, MAXLEN_CRADDATA);
+		memset(&chargemoney[0], 0, MAXLEN_MAXMONEY);
 		chargelen=0;
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
@@ -352,7 +356,7 @@ void CPointPurchaseidentityDlg::DrawWhiteText(CDC* pDC)
 		money = HCTypeChanger::byteTostringValue(chargemoney, chargelen);
 	pDC->DrawText (money, -1, CRect(233,109,397,149), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//구입 포인트
-	pDC->DrawText (money, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (ChargeShare.PurchasePoint, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

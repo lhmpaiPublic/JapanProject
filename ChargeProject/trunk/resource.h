@@ -5,6 +5,8 @@
 #define IDR_MAINFRAME                   128
 #define IDD_MAINDLG                     129
 #define IDD_DEBUGDLG                    201
+#define IDD_MAINDLG1                    202
+#define IDD_MODALDLG                    202
 #define IDC_CURSOR1                     208
 #define IDC_FINGER                      208
 #define IDB_BTNMASK_01                  209
@@ -92,6 +94,7 @@
 #define IDB_ZPOP_CARDPROBLEMCALLCENTER  290
 #define IDB_ZPOP_CHARGECANCELIDENTITY   291
 #define IDB_ZPOP_OVERCHARGEPOINT        292
+#define IDB_DLGBACK_WATERFLUSHING_01    293
 #define IDC_LIST_DEBUGMESSAGE           1000
 #define IDC_BUTTON1                     1001
 #define IDC_BUT_MESSAGECLEAR            1001
@@ -101,7 +104,7 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        293
+#define _APS_NEXT_RESOURCE_VALUE        294
 #define _APS_NEXT_COMMAND_VALUE         32772
 #define _APS_NEXT_CONTROL_VALUE         1002
 #define _APS_NEXT_SYMED_VALUE           101

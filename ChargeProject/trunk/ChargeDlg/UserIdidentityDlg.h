@@ -55,7 +55,7 @@ class CUserIdidentityDlg : public CDialogImpl<CUserIdidentityDlg>,public IMainGd
 	//폰트 칼라
 	COLORREF fontcolor;
 	//id
-	byte userid[MAXLEN_CRADDATA];
+	byte userid[MAXLEN_CHARGEINPUTID];
 	int useridlen;
 public:
 	//이미지

@@ -253,12 +253,12 @@ BOOL CWaterCmd::NfcLoop()
 		{
 			switch(RespFuncFlag)
 			{
-			case CWaterCmdFormat::watercmdresp_sellflushing:
-			case CWaterCmdFormat::watercmdresp_sell500mlon:
-			case CWaterCmdFormat::watercmdresp_sell250mlon:
-			case CWaterCmdFormat::watercmdresp_autodrain200:
-			case CWaterCmdFormat::watercmdresp_autodrain240:
-			case CWaterCmdFormat::watercmdresp_regularflushing:
+			case CWaterCmdFormat::watercmd_sellflushing:
+			case CWaterCmdFormat::watercmd_sell500mlon:
+			case CWaterCmdFormat::watercmd_sell250mlon:
+			case CWaterCmdFormat::watercmd_autodrain200:
+			case CWaterCmdFormat::watercmd_autodrain240:
+			case CWaterCmdFormat::watercmd_regularflushing:
 			case CWaterCmdFormat::watererrorcheck_coolingsenser:
 			case CWaterCmdFormat::watererrorcheck_waterlevelsenser:
 			case CWaterCmdFormat::watererrorcheck_waterlowcondition:
@@ -330,7 +330,34 @@ BOOL CWaterCmd::NfcEventLoop()
 	section.Unlock();
 	return 0;
 }
+//--------------------------------------------------------------
+//|
+//| 명렁어 보내기
+//|
+//---------------------------------------------------------------
+CWaterCmdFormat::WaterCmd CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
+{
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
 
+	makeCommandData(CWaterCmdFormat::address_pc, ((byte)data), &CommandData[0], CommandDatalen);
+	//디버그 메시지
+	if(waterdebug)
+		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
+	section.Lock();
+	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
+
+	//2초 대기
+	if(RespEvent.WaitForEvent(RESP_WAITTIMEOUT)==FALSE)
+	{
+		//
+		if(waterdebug)
+			waterdebug(lpEventTaget, &RespData[0], Resplen, false);
+		return (CWaterCmdFormat::WaterCmd) RespFuncFlag;
+	}
+	section.Unlock();
+	return CWaterCmdFormat::watercmd_none;
+}
 //--------------------------------------------------------------
 //|
 //| 
@@ -487,30 +514,4 @@ void CWaterCmd::byteEndianChangeshort(byte* _data, int& _value)
 	_value=0;
 	_value |= (((int)_data[0])<<8)&0x0000FF00;
 	_value |= ((int)_data[1])&0x000000FF;
-}
-//--------------------------------------------------------------
-//|
-//| 명렁어 보내기
-//|
-//---------------------------------------------------------------
-void CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
-{
-	byte CommandData[MAX_COMMANDDATA];
-	int  CommandDatalen=MAX_COMMANDDATA;
-
-	makeCommandData(CWaterCmdFormat::address_pc, ((byte)data), &CommandData[0], CommandDatalen);
-	//디버그 메시지
-	if(waterdebug)
-		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
-	section.Lock();
-	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
-
-	//2초 대기
-	if(RespEvent.WaitForEvent(RESP_WAITTIMEOUT)==FALSE)
-	{
-		//
-		if(waterdebug)
-			waterdebug(lpEventTaget, &RespData[0], Resplen, false);
-	}
-	section.Unlock();
 }

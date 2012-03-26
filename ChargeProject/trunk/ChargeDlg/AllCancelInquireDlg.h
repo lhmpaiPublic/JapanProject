@@ -31,7 +31,7 @@ public:
 	//
 	BOOL bDestoryFlag;
 
-	enum { IDD = IDD_MAINDLG };
+	enum { IDD = IDD_MODALDLG };
 
 	BEGIN_MSG_MAP(CAllCancelInquireDlg)
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)

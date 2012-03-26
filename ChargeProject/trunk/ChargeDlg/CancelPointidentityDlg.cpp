@@ -243,9 +243,9 @@ void CCancelPointidentityDlg::DrawWhiteText(CDC* pDC)
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//취소 포인트
-	pDC->DrawText (CardShare.cardpoint, -1, CRect(491,144,686,180), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (ChargeShare.PurchaseMoney, -1, CRect(491,144,686,180), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//취소금액
-	pDC->DrawText (CardShare.cardpoint, -1, CRect(491,260,686,301), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (ChargeShare.PurchasePoint, -1, CRect(491,260,686,301), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

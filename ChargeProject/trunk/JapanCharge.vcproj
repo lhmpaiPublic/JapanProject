@@ -888,6 +888,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\GdiDlg\WaterFlushingDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\GdiDlg\WaterOutCompleteDlg.h"
 					>
 				</File>
@@ -929,6 +933,10 @@
 				</File>
 				<File
 					RelativePath=".\GdiDlg\PointIdentifyDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\GdiDlg\WaterFlushingDlg.cpp"
 					>
 				</File>
 				<File
@@ -1429,6 +1437,10 @@
 				</File>
 			</Filter>
 		</Filter>
+		<File
+			RelativePath=".\res\DlgImage\back_waterflushing_01.png"
+			>
+		</File>
 	</Files>
 	<Globals>
 	</Globals>

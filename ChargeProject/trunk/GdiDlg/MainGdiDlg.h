@@ -50,6 +50,9 @@ class CMainGdiDlg
 	CChargePurchasePointDlg chargepurchasepointdlg;
 	//
 	CChargeTotalPointDlg chargetotalpointdlg;
+	//추카 
+	//flushing 기능
+	CWaterFlushingDlg waterflushingdlg;
 
 	//에러 창 UI
 	CErrorPopDlg* dlgError;

@@ -97,7 +97,7 @@ public:
 	CWaterCmdFormat::WaterErrorCode initWaterCtrl(LPVOID lpThreadParameter, WATERCHECKFUNC_ROUTINE _watercheckfunc, WATERDEBUGFUNC_ROUTINE _debugfunc);
 
 	//
-	void CommandSend(CWaterCmdFormat::WaterCmd data);
+	CWaterCmdFormat::WaterCmd CommandSend(CWaterCmdFormat::WaterCmd data);
 
 	//디바이스 다시 초기화(시리얼 포트까지 초기화)
 	BOOL ModeReset_init();
