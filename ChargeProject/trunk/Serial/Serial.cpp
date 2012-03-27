@@ -51,7 +51,7 @@ BOOL CSerial::PortClose()
 
 // Set Up Serial Port
 // default BaudRate is 115200, and Time out 5s
-BOOL CSerial::PortSetUp(DWORD dwBaudRate, DWORD dwTimeOutInSec)
+BOOL CSerial::PortSetUp(DWORD dwBaudRate)
 {
 	//check the Port state
 	if(hCom== INVALID_HANDLE_VALUE ) return FALSE;
@@ -73,10 +73,10 @@ BOOL CSerial::PortSetUp(DWORD dwBaudRate, DWORD dwTimeOutInSec)
 	COMMTIMEOUTS cto;
 	if(GetCommTimeouts(hCom,&cto) == FALSE) return FALSE;
 	//타임 아웃 설정
-	cto.ReadIntervalTimeout    = 200*dwTimeOutInSec;
-	cto.ReadTotalTimeoutConstant  = 200*dwTimeOutInSec;
+	cto.ReadIntervalTimeout    = 10;
+	cto.ReadTotalTimeoutConstant  = 100;
 	cto.ReadTotalTimeoutMultiplier = 0;
-	cto.WriteTotalTimeoutConstant = 2000*dwTimeOutInSec;
+	cto.WriteTotalTimeoutConstant = 200;
 	cto.WriteTotalTimeoutMultiplier = 0;
 	//설정 적용
 	if(SetCommTimeouts(hCom,&cto) == FALSE) return FALSE;
@@ -150,6 +150,7 @@ BOOL CSerial::PortRead(byte *RespData, int& Resplen)
 					//mbstowcs_s(0, wData,0, cData, dwBytes, _TRUNCATE) ;
 
 					//OutputDebugString(wData);
+					Resplen=dwBytes;
 					memcpy(&RespData[0], cData, dwBytes);
 					return TRUE;
 				}

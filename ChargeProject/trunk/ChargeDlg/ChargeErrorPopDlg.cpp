@@ -11,12 +11,15 @@ CChargeErrorPopDlg::CChargeErrorPopDlg():
 bDestoryFlag(TRUE),
 AniSelectNum(0),
 listsetvalue(blackcard),
-hWnd(NULL)
+hWnd(NULL),
+bTimeCheck(FALSE)
 {
 
 }
 void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset, HWND hWnd)
 {
+	//창이 생성되어 있는가 확인
+	if(bDestoryFlag==FALSE) return;
 	if(_listset > overflowpoint ||_listset < blackcard)
 	{
 		_listset=blackcard;
@@ -24,6 +27,8 @@ void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset, HWND hWnd)
 	listsetvalue = _listset;
 	Create(hWnd);
 	ShowWindow(SW_SHOW);
+	bTimeCheck=TRUE;
+	dwDestoryTime=GetTickCount()+5000;
 }
 //
 //
@@ -31,7 +36,21 @@ void CChargeErrorPopDlg::destory()
 {
 	DestroyWindow();
 }
-
+//
+BOOL CChargeErrorPopDlg::isdestory()
+{
+	return bDestoryFlag;
+}
+void CChargeErrorPopDlg::destorytime()
+{
+	if(bTimeCheck)
+	{
+		if(dwDestoryTime<GetTickCount())
+		{
+			DestroyWindow(); bTimeCheck=FALSE;
+		}
+	}
+}
 LRESULT CChargeErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	// register object for message filtering and idle updates

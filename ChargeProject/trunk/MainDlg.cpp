@@ -117,3 +117,25 @@ LRESULT CMainDlg::OnChargeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*
 		SetMsgHandled(FALSE);
 	return S_OK;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnWaterErrorPopEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(maingdi.WaterErrorPopMessage(uMsg,wParam)==FALSE)
+		SetMsgHandled(FALSE);
+	return S_OK;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnChargeErrorPopEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(maingdi.ChargeErrorPopMessage(uMsg,wParam)==FALSE)
+		SetMsgHandled(FALSE);
+	return S_OK;
+}

@@ -33,6 +33,7 @@ public:
 	};
 	//PC에서 보내는 Command 값
 	static enum WaterCmd{
+		watercmd_wating = 0x00,
 		watercmd_sellflushing = 0x40,
 		watercmd_sell500mlon = 0x42,
 		watercmd_sell250mlon = 0x44,
@@ -41,7 +42,7 @@ public:
 		watercmd_regularflushing = 0x4A,
 		watercmd_watercheck = 0x50,
 		watercmd_errorcheck = 0x70,
-		watercmd_none = 0xFF
+		watercmd_normal = 0xFF
 	};
 // 	static enum WaterCmdResp{
 // 		watercmdresp_sellflushing = 0x40,
@@ -55,15 +56,16 @@ public:
 	// 50에 대한 PCB 응답값
 	static enum WaterCheck{
 		watercheck_sensererror = 0x80,
-		watercheck_allclear = 0x40,
+		watercheck_sellstop = 0x40,
 		watercheck_regularflushing = 0x20,
 		watercheck_susosucooling = 0x10,
 		watercheck_susomaking = 0x08,
 		watercheck_autodrain = 0x04,
 		watercheck_waterselling = 0x02,
-		watercheck_sellflushing = 0x01
+		watercheck_sellflushing = 0x01,
+		watercheck_allcomplete = 0x00
 	};
-	//80에 대한 PCB 응답값
+	//70에 대한 PCB 응답값
 	static enum WaterErrorCheck{
 		watererrorcheck_coolingsenser = 0x72,
 		watererrorcheck_waterlevelsenser = 0x74,
@@ -118,6 +120,8 @@ extern SharData GlobalShare;
 struct CardSharData{
 	//카드 detect UI에서 UI가 HIDE에서 초기화됨
 	CWaterCmdFormat::CardDetectFlage detecflage;
+	//급수 선택 값
+	CWaterCmdFormat::WaterCmd waterquantityselect;
 	//카드를 접촉을 했을 때 충전, 물판매, 잔액확인 FLOW 상태 저장
 	//Charge Select, Water Menu Select 시 초기화
 	CWaterCmdFormat::FlowFlage flowflage;
@@ -130,10 +134,7 @@ struct CardSharData{
 
 };
 extern CardSharData CardShare;
-struct WaterPurchaseShareData{
-	CWaterCmdFormat::WaterCheck watercheckflage;
-};
-extern WaterPurchaseShareData WaterShare;
+
 struct ChargePurchaseShareData{
 	CString ChargeId;
 	CString PurchaseMoney;

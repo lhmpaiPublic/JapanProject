@@ -12,6 +12,11 @@ interface IImage;
 
 class CMainGdiDlg
 {
+	//정수기 커멘드 상태 저장
+	CWaterCmdFormat::WaterCmd watercmdcondition;
+	//정수기 상태 체크 cmd
+	CWaterCmdFormat::WaterCheck watercheckcondition;
+	//
 	CCardDetectDlg carddetectdlg;
 	//
 	CContainerSetCardDetectDlg containersetcarddetectdlg;
@@ -99,6 +104,9 @@ class CMainGdiDlg
 	static DWORD WINAPI DebugFunc(LPVOID lpThreadParameter, byte* data, int datalen, bool bsend);
 	//클래스 함수 호출
 	DWORD  DebugMessage(byte* data, int datalen, bool bsend);
+	//물판매 선택 복귀 타임
+	BOOL bWaterManuSet;
+	DWORD dwWaterManuSetTime;
 public:
 	//생성자
 	CMainGdiDlg();
@@ -157,6 +165,10 @@ public:
 	virtual BOOL ButtonClickedMessage(UINT uNotifyCode, int nID);
 	//charge button click message
 	virtual BOOL ChargeButtonClickedMessage(UINT uNotifyCode, int nID);
+	//
+	virtual BOOL WaterErrorPopMessage(UINT uNotifyCode, WPARAM wParam);
+	//
+	virtual BOOL ChargeErrorPopMessage(UINT uNotifyCode, WPARAM wParam);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

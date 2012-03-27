@@ -23,6 +23,8 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		MESSAGE_HANDLER(WM_BUTTONLICKMSG, OnButtonClickedEvent)
 		MESSAGE_HANDLER(WM_CHARGEBUTTONLICKMSG, OnChargeButtonClickedEvent)
+		MESSAGE_HANDLER(WM_WATERERRORPOP, OnWaterErrorPopEvent)
+		MESSAGE_HANDLER(WM_CHARGEERRORPOP, OnChargeErrorPopEvent)
 		MSG_WM_ERASEBKGND(OnEraseBkgnd)
 		MSG_WM_PAINT(OnPaint)
 		REFLECT_NOTIFICATIONS()
@@ -58,4 +60,8 @@ public:
 	//			
 	//======================================================//
 	BOOL OnEraseBkgnd(CDCHandle dc);
+	//
+	LRESULT OnWaterErrorPopEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	//charge button event
+	LRESULT OnChargeErrorPopEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 };

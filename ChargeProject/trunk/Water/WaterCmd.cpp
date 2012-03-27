@@ -7,7 +7,7 @@
 #define  STATEEVENT_WAITTIMEOUT 1000
 
 #define THREAD_LOOPTIME 200
-#define EVENTTHREAD_LOOPTIME 3000
+#define EVENTTHREAD_LOOPTIME 1000
 
 //싱글턴 객체
 CWaterCmd* CWaterCmd::AQdeviceSingle=NULL;
@@ -314,7 +314,7 @@ BOOL CWaterCmd::NfcEventLoop()
 	//디버그 메시지
 	if(waterdebug)
 		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
-	section.Lock();
+	//section.Lock();
 	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
 	//1초 대기
 	if(EventRespEvent.WaitForEvent(RESP_WAITTIMEOUT)==FALSE)
@@ -327,7 +327,7 @@ BOOL CWaterCmd::NfcEventLoop()
 			watercheckfunc(lpEventTaget, RespFuncFlag);
 		}
 	}
-	section.Unlock();
+	//section.Unlock();
 	return 0;
 }
 //--------------------------------------------------------------
@@ -344,7 +344,7 @@ CWaterCmdFormat::WaterCmd CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
 	//디버그 메시지
 	if(waterdebug)
 		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
-	section.Lock();
+	//section.Lock();
 	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
 
 	//2초 대기
@@ -355,8 +355,8 @@ CWaterCmdFormat::WaterCmd CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
 			waterdebug(lpEventTaget, &RespData[0], Resplen, false);
 		return (CWaterCmdFormat::WaterCmd) RespFuncFlag;
 	}
-	section.Unlock();
-	return CWaterCmdFormat::watercmd_none;
+	//section.Unlock();
+	return CWaterCmdFormat::watercmd_normal;
 }
 //--------------------------------------------------------------
 //|

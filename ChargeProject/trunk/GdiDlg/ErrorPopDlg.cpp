@@ -11,12 +11,15 @@ CErrorPopDlg::CErrorPopDlg():
 bDestoryFlag(TRUE),
 AniSelectNum(0),
 listsetvalue(agianandinquiry),
-hWnd(NULL)
+hWnd(NULL),
+bTimeCheck(FALSE)
 {
 
 }
 void CErrorPopDlg::init(ErrorImageListSet _listset, HWND hWnd)
 {
+	//창이 생성되어 있는가 확인
+	if(bDestoryFlag==FALSE) return;
 	if(_listset > watercolding ||_listset < agianandinquiry)
 	{
 		_listset=agianandinquiry;
@@ -24,6 +27,8 @@ void CErrorPopDlg::init(ErrorImageListSet _listset, HWND hWnd)
 	listsetvalue = _listset;
 	Create(hWnd);
 	ShowWindow(SW_SHOW);
+	bTimeCheck=TRUE;
+	dwDestoryTime=GetTickCount()+5000;
 }
 //
 //
@@ -31,7 +36,21 @@ void CErrorPopDlg::destory()
 {
 	DestroyWindow();
 }
-
+//
+BOOL CErrorPopDlg::isdestory()
+{
+	return bDestoryFlag;
+}
+void CErrorPopDlg::destorytime()
+{
+	if(bTimeCheck)
+	{
+		if(dwDestoryTime<GetTickCount())
+		{
+			DestroyWindow(); bTimeCheck=FALSE;
+		}
+	}
+}
 LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	// register object for message filtering and idle updates

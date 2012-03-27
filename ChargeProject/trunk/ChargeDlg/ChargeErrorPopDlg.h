@@ -23,6 +23,9 @@ class CChargeErrorPopDlg : public CDialogImpl<CChargeErrorPopDlg>, public CMessa
 	//CThread AniThread;
 	//
 	HWND hWnd;
+	//창 죽는 타임밍 설정
+	BOOL bTimeCheck;
+	DWORD dwDestoryTime;
 public:
 	//
 	BOOL bDestoryFlag;
@@ -35,7 +38,7 @@ public:
 	//팝업 이미지 list id
 	ChargeErrorImageListSet listsetvalue;
 
-	enum { IDD = IDD_MAINDLG };
+	enum { IDD = IDD_MODALDLG };
 
 	BEGIN_MSG_MAP(CChargeErrorPopDlg)
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
@@ -61,6 +64,10 @@ public:
 	void init(ChargeErrorImageListSet _listset, HWND hWnd);
 	//
 	void destory();
+	//
+	BOOL isdestory();
+	//창 자동 죽음
+	void destorytime();
 	//Dlg 종료 함수
 	void DlgClose();
 	//Dlg 초기화 
