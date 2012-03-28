@@ -138,6 +138,7 @@ struct CardSharData{
 extern CardSharData CardShare;
 
 struct ChargePurchaseShareData{
+	CString CardSerialNum;
 	CString ChargeId;
 	CString PurchaseMoney;
 	CString PurchasePoint;

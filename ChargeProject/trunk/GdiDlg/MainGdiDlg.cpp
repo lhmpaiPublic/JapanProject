@@ -770,6 +770,8 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				str=_T("");
 				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
 				DebugDlg->Write(str.GetBuffer(0));
+				//충전한 카드 시리얼번호 충전 롤백을 위한 저장
+				ChargeShare.CardSerialNum=CardShare.cardserialnumber;
 
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 				ActiveDlg = dlgchargetotalpoint;
@@ -780,7 +782,11 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				//============================================
 				// point block
 				//=============================================
-				
+				if(ChargeShare.CardSerialNum.Compare(CardShare.cardserialnumber)!=0)
+				{
+					SendMessage(hWnd, WM_CHARGEERRORPOP, CChargeErrorPopDlg::blackcard, NULL);
+					break;
+				}
 				LONG64 long64beforepoint;
 				//카드 point 형변환 string -> long64
 				HCTypeChanger::stringtolong64(ChargeShare.BeforePoint, long64beforepoint);
