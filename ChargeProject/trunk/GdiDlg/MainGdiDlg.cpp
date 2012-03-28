@@ -608,8 +608,21 @@ void CMainGdiDlg::MainThreadFunc()
 	oletime = COleDateTime::GetCurrentTime();
 	CString oleTimeDataString;
 	oleTimeDataString.Format(_T("%02d Hour, %02d Minute, %02d Second"), oletime.GetHour(), oletime.GetMinute(), oletime.GetSecond());
-
 	DebugDlg->Write(oleTimeDataString.GetBuffer());
+	if((oletime.GetHour()+1%24==oleflushingtime.GetHour())&&oletime.GetHour()>=oleflushingtime.GetMinute())
+	{
+		if(watercmdcondition==CWaterCmdFormat::watercmd_normal)
+		{
+			//flushing command
+			DebugDlg->Write(_T("----------regular flushing command start--------------------------"));
+			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_regularflushing)!=CWaterCmdFormat::watercmd_regularflushing)
+			{
+			}
+			DebugDlg->Write(_T("-----------regular flushing command end-------------------------"));
+
+			watercmdcondition=CWaterCmdFormat::watercmd_regularflushing;
+		}
+	}
 }
 DWORD WINAPI CMainGdiDlg::AtypEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen)
 {
