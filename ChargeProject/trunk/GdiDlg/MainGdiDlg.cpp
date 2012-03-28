@@ -1010,6 +1010,11 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 					DebugDlg->Write(_T("senser error!!"));
 					watercheckcondition=CWaterCmdFormat::watercheck_sensererror;
 				}
+				else if(check&CWaterCmdFormat::watercheck_sellstop)
+				{
+					DebugDlg->Write(_T("ready sellstop"));
+					watercheckcondition=CWaterCmdFormat::watercheck_sellstop;
+				}
 			}
 		}break;
 	case CWaterCmdFormat::watercmd_sell500mlon:

@@ -45,6 +45,7 @@ class CWaterCmd
 	//Resp 이벤트를 받기 위한 스래드
 	//NFC Event thread에서 이벤트 사용(응답 이벤트 Open, 등등 함수 타입으로 만든 객체에서 대기 상황에서 호출)
 	CEvent RespEvent;
+	BOOL bRespEvent;
 	//NFC Event thread Command에 대한 모든 이벤트를 받는다
 	CThread NfcThread;
 	//AQ 디바이스에 Target 이 진입했을 때 이벤트 처리를 위한 스래드

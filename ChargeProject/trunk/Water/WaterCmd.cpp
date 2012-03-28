@@ -36,7 +36,8 @@ RespFuncFlag(0),
 NfcReceivelen(0),
 watercheckfunc(NULL),
 waterdebug(NULL),
-lpEventTaget(NULL)
+lpEventTaget(NULL),
+bRespEvent(FALSE)
 {
 }
 //--------------------------------------------------------------
@@ -251,25 +252,13 @@ BOOL CWaterCmd::NfcLoop()
 		RespErrorCode = NfcResponseLoop(RespFuncFlag, data, datalen);
 		if(CWaterCmdFormat::Any_Ok == RespErrorCode)
 		{
-			switch(RespFuncFlag)
+			if(bRespEvent)
 			{
-			case CWaterCmdFormat::watercmd_sellflushing:
-			case CWaterCmdFormat::watercmd_sell500mlon:
-			case CWaterCmdFormat::watercmd_sell250mlon:
-			case CWaterCmdFormat::watercmd_autodrain200:
-			case CWaterCmdFormat::watercmd_autodrain240:
-			case CWaterCmdFormat::watercmd_regularflushing:
-			case CWaterCmdFormat::watererrorcheck_coolingsenser:
-			case CWaterCmdFormat::watererrorcheck_waterlevelsenser:
-			case CWaterCmdFormat::watererrorcheck_waterlowcondition:
-			case CWaterCmdFormat::watererrorcheck_pcbfunction:
-				{
-					RespEvent.SetEvent();
-				}break;
-			default:
-				{
-					EventRespEvent.SetEvent();
-				}break;
+				RespEvent.SetEvent(); bRespEvent=FALSE;
+			}
+			else
+			{
+				EventRespEvent.SetEvent();
 			}
 		}
 	}
@@ -345,6 +334,7 @@ CWaterCmdFormat::WaterCmd CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
 	if(waterdebug)
 		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
 	//section.Lock();
+	bRespEvent=TRUE;
 	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
 
 	//2√  ¥Î±‚
