@@ -183,6 +183,6 @@ BOOL CAllCancelInquireDlg::OnEraseBkgnd(CDCHandle dc)
 //---------------------------------------------------------------
 void CAllCancelInquireDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	EndDialog(0);
-	GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_MANUSELECTDLGBTN_POINTCHARGE);
+	//EndDialog(0);
+	//GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_MANUSELECTDLGBTN_POINTCHARGE);
 }

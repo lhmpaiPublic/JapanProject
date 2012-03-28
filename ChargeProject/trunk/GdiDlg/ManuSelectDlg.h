@@ -12,6 +12,8 @@ class CManuSelectDlg : public CDialogImpl<CManuSelectDlg>,public IMainGdiDlg, pu
 	vector<UINT> backimage;
 	//ani image num
 	int AniSelectNum;
+	//static image num
+	int StaticImageNum;
 	//Rgn
 	CRgnHandle m_hRgn;
 
@@ -28,6 +30,11 @@ class CManuSelectDlg : public CDialogImpl<CManuSelectDlg>,public IMainGdiDlg, pu
 	BOOL bDestoryFlag;
 	//
 	HWND hWnd;
+	//창이 활성화 타임
+	DWORD dwDlgActiveTime;
+	//버튼표시 상태
+	BOOL b1btn;
+	BOOL b2btn;
 public:
 	enum { IDD = IDD_MAINDLG };
 
@@ -60,6 +67,8 @@ public:
 	void init(HWND _hWnd);
 	//Dlg 종료 함수
 	void DlgClose();
+	//제조중 표시 static image
+	void StaticImageChange(int _mgnum, BOOL _b1btn=TRUE, BOOL _b2btn=TRUE);
 	//Dlg 초기화 
 	//======================================================//
 	//			초기화
@@ -133,6 +142,12 @@ public:
 	//|
 	//---------------------------------------------------------------
 	virtual void ImageChange(int _ImageNum);
+	//--------------------------------------------------------------
+	//|
+	//|생성 타임 가져오기
+	//|
+	//---------------------------------------------------------------
+	virtual DWORD GetCreateTime();
 	//--------------------------------------------------------------
 	//|
 	//|//배경 애니메이션

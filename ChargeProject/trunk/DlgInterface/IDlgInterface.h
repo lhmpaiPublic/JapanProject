@@ -21,6 +21,8 @@ interface IMainGdiDlg
 	virtual void ImageChange(int _ImageNum)=0;
 	//배경 애니메이션
 	virtual void DrawAnimation()=0;
+	//생성 타임 가져오기
+	virtual DWORD GetCreateTime()=0;
 };
 
 #endif //__DLGINTERFACE_74F736E25AB94b5dA789E4730F58F2A1_H__

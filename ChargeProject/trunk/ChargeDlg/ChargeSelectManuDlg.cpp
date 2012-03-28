@@ -11,7 +11,8 @@ CChargeSelectManuDlg::CChargeSelectManuDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -116,8 +117,6 @@ void CChargeSelectManuDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWind
 //---------------------------------------------------------------
 void CChargeSelectManuDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	if(point.x < 100 && point.y < 100)
-		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
 }
 //--------------------------------------------------------------
 //|
@@ -204,13 +203,15 @@ void CChargeSelectManuDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//카드 detect 시 flow가 충전이나 판매나 아니면 아무것도 아니냐 판단
-		CardShare.flowflage = CWaterCmdFormat::flowflage_none;
+		CardShare.flowflage = CWaterCmdFormat::flowflage_charge;
 		//충전 저장 객체 초기화
 		ChargeShare.ChargeId=_T("");
 		ChargeShare.PurchaseMoney=_T("0");
 		ChargeShare.BeforePoint=_T("0");
 		ChargeShare.PurchasePoint=_T("0");
 		ChargeShare.TotalPoint=_T("0");
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -249,4 +250,14 @@ void CChargeSelectManuDlg::DrawAnimation()
 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 		UpdateWindow();
 	}
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CChargeSelectManuDlg::GetCreateTime()
+{
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

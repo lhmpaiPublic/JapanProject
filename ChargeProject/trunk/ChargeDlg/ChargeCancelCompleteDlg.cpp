@@ -11,7 +11,8 @@ CChargeCancelCompleteDlg::CChargeCancelCompleteDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -186,6 +187,8 @@ void CChargeCancelCompleteDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -232,8 +235,17 @@ void CChargeCancelCompleteDlg::DrawWhiteText(CDC* pDC)
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//현재 포인트 잔고
-	pDC->DrawText (CardShare.cardpoint, -1, CRect(491,204,689,240), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (CardShare.cardpoint, -1, CRect(493,195,690,246), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CChargeCancelCompleteDlg::GetCreateTime()
+{
+	return 0;
 }

@@ -26,6 +26,7 @@ class CErrorPopDlg : public CDialogImpl<CErrorPopDlg>, public CMessageFilter
 	//창 죽는 타임밍 설정
 	BOOL bTimeCheck;
 	DWORD dwDestoryTime;
+
 public:
 	//
 	BOOL bDestoryFlag;

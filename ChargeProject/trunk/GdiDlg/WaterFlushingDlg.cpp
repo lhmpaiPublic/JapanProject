@@ -11,7 +11,8 @@ CWaterFlushingDlg::CWaterFlushingDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -172,8 +173,6 @@ BOOL CWaterFlushingDlg::OnEraseBkgnd(CDCHandle dc)
 //---------------------------------------------------------------
 void CWaterFlushingDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	if(point.x < 100 && point.y < 100)
-		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
 }
 //--------------------------------------------------------------
 //|
@@ -190,6 +189,8 @@ void CWaterFlushingDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -240,4 +241,13 @@ void CWaterFlushingDlg::DrawWhiteText(CDC* pDC)
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CWaterFlushingDlg::GetCreateTime()
+{
+	return 0;
 }

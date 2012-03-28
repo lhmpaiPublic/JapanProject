@@ -11,7 +11,8 @@ CUserIdidentityDlg::CUserIdidentityDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -303,6 +304,8 @@ void CUserIdidentityDlg::Show(int nCmdShow, int _startImage)
 		//id
 		memset(&userid[0], 0, MAXLEN_CHARGEINPUTID);
 		useridlen=0;
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -356,4 +359,13 @@ void CUserIdidentityDlg::DrawWhiteText(CDC* pDC)
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CUserIdidentityDlg::GetCreateTime()
+{
+	return 0;
 }

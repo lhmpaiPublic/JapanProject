@@ -12,6 +12,7 @@
 #define MAXLEN_MAXMONEY 5
 #define MAXLEN_CHARGEINPUTID 4
 #define MAXLEN_CARDBLOCK 16
+#define MAXLEN_DATALEN 8
 
 class CWaterCmdFormat
 {
@@ -107,7 +108,6 @@ public:
 	};
 	static enum FlowFlage{
 		//FLOW 진행 상태 파악
-		flowflage_none = 0x00,
 		flowflage_water = 0x01,
 		flowflage_charge = 0x02
 	};
@@ -119,7 +119,9 @@ extern SharData GlobalShare;
 
 struct CardSharData{
 	//카드 detect UI에서 UI가 HIDE에서 초기화됨
-	CWaterCmdFormat::CardDetectFlage detecflage;
+	CWaterCmdFormat::CardDetectFlage detectflage;
+	//카드 detect backup(물 추가 판매를 위한 값)
+	CWaterCmdFormat::CardDetectFlage detectflagebackup;
 	//급수 선택 값
 	CWaterCmdFormat::WaterCmd waterquantityselect;
 	//카드를 접촉을 했을 때 충전, 물판매, 잔액확인 FLOW 상태 저장

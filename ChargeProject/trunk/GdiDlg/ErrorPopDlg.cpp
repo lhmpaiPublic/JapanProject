@@ -19,7 +19,12 @@ bTimeCheck(FALSE)
 void CErrorPopDlg::init(ErrorImageListSet _listset, HWND hWnd)
 {
 	//창이 생성되어 있는가 확인
-	if(bDestoryFlag==FALSE) return;
+	if(bDestoryFlag==FALSE)
+	{
+		if(listsetvalue == _listset)
+			dwDestoryTime=GetTickCount()+5000;
+		return;
+	}
 	if(_listset > watercolding ||_listset < agianandinquiry)
 	{
 		_listset=agianandinquiry;
@@ -34,7 +39,8 @@ void CErrorPopDlg::init(ErrorImageListSet _listset, HWND hWnd)
 //
 void CErrorPopDlg::destory()
 {
-	DestroyWindow();
+	if(bDestoryFlag!=TRUE)
+		DestroyWindow();
 }
 //
 BOOL CErrorPopDlg::isdestory()

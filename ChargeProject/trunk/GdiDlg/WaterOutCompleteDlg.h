@@ -27,6 +27,8 @@ class CWaterOutCompleteDlg : public CDialogImpl<CWaterOutCompleteDlg>,public IMa
 	LOGFONT fontinfo;
 	//폰트 칼라
 	COLORREF fontcolor;
+	//창이 활성화 타임
+	DWORD dwDlgActiveTime;
 public:
 	enum { IDD = IDD_MAINDLG };
 
@@ -118,7 +120,12 @@ public:
 	//|
 	//---------------------------------------------------------------
 	virtual void ImageChange(int _ImageNum);
-	
+	//--------------------------------------------------------------
+	//|
+	//|생성 타임 가져오기
+	//|
+	//---------------------------------------------------------------
+	virtual DWORD GetCreateTime();
 	//--------------------------------------------------------------
 	//|
 	//|//배경 애니메이션

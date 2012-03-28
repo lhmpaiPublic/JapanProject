@@ -11,7 +11,8 @@ CPointcheckCardDetectDlg::CPointcheckCardDetectDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -178,6 +179,8 @@ void CPointcheckCardDetectDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -187,6 +190,9 @@ void CPointcheckCardDetectDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
+		//카드 접속 창이 사라질 때 flage 삭제하고 물 재 판매를 위한 백업
+		CardShare.detectflagebackup=CardShare.detectflage;
+		CardShare.detectflage=CWaterCmdFormat::carddetectflage_none;
 	}
 }
 
@@ -210,4 +216,13 @@ void CPointcheckCardDetectDlg::ImageChange(int _ImageNum)
 void CPointcheckCardDetectDlg::DrawAnimation()
 {
 
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CPointcheckCardDetectDlg::GetCreateTime()
+{
+	return 0;
 }

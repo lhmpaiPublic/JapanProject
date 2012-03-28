@@ -107,6 +107,12 @@ class CMainGdiDlg
 	//물판매 선택 복귀 타임
 	BOOL bWaterManuSet;
 	DWORD dwWaterManuSetTime;
+	//Serial 통신 체크
+	DWORD SerialCheckTime;
+	//
+	COleDateTime oletime;
+	//1hour flushing
+	COleDateTime oleflushingtime;
 public:
 	//생성자
 	CMainGdiDlg();

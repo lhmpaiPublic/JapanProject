@@ -11,7 +11,8 @@ CWaterQuantitySelectDlg::CWaterQuantitySelectDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -193,6 +194,8 @@ void CWaterQuantitySelectDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -231,4 +234,13 @@ void CWaterQuantitySelectDlg::DrawAnimation()
 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 		UpdateWindow();
 	}
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CWaterQuantitySelectDlg::GetCreateTime()
+{
+	return 0;
 }

@@ -11,7 +11,8 @@ CWaterOutDlg::CWaterOutDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -172,8 +173,6 @@ BOOL CWaterOutDlg::OnEraseBkgnd(CDCHandle dc)
 //---------------------------------------------------------------
 void CWaterOutDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	if(point.x < 100 && point.y < 100)
-		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
 }
 //--------------------------------------------------------------
 //|
@@ -190,6 +189,8 @@ void CWaterOutDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -240,4 +241,13 @@ void CWaterOutDlg::DrawWhiteText(CDC* pDC)
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CWaterOutDlg::GetCreateTime()
+{
+	return 0;
 }

@@ -11,7 +11,8 @@ CChargeTotalPointDlg::CChargeTotalPointDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -192,6 +193,8 @@ void CChargeTotalPointDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -238,12 +241,21 @@ void CChargeTotalPointDlg::DrawWhiteText(CDC* pDC)
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//충전 금액
-	pDC->DrawText (ChargeShare.PurchaseMoney, -1, CRect(451,118,694,163), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (ChargeShare.PurchaseMoney, -1, CRect(451,116,691,165), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//금회 추가 포인트
-	pDC->DrawText (ChargeShare.PurchasePoint, -1, CRect(451,202,694,240), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (ChargeShare.PurchasePoint, -1, CRect(451,199,691,244), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//함계포인트
-	pDC->DrawText (ChargeShare.TotalPoint, -1, CRect(451,285,694,325), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	pDC->DrawText (ChargeShare.TotalPoint, -1, CRect(451,282,691,327), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CChargeTotalPointDlg::GetCreateTime()
+{
+	return 0;
 }

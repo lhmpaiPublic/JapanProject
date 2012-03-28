@@ -11,7 +11,11 @@ CManuSelectDlg::CManuSelectDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+StaticImageNum(0),
+dwDlgActiveTime(0),
+b1btn(TRUE),
+b2btn(TRUE)
 {
 
 }
@@ -19,7 +23,24 @@ void CManuSelectDlg::init(HWND _hWnd)
 {
 	hWnd = _hWnd;
 }
-
+void CManuSelectDlg::StaticImageChange(int _mgnum, BOOL _b1btn, BOOL _b2btn)
+{
+	if(StaticImageNum!=_mgnum)
+	{
+		StaticImageNum=_mgnum;
+		waterstate.DrawImageChange(_mgnum);
+	}
+	if(b1btn!=_b1btn)
+	{
+		b1btn=_b1btn;
+		purchase.EnableWindow(b1btn);
+	}
+	if(b2btn!=_b2btn)
+	{
+		b2btn=_b2btn;
+		pointcheck.EnableWindow(b2btn);
+	}
+}
 LRESULT CManuSelectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	// register object for message filtering and idle updates
@@ -130,12 +151,6 @@ void CManuSelectDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
 	if(point.x < 100 && point.y < 100)
 		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
-	else
-	{
-		static int imgnum = 0;
-		waterstate.DrawImageChange(imgnum++);
-		imgnum%=2;
-	}
 }
 //--------------------------------------------------------------
 //|
@@ -222,7 +237,9 @@ void CManuSelectDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//카드 detect 시 flow가 충전이나 판매나 아니면 아무것도 아니냐 판단
-		CardShare.flowflage = CWaterCmdFormat::flowflage_none;
+		CardShare.flowflage = CWaterCmdFormat::flowflage_water;
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -261,4 +278,13 @@ void CManuSelectDlg::DrawAnimation()
 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 		UpdateWindow();
 	}
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CManuSelectDlg::GetCreateTime()
+{
+	return 0;
 }

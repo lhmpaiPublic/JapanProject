@@ -11,7 +11,8 @@ CPointIdentifyDlg::CPointIdentifyDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
-ShowWin(SW_HIDE)
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
 {
 
 }
@@ -46,8 +47,8 @@ LRESULT CPointIdentifyDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM
 	buyclose.initRgnSuperButton(IDB_BTN_NOTBUYCLOSE, IDB_BTNMASK_03);
 
 	memset(&fontinfo, 0, sizeof(LOGFONT));
-	fontinfo.lfHeight   = 30;
-	fontinfo.lfWeight   = 20;
+	fontinfo.lfHeight   = 80;
+	fontinfo.lfWeight   = 50;
 	fontinfo.lfWeight   = FW_BOLD;
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("MS UI Gothic"));
 	fontcolor=0;
@@ -191,6 +192,8 @@ void CPointIdentifyDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
+		//창 생성 타임
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -236,9 +239,18 @@ void CPointIdentifyDlg::DrawWhiteText(CDC* pDC)
 	int nOldMode = pDC->SetBkMode(TRANSPARENT);
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
-	CRect textrc(293,243,427,279);
+	CRect textrc(186,231,423,292);
 	pDC->DrawText (CardShare.cardpoint, -1, textrc, DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CPointIdentifyDlg::GetCreateTime()
+{
+	return 0;
 }

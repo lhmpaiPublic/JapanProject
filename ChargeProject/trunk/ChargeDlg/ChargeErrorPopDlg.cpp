@@ -19,7 +19,13 @@ bTimeCheck(FALSE)
 void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset, HWND hWnd)
 {
 	//창이 생성되어 있는가 확인
-	if(bDestoryFlag==FALSE) return;
+	//창이 생성되어 있는가 확인
+	if(bDestoryFlag==FALSE)
+	{
+		if(listsetvalue == _listset)
+			dwDestoryTime=GetTickCount()+5000;
+		return;
+	}
 	if(_listset > overflowpoint ||_listset < blackcard)
 	{
 		_listset=blackcard;
@@ -34,7 +40,8 @@ void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset, HWND hWnd)
 //
 void CChargeErrorPopDlg::destory()
 {
-	DestroyWindow();
+	if(bDestoryFlag!=TRUE)
+		DestroyWindow();
 }
 //
 BOOL CChargeErrorPopDlg::isdestory()
