@@ -51,9 +51,12 @@ BOOL CJapanTestDlg::OnInitDialog()
 
 	// TODO: 여기에 추가 초기화 작업을 추가합니다.
 	m_watercmd.SetItemHeight(-1,20);
-	m_watercmd.AddString(_T("4F"));
+	m_watercmd.AddString(_T("40"));
+	m_watercmd.AddString(_T("42"));
+	m_watercmd.AddString(_T("44"));
 	m_watercmd.AddString(_T("46"));
-	m_watercmd.AddString(_T("80"));
+	m_watercmd.AddString(_T("48"));
+	m_watercmd.AddString(_T("4A"));
 	m_watercmd.SetCurSel(0);
 
 	CString comboitem;

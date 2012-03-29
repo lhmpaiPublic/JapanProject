@@ -73,10 +73,10 @@ BOOL CSerial::PortSetUp(DWORD dwBaudRate, DWORD dwTimeOutInSec)
 	COMMTIMEOUTS cto;
 	if(GetCommTimeouts(hCom,&cto) == FALSE) return FALSE;
 	//타임 아웃 설정
-	cto.ReadIntervalTimeout    = 1000*dwTimeOutInSec;
-	cto.ReadTotalTimeoutConstant  = 1000*dwTimeOutInSec;
+	cto.ReadIntervalTimeout    = 10*dwTimeOutInSec;
+	cto.ReadTotalTimeoutConstant  = 100*dwTimeOutInSec;
 	cto.ReadTotalTimeoutMultiplier = 0;
-	cto.WriteTotalTimeoutConstant = 1000*dwTimeOutInSec;
+	cto.WriteTotalTimeoutConstant = 100*dwTimeOutInSec;
 	cto.WriteTotalTimeoutMultiplier = 0;
 	//설정 적용
 	if(SetCommTimeouts(hCom,&cto) == FALSE) return FALSE;
@@ -149,6 +149,7 @@ BOOL CSerial::PortRead(byte *RespData, int& Resplen)
 
 					//OutputDebugString(wData);
 					memcpy(&RespData[0], cData, dwBytes);
+					Resplen=dwBytes;
 					return TRUE;
 				}
 // 			}break;
@@ -162,6 +163,12 @@ BOOL CSerial::IsOpened()
 {
 	if(hCom != INVALID_HANDLE_VALUE) return TRUE;
 	return FALSE;
+}
+BOOL CSerial::SetEventMask()
+{
+	if(hCom == INVALID_HANDLE_VALUE) return FALSE;
+	SetCommMask(hCom, 0);
+	return TRUE;
 }
 // HANDLE g_hCom;
 // HANDLE g_hThread;

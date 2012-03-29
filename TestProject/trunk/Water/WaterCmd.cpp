@@ -3,7 +3,7 @@
 #include <tchar.h>
 #define  MAX_REGDATA 4096
 #define  MAX_REGDATABIG 65536
-#define  RESP_WAITTIMEOUT 5000
+#define  RESP_WAITTIMEOUT 10000
 #define  STATEEVENT_WAITTIMEOUT 1000
 
 #define THREAD_LOOPTIME 200
@@ -231,14 +231,12 @@ int CWaterCmd::GetNfcLoddingData(byte* data, int& datalen)
 //---------------------------------------------------------------
 BOOL CWaterCmd::NfcLoop()
 {
-	if(NfcReceivelen==0)
+
+	if(nfcserial.IsOpened())
 	{
-		if(nfcserial.IsOpened())
-		{
-			memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
-			NfcReceivelen=MAX_COMMANDDATA;
-			NfcReceivelen = nfcserial.PortRead(NfcReceiveData, NfcReceivelen);
-		}
+		memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
+		NfcReceivelen=MAX_COMMANDDATA;
+		NfcReceivelen = nfcserial.PortRead(NfcReceiveData, NfcReceivelen);
 	}
 	// 받은 데이터 길이
 	int datalen=0;
@@ -253,20 +251,7 @@ BOOL CWaterCmd::NfcLoop()
 		RespErrorCode = NfcResponseLoop(RespFuncFlag, data, datalen);
 		if(CWaterCmdFormat::Any_Ok == RespErrorCode)
 		{
-			switch(RespFuncFlag)
-			{
-			case CWaterCmdFormat::water_ready:
-			case CWaterCmdFormat::water_readycomplete:
-			case CWaterCmdFormat::water_run:
-			case CWaterCmdFormat::water_error:
-				{
-					EventRespEvent.SetEvent();
-				}break;
-			default:
-				{
-					RespEvent.SetEvent();
-				}break;
-			}
+			EventRespEvent.SetEvent();
 		}
 	}
 	return FALSE;
@@ -312,23 +297,15 @@ BOOL CWaterCmd::NfcEventLoop()
 		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
 	section.Lock();
 	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
+	nfcserial.SetEventMask();
 	//1초 대기
 	EventRespEvent.WaitForEvent(RESP_WAITTIMEOUT);
-	switch(RespFuncFlag)
+	//받은 디버그 데이터
+	if(waterdebug)
+		waterdebug(lpEventTaget, &RespData[0], Resplen, false);
+	if(watercheckfunc)
 	{
-	case CWaterCmdFormat::water_ready:
-	case CWaterCmdFormat::water_readycomplete:
-	case CWaterCmdFormat::water_run:
-	case CWaterCmdFormat::water_error:
-		{
-			//받은 디버그 데이터
-			if(waterdebug)
-				waterdebug(lpEventTaget, &RespData[0], Resplen, false);
-			if(watercheckfunc)
-			{
-				watercheckfunc(lpEventTaget, RespFuncFlag);
-			}
-		}break;
+		watercheckfunc(lpEventTaget, RespFuncFlag);
 	}
 	section.Unlock();
 	return 0;
