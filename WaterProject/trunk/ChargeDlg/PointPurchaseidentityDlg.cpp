@@ -209,22 +209,29 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 				//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 				UpdateWindow();
 			}
+			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR:
 		{
 			chargelen=0;
 			ChargeShare.PurchasePoint=_T("0");
+			//
+			cardcharge.EnableWindow(FALSE);
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			UpdateWindow();
+			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
 		{
 			ChargeShare.PurchaseMoney= HCTypeChanger::byteTostringValue(chargemoney, chargelen);
 			ChargeShare.PurchasePoint= HCTypeChanger::byteTostringValue(chargemoney, chargelen);
+			//
+			cardcharge.EnableWindow(TRUE);
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			UpdateWindow();
+			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 		}break;
 	default:
 		{
@@ -313,6 +320,8 @@ void CPointPurchaseidentityDlg::Show(int nCmdShow, int _startImage)
 		chargelen=0;
 		//창 생성 타임
 		dwDlgActiveTime=GetTickCount();
+		//
+		cardcharge.EnableWindow(FALSE);
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{

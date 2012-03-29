@@ -244,9 +244,43 @@ static int looptemp = 0;
 static int loopchargetemp = 0;
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
+	_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 	BOOL b=FALSE;
 	switch(nID)
 	{
+	case IDC_TESTID_REGULARFLUSHING:
+		{
+			//flushing command
+			DebugDlg->Write(_T("----------regular flushing command start--------------------------"));
+			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_regularflushing)!=CWaterCmdFormat::watercmd_regularflushing)
+			{
+			}
+			DebugDlg->Write(_T("-----------regular flushing command end-------------------------"));
+
+			watercmdcondition=CWaterCmdFormat::watercmd_regularflushing;
+		}break;
+	case IDC_TESTID_AUTODRAIN200:
+		{
+			//flushing command
+			DebugDlg->Write(_T("----------drain 2:00 command start--------------------------"));
+			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
+			{
+			}
+			DebugDlg->Write(_T("-----------drain 2:00 command end-------------------------"));
+
+			watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
+		}break;
+	case IDC_TESTID_AUTODRAIN240:
+		{
+			//flushing command
+			DebugDlg->Write(_T("----------drain 2:40 command start--------------------------"));
+			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
+			{
+			}
+			DebugDlg->Write(_T("-----------drain 2:40 command end-------------------------"));
+
+			watercmdcondition=CWaterCmdFormat::watercmd_autodrain240;
+		}break;
 	case IDC_CLOSE:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -356,6 +390,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 //---------------------------------------------------------------
 BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 {
+	_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 	BOOL b=FALSE;
 	switch(nID)
 	{
@@ -617,7 +652,7 @@ void CMainGdiDlg::MainThreadFunc()
 	if(watercmdcondition==CWaterCmdFormat::watercmd_normal)
 	{
 		//2  시 정시 drain
-		if((oletime.GetHour()==2)&&(oletime.GetHour()==00))
+		if((oletime.GetHour()==2)&&(oletime.GetMinute()==00))
 		{
 
 			//flushing command
@@ -630,7 +665,7 @@ void CMainGdiDlg::MainThreadFunc()
 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
 		}
 		//1시간 마다 flushing
-		else if((oletime.GetHour()==flushingtimehour)&&(oletime.GetHour()==flushingtimehour))
+		else if((oletime.GetHour()==flushingtimehour)&&(oletime.GetMinute()==flushingtimeminute))
 		{
 
 			//flushing command
@@ -679,6 +714,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 		BYTE outdata[BUFFSIZE_1024];
 		CString str;
 		DebugDlg->Write(_T("print Card data"));
+		_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\card.wav"));
 		for(int i = 0; i < 3; i++)
 		{
 			str=_T("");
@@ -1110,6 +1146,14 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 					DebugDlg->Write(_T("ready sellstop"));
 					watercheckcondition=CWaterCmdFormat::watercheck_sellstop;
 				}
+				if(check&CWaterCmdFormat::watercheck_autodrain)
+				{
+					watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
+				}
+				if(check&CWaterCmdFormat::watercheck_regularflushing)
+				{
+					watercmdcondition=CWaterCmdFormat::watercmd_regularflushing;
+				}
 			}
 		}break;
 	case CWaterCmdFormat::watercmd_sell500mlon:
@@ -1186,7 +1230,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 			else
 			{
 				DebugDlg->Write(_T("regularflushing complete!!"));
-				watercmdcondition=CardShare.waterquantityselect;
+				watercmdcondition=CWaterCmdFormat::watercmd_normal;
 				//reguarflushing 완료 시점의 시간
 				//판매 완료 시점의 시간
 				flushingtimehour = (oletime.GetHour()+1)%24;
@@ -1228,6 +1272,10 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 					}
 				}
 			}
+		}break;
+	case CWaterCmdFormat::watercmd_wating:
+		{
+			DebugDlg->Write(_T("watting !!!!"));
 		}break;
 	}	
 	return 0;

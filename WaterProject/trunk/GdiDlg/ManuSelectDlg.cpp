@@ -149,9 +149,11 @@ void CManuSelectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wnd
 //---------------------------------------------------------------
 void CManuSelectDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
-	if(point.x < 100 && point.y < 50)
+	if((point.x>0 && point.x < 50) && point.y < 50)
 		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
-	if(point.x > 440 && point.y < 50)
+	if((point.x>100 && point.x < 150) && point.y < 50)
+		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_TESTID_REGULARFLUSHING);
+	if((point.x>430 && point.x < 480)  && point.y < 50)
 		DebugDlg->ShowWindow(SW_SHOW);
 }
 //--------------------------------------------------------------
