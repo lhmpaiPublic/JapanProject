@@ -112,7 +112,8 @@ class CMainGdiDlg
 	//
 	COleDateTime oletime;
 	//1hour flushing
-	COleDateTime oleflushingtime;
+	int flushingtimehour;
+	int flushingtimeminute;
 public:
 	//»ý¼ºÀÚ
 	CMainGdiDlg();
