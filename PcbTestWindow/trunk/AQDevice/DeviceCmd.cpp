@@ -233,21 +233,21 @@ BOOL CDeviceCmd::NfcLoop()
 		RespErrorCode = NfcResponseLoop(RespFuncFlag, data, datalen);
 		if(CAQCmdFormat::Any_Ok == RespErrorCode)
 		{
-			switch(RespFuncFlag)
-			{
-			case CAQCmdFormat::water_ready:
-			case CAQCmdFormat::water_readycomplete:
-			case CAQCmdFormat::water_run:
-			case CAQCmdFormat::water_error:
-				{
+// 			switch(RespFuncFlag)
+// 			{
+// 			case CAQCmdFormat::water_ready:
+// 			case CAQCmdFormat::water_readycomplete:
+// 			case CAQCmdFormat::water_run:
+// 			case CAQCmdFormat::water_error:
+// 				{
 					EventRespEvent.SetEvent();
-				}break;
-			default:
-				{
-					RespEvent.SetEvent();
-				}break;
+/*				}break;*/
+// 			default:
+// 				{
+// 					RespEvent.SetEvent();
+// 				}break;
 			}
-		}
+//		}
 	}
 	return FALSE;
 }
@@ -296,21 +296,13 @@ BOOL CDeviceCmd::NfcEventLoop()
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
 	//1초 대기
 	EventRespEvent.WaitForEvent(RESP_WAITTIMEOUT);
-	switch(RespFuncFlag)
+
+	//받은 디버그 데이터
+	if(waterdebug)
+		waterdebug(lpEventTaget, &RespData[0], Resplen, false);
+	if(watercheckfunc)
 	{
-	case CAQCmdFormat::water_ready:
-	case CAQCmdFormat::water_readycomplete:
-	case CAQCmdFormat::water_run:
-	case CAQCmdFormat::water_error:
-		{
-			//받은 디버그 데이터
-			if(waterdebug)
-				waterdebug(lpEventTaget, &RespData[0], Resplen, false);
-			if(watercheckfunc)
-			{
-				watercheckfunc(lpEventTaget, RespFuncFlag);
-			}
-		}break;
+		watercheckfunc(lpEventTaget, RespFuncFlag);
 	}
 	return 0;
 }

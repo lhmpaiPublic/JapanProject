@@ -110,9 +110,12 @@ BOOL CAQDeviceDlg::OnInitDialog()
 	SetIcon(m_hIcon, FALSE);		// 작은 아이콘을 설정합니다.
 
 	m_watercmd.SetItemHeight(-1,20);
-	m_watercmd.AddString(_T("4F"));
+	m_watercmd.AddString(_T("40"));
+	m_watercmd.AddString(_T("42"));
+	m_watercmd.AddString(_T("44"));
 	m_watercmd.AddString(_T("46"));
-	m_watercmd.AddString(_T("80"));
+	m_watercmd.AddString(_T("48"));
+	m_watercmd.AddString(_T("4A"));
 	m_watercmd.SetCurSel(0);
 
 	CString comboitem;
