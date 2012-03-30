@@ -36,7 +36,8 @@ void CDebugDlg::ReleaseDebug()
 		delete debug; debug=NULL;
 	}
 }
-CDebugDlg::CDebugDlg()
+CDebugDlg::CDebugDlg():
+hFile(INVALID_HANDLE_VALUE)
 {
 
 }
@@ -74,6 +75,10 @@ LRESULT CDebugDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/
 	}
 	OutputEvent.WaitForEvent(200);
 	DebugMessage.Detach();
+	if(hFile!=INVALID_HANDLE_VALUE)
+	{
+		CloseHandle(hFile); hFile=INVALID_HANDLE_VALUE;
+	}
 	return 0;
 }
 LRESULT CDebugDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -158,6 +163,7 @@ void CDebugDlg::Write(TCHAR* format,...)
 //|카드 감지 및 처리 함수
 //|
 //---------------------------------------------------------------
+CString CDebugDlg::crlf = _T("\r\n");
 void CDebugDlg::OutputString()
 {
 	if(OutputEvent.WaitForEvent())
@@ -165,9 +171,16 @@ void CDebugDlg::OutputString()
 		while (!qData.empty())
 		{
 			DWORD dwresult;
-			TCHAR* pdt = qData.front().GetBuffer(0);
+			TCHAR* tpdt = qData.front().GetBuffer(0);
 			// 리스트 박스에 문자열을 추가한다.
-			int pdtlen = DebugMessage.AddString(pdt);
+			int pdtlen = DebugMessage.AddString(tpdt);
+			if(hFile!=INVALID_HANDLE_VALUE)
+			{
+				DWORD dwWritten;
+				CString pdt=tpdt;
+				WriteFile(hFile, pdt.GetBuffer(0), pdt.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
+				WriteFile(hFile, crlf.GetBuffer(0), crlf.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
+			}
 			//if(SUCCEEDED(SendMessageTimeout( _listbox, LB_ADDSTRING, 0, (LPARAM) pdt,SMTO_ABORTIFHUNG,500,&dwresult)))
 			//{
 			// 리스트 박스의 컨텐츠 개수만큼 커서를 아래로 이동시킨다.
@@ -176,5 +189,35 @@ void CDebugDlg::OutputString()
 			//추가 후 하나 제거
 			qData.pop();
 		}
+	}
+}
+//--------------------------------------------------------------
+//|
+//|텍스트 출력
+//|
+//---------------------------------------------------------------
+void CDebugDlg::DebugFileName(COleDateTime _dateTime)
+{
+	dateTime=_dateTime;
+	CString strtime;
+	memset(&filename,NULL, sizeof(filename));
+	strtime.Format(_T("%04d%02d%02d"),dateTime.GetYear(),dateTime.GetMonth(), dateTime.GetDay());
+	_stprintf_s(filename, MAX_PATH, _T("\\NandFlash\\JapanWater_%s.txt"), strtime);
+	if(hFile!=INVALID_HANDLE_VALUE)
+	{
+		CloseHandle(hFile); hFile=INVALID_HANDLE_VALUE;
+	}
+	hFile = CreateFile(filename,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL);
+	if(hFile!=INVALID_HANDLE_VALUE)
+	{
+		DWORD dwWritten;
+		DWORD dwfilesz = GetFileSize(hFile, NULL);
+		if(dwfilesz==0)
+		{
+			WORD wd = 0xFEFF;
+			WriteFile(hFile, &wd, sizeof(WORD),&dwWritten,NULL);
+		}
+		SetFilePointer(hFile, 0,NULL, FILE_END);
 	}
 }

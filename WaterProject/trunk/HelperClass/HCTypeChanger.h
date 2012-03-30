@@ -43,6 +43,8 @@ public:
 	static CString Changbytetohex(BYTE* byt, int len);
 	//
 	static CString Changbytetostring(BYTE* byt, int len);
+	//
+	static CString byteTostringValueback(byte* data, int len);
 	//hex byte 배열 32 => 2로 변환
 	static CString byte2hextobyteValue(byte* data, int len) ;
 	//1Byte문자를 Hex2Byte로

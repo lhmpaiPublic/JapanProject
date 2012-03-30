@@ -114,6 +114,9 @@ class CMainGdiDlg
 	//1hour flushing
 	int flushingtimehour;
 	int flushingtimeminute;
+	//판매 flushing와 sell 시에 판단 flage
+	int sellloop;
+	int sellflushingloop;
 public:
 	//생성자
 	CMainGdiDlg();

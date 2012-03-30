@@ -17,7 +17,11 @@ hWnd(NULL)
 void CAllCancelInquireDlg::init()
 {
 }
-
+//
+BOOL CAllCancelInquireDlg::isdestory()
+{
+	return bDestoryFlag;
+}
 LRESULT CAllCancelInquireDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	// register object for message filtering and idle updates

@@ -824,6 +824,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\res\DlgImage\back_waterflushing_01.png"
+					>
+				</File>
+				<File
 					RelativePath=".\res\zCBtnImage\pointidetity.png"
 					>
 				</File>
@@ -1437,10 +1441,6 @@
 				</File>
 			</Filter>
 		</Filter>
-		<File
-			RelativePath=".\res\DlgImage\back_waterflushing_01.png"
-			>
-		</File>
 	</Files>
 	<Globals>
 	</Globals>

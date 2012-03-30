@@ -286,6 +286,21 @@ CString HCTypeChanger::byteTostringValue(byte* data, int len)
 //|
 //|
 //---------------------------------------------------------------
+CString HCTypeChanger::byteTostringValueback(byte* data, int len) 
+{
+	CString hex="";
+	int i=0;
+	while(data[i]==_T('0')){}
+	for (; i < len; i++) {
+		hex += data[i];
+	}
+	return hex;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
 CString HCTypeChanger::byte2hextobyteValue(byte* data, int len) 
 {
 	CString hexstring="";

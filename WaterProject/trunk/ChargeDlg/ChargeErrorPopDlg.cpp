@@ -52,7 +52,8 @@ void CChargeErrorPopDlg::destorytime()
 {
 	if(bTimeCheck)
 	{
-		if(dwDestoryTime<GetTickCount())
+		DWORD dwTime=GetTickCount();
+		if(dwTime < 5000 || dwDestoryTime<dwTime)
 		{
 			DestroyWindow(); bTimeCheck=FALSE;
 		}

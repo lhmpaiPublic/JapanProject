@@ -55,6 +55,8 @@ public:
 	CAllCancelInquireDlg();
 	//초기값 설정함수
 	void init();
+	//
+	BOOL isdestory();
 	//Dlg 종료 함수
 	void DlgClose();
 	//Dlg 초기화 

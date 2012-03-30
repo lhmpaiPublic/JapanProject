@@ -53,6 +53,7 @@ class CWaterCmd
 	CThread CmdEventThread;
 	//CmdEventThread 객체에서 사용하는 이벤트 객체
 	CEvent EventRespEvent;
+	BOOL bEventRespEvent;
 
 	//메시지 이벤트 윈도우 핸들
 	//HWND hWnd;
@@ -85,6 +86,8 @@ class CWaterCmd
 	static DWORD WINAPI ThreadProcess(LPVOID lpArg);
 	//Event thread 함수
 	static  DWORD WINAPI EventThreadProcess(LPVOID lpArg);
+	//
+	DWORD dwCmdTime;
 public:
 	//AQ device 클래스 인스턴스 생성
 	static CWaterCmd* getInstance();

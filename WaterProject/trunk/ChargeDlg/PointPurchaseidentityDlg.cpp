@@ -318,6 +318,7 @@ void CPointPurchaseidentityDlg::Show(int nCmdShow, int _startImage)
 		//money 입력 데이터
 		memset(&chargemoney[0], 0, MAXLEN_MAXMONEY);
 		chargelen=0;
+		ChargeShare.PurchasePoint=_T("0");
 		//창 생성 타임
 		dwDlgActiveTime=GetTickCount();
 		//

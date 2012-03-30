@@ -15,9 +15,18 @@ class CDebugDlg : public CDialogImpl<CDebugDlg>, public CMessageFilter
 	//
 	CThread Outputthread;
 	HWND hWnd;
+	//리스트에 출력
 	CListBox DebugMessage;
+	//파일 출력
+	HANDLE hFile;
+	//파일이름
+	TCHAR filename[MAX_PATH];
+	//
+	COleDateTime dateTime;
 	//
 	static CDebugDlg* debug;
+	//
+	static CString crlf;
 public:
 	enum { IDD = IDD_DEBUGDLG};
 
@@ -79,4 +88,10 @@ public:
 	//|
 	//---------------------------------------------------------------
 	static void ReleaseDebug();
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	void DebugFileName(COleDateTime _dateTime);
 };

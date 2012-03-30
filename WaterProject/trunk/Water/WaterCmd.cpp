@@ -37,7 +37,9 @@ NfcReceivelen(0),
 watercheckfunc(NULL),
 waterdebug(NULL),
 lpEventTaget(NULL),
-bRespEvent(FALSE)
+bRespEvent(FALSE),
+bEventRespEvent(FALSE),
+dwCmdTime(0)
 {
 }
 //--------------------------------------------------------------
@@ -252,13 +254,13 @@ BOOL CWaterCmd::NfcLoop()
 		RespErrorCode = NfcResponseLoop(RespFuncFlag, data, datalen);
 		if(CWaterCmdFormat::Any_Ok == RespErrorCode)
 		{
-			if(bRespEvent)
+			if(bRespEvent && bEventRespEvent==FALSE)
 			{
 				RespEvent.SetEvent(); bRespEvent=FALSE;
 			}
 			else
 			{
-				EventRespEvent.SetEvent();
+				EventRespEvent.SetEvent();bEventRespEvent=FALSE;
 			}
 		}
 	}
@@ -296,7 +298,18 @@ CWaterCmdFormat::WaterErrorCode CWaterCmd::NfcResponseLoop(byte& func, byte* dat
 //---------------------------------------------------------------
 BOOL CWaterCmd::NfcEventLoop()
 {
-	//
+	//command 가 들어오면 검사하지 않는다
+	if(bRespEvent) 
+	{
+		DWORD dwTime = GetTickCount();
+		if(dwTime < 3000 || dwCmdTime < dwTime)
+		{
+			bRespEvent = FALSE;
+		}
+		else
+			return 0;
+	}
+	bEventRespEvent=TRUE;
 	byte CommandData[MAX_COMMANDDATA];
 	int  CommandDatalen=MAX_COMMANDDATA;
 	makeCommandData(CWaterCmdFormat::address_pc, (byte)CWaterCmdFormat::watercmd_watercheck, &CommandData[0], CommandDatalen);
@@ -335,6 +348,7 @@ CWaterCmdFormat::WaterCmd CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
 		waterdebug(lpEventTaget, CommandData, CommandDatalen, true);
 	//section.Lock();
 	bRespEvent=TRUE;
+	dwCmdTime=GetTickCount()+3000;
 	int sendsize = nfcserial.PortWrite(CommandData, CommandDatalen);
 
 	//2초 대기

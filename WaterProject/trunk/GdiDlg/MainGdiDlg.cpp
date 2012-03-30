@@ -188,6 +188,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//처음 시점의 시간
 	flushingtimehour = (oletime.GetHour()+1)%24;
 	flushingtimeminute = oletime.GetMinute();
+	//
+	DebugDlg->DebugFileName(oletime);
 }
 //--------------------------------------------------------------
 //|
@@ -608,7 +610,8 @@ void CMainGdiDlg::MainThreadFunc()
 		dlgWater[ActiveDlg]->DrawAnimation();
 	if(ActiveDlg==dlgchargeselectmenu)
 	{
-		if(dlgWater[ActiveDlg]->GetCreateTime()+5000 < GetTickCount())
+		DWORD dwTime = GetTickCount();
+		if(dwTime < 5000 || dlgWater[ActiveDlg]->GetCreateTime()+5000 < dwTime)
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgmanuselect;
@@ -633,14 +636,18 @@ void CMainGdiDlg::MainThreadFunc()
 			bWaterManuSet=FALSE;
 		}
 	}
-	if(CardShare.flowflage!=CWaterCmdFormat::flowflage_charge && SerialCheckTime+60000 < GetTickCount())
+	if(CardShare.flowflage!=CWaterCmdFormat::flowflage_charge)
 	{
-		dlgWater[ActiveDlg]->Show(SW_HIDE);
-		ActiveDlg = dlgmanuselect;
-		dlgWater[dlgmanuselect]->Show(SW_SHOW);
-		//제조중 표시
-		manuselectdlg.StaticImageChange(0, FALSE, FALSE);
-		SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::notusing, NULL);
+		DWORD dwTime = GetTickCount();
+		if(dwTime < 6000 || SerialCheckTime+60000 < dwTime)
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+			//제조중 표시
+			manuselectdlg.StaticImageChange(0, FALSE, FALSE);
+			SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::notusing, NULL);
+		}
 	}
 	//시스템 시간 저장
 	oletime = COleDateTime::GetCurrentTime();
@@ -697,6 +704,11 @@ DWORD WINAPI CMainGdiDlg::MtypEventMessageCall(LPVOID lpThreadParameter, byte* e
 }
 DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 {
+	//에러창
+	if(dlgError->isdestory()==FALSE || dlgChargeError->isdestory()==FALSE)
+	{
+		return 0;
+	}
 	int senddatalen=0;
 	BYTE senddata[BUFFSIZE_1024];
 	DebugDlg->Write(_T("Mifare type"));
@@ -875,6 +887,9 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			}break;
 		case CWaterCmdFormat::carddetectflage_water250mlbuy:
 			{
+				//판매 flage 초기화
+				sellloop=0;
+				sellflushingloop=0;
 				LONG64 long64cardpoint;
 				HCTypeChanger::stringtolong64(CardShare.cardpoint, long64cardpoint);
 				if(long64cardpoint>=100)
@@ -973,9 +988,12 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			}break;
 		case CWaterCmdFormat::carddetectflage_water500mlbuy:
 			{
+				//판매 flage 초기화
+				sellloop=0;
+				sellflushingloop=0;
 				LONG64 long64cardpoint;
 				HCTypeChanger::stringtolong64(CardShare.cardpoint, long64cardpoint);
-				if(long64cardpoint>=500)
+				if(long64cardpoint>=150)
 				{
 					//============================================
 					// 날짜 시간 얻기 date block
@@ -1007,7 +1025,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					//포인트 카운드 write 데이터 make
 					memset(&tempmakechar[0], 0, MAX_PATH);
 					//500포인트 차감
-					long64cardpoint-=500;
+					long64cardpoint-=150;
 					sprintf_s(tempmakechar, MAX_PATH, "%d", long64cardpoint);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, MAXLEN_DATALEN);
 					//count 증가
@@ -1154,12 +1172,25 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 				{
 					watercmdcondition=CWaterCmdFormat::watercmd_regularflushing;
 				}
+				if(check&CWaterCmdFormat::watercheck_waterselling)
+				{
+					dlgWater[ActiveDlg]->Show(SW_HIDE);
+					ActiveDlg = dlgwaterout;
+					dlgWater[dlgwaterout]->Show(SW_SHOW);
+					watercmdcondition=CWaterCmdFormat::watercmd_sell250mlon;
+				}
+				if(check&CWaterCmdFormat::watercheck_sellflushing)
+				{
+					dlgWater[ActiveDlg]->Show(SW_HIDE);
+					ActiveDlg = dlgwaterflushing;
+					dlgWater[dlgwaterflushing]->Show(SW_SHOW);
+					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
+				}
 			}
 		}break;
 	case CWaterCmdFormat::watercmd_sell500mlon:
 	case CWaterCmdFormat::watercmd_sell250mlon:
 		{
-			static int sellloop = 0;
 			if(check&CWaterCmdFormat::watercheck_waterselling)
 			{
 				DebugDlg->Write(_T("susosu selling....!!"));
@@ -1168,7 +1199,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 			}
 			else
 			{
-				if(sellloop >= 3)
+				if(sellloop >= 2)
 				{
 					DebugDlg->Write(_T("susosu selling complete!!"));
 					watercmdcondition=CWaterCmdFormat::watercmd_normal;
@@ -1239,7 +1270,6 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 		}break;
 	case CWaterCmdFormat::watercmd_sellflushing:
 		{
-			static int sellflushingloop = 0;
 			if(check&CWaterCmdFormat::watercheck_sellflushing)
 			{
 				DebugDlg->Write(_T("sell before flushing....!!"));
@@ -1248,7 +1278,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 			}
 			else
 			{
-				if(sellflushingloop >= 3)
+				if(sellflushingloop >= 2)
 				{
 					DebugDlg->Write(_T("sell before flushing complete!!"));
 					//다음 단계 UI 
@@ -1261,7 +1291,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 				else
 				{
 					sellflushingloop--;
-					if(sellflushingloop < 10)
+					if(sellflushingloop < 15)
 					{
 						//다음 단계 UI 
 						dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -1276,6 +1306,13 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 	case CWaterCmdFormat::watercmd_wating:
 		{
 			DebugDlg->Write(_T("watting !!!!"));
+			if(check&CWaterCmdFormat::watercheck_sellflushing)
+			{
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgwaterflushing;
+				dlgWater[dlgwaterflushing]->Show(SW_SHOW);
+				watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
+			}
 		}break;
 	}	
 	return 0;
