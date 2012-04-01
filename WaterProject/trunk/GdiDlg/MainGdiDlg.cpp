@@ -742,17 +742,17 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				{
 				case CWaterCmdFormat::carddata_serial:
 					{
-						CardShare.cardserialnumber=HCTypeChanger::byteTostringValue(&outdata[1], MAXLEN_CARDBLOCK);
+						CardShare.cardserialnumber=HCTypeChanger::byteTostringValueback(&outdata[1], MAXLEN_CARDBLOCK);
 					}break;
 				case CWaterCmdFormat::carddata_point:
 					{
-						CardShare.cardpoint=HCTypeChanger::byteTostringValue(&outdata[1], MAXLEN_DATALEN);
-						CardShare.usecount=HCTypeChanger::byteTostringValue(&outdata[9], MAXLEN_DATALEN);
+						CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&outdata[1], MAXLEN_DATALEN);
+						CardShare.usecount=HCTypeChanger::byteTostringValueback(&outdata[9], MAXLEN_DATALEN);
 					}break;
 				case CWaterCmdFormat::carddata_date:
 					{
-						CardShare.expiredate=HCTypeChanger::byteTostringValue(&outdata[1], MAXLEN_DATALEN);
-						CardShare.beforedate=HCTypeChanger::byteTostringValue(&outdata[9], MAXLEN_DATALEN);
+						CardShare.expiredate=HCTypeChanger::byteTostringValueback(&outdata[1], MAXLEN_DATALEN);
+						CardShare.beforedate=HCTypeChanger::byteTostringValueback(&outdata[9], MAXLEN_DATALEN);
 					}break;
 				}
 			}			
@@ -811,7 +811,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					SendMessage(hWnd, WM_CHARGEERRORPOP, CChargeErrorPopDlg::overflowpoint, NULL);
 					break;
 				}
-				sprintf_s(tempmakechar, MAX_PATH, "%d", long64TotalPoint);
+				sprintf_s(tempmakechar, MAX_PATH, "%08d", long64TotalPoint);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, MAXLEN_DATALEN);
 				//공유 데이터에 함계 포인트 저장
 				ChargeShare.TotalPoint = tempmakechar;
@@ -827,8 +827,8 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
 				//카드 point, count
-				CardShare.cardpoint=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
-				CardShare.usecount=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
+				CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
+				CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
 				//날자 block
 				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
@@ -863,7 +863,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				//충전 전 포인트로 다시 write 데이터 make
 				char tempmakechar[MAX_PATH];
 				memset(&tempmakechar[0], 0, MAX_PATH);
-				sprintf_s(tempmakechar, MAX_PATH, "%d", long64beforepoint);
+				sprintf_s(tempmakechar, MAX_PATH, "%08d", long64beforepoint);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, MAXLEN_DATALEN);
 
 				NFCErrorCode rwerr;
@@ -899,7 +899,6 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					//=============================================
 					char tempmakechar[MAX_PATH];
 					memset(&tempmakechar[0], 0, MAX_PATH);
-					memset(&tempmakechar[0], 0, MAX_PATH);
 					sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
 					//유효 날짜
 					//memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, strlen(tempmakechar));
@@ -924,7 +923,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					memset(&tempmakechar[0], 0, MAX_PATH);
 					//100포인트 차감
 					long64cardpoint-=100;
-					sprintf_s(tempmakechar, MAX_PATH, "%d", long64cardpoint);
+					sprintf_s(tempmakechar, MAX_PATH, "%08d", long64cardpoint);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, MAXLEN_DATALEN);
 					//count 증가
 					LONG64 long64usecount;
@@ -932,7 +931,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					//Max 99999
 					++long64usecount%=99999;
 					memset(&tempmakechar[0], 0, MAX_PATH);
-					sprintf_s(tempmakechar, MAX_PATH, "%d", long64usecount);
+					sprintf_s(tempmakechar, MAX_PATH, "%08d", long64usecount);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, MAXLEN_DATALEN);
 
 					NFCErrorCode rwerr;
@@ -945,8 +944,8 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
 					//카드 point, count
-					CardShare.cardpoint=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], 8);
-					CardShare.usecount=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], 8);
+					CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], 8);
+					CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], 8);
 					//날자 block
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
@@ -1026,7 +1025,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					memset(&tempmakechar[0], 0, MAX_PATH);
 					//500포인트 차감
 					long64cardpoint-=150;
-					sprintf_s(tempmakechar, MAX_PATH, "%d", long64cardpoint);
+					sprintf_s(tempmakechar, MAX_PATH, "%08d", long64cardpoint);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, MAXLEN_DATALEN);
 					//count 증가
 					LONG64 long64usecount;
@@ -1034,7 +1033,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					//Max 99999
 					++long64usecount%=99999;
 					memset(&tempmakechar[0], 0, MAX_PATH);
-					sprintf_s(tempmakechar, MAX_PATH, "%d", long64usecount);
+					sprintf_s(tempmakechar, MAX_PATH, "%08d", long64usecount);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, MAXLEN_DATALEN);
 
 					NFCErrorCode rwerr;
@@ -1047,8 +1046,8 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
 					//카드 point, count
-					CardShare.cardpoint=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
-					CardShare.usecount=HCTypeChanger::byteTostringValue(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
+					CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
+					CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
 					//날자 block
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);

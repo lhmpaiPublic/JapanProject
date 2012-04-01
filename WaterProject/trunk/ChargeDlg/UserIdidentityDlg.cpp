@@ -219,7 +219,7 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 		}break;
 	case IDC_ZBTN_USERIDIDENTITY_DECIDE:
 		{
-			ChargeShare.ChargeId= HCTypeChanger::byteTostringValue(userid, useridlen);
+			ChargeShare.ChargeId= HCTypeChanger::byteTostringValueback(userid, useridlen);
 			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 		}break;
 	default:

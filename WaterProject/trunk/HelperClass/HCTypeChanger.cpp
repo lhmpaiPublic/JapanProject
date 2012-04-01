@@ -290,7 +290,7 @@ CString HCTypeChanger::byteTostringValueback(byte* data, int len)
 {
 	CString hex="";
 	int i=0;
-	while(data[i]==_T('0')){}
+	while(data[i]==_T('0')){i++;}
 	for (; i < len; i++) {
 		hex += data[i];
 	}

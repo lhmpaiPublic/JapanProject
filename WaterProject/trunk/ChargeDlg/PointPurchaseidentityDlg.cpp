@@ -224,8 +224,8 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
 		{
-			ChargeShare.PurchaseMoney= HCTypeChanger::byteTostringValue(chargemoney, chargelen);
-			ChargeShare.PurchasePoint= HCTypeChanger::byteTostringValue(chargemoney, chargelen);
+			ChargeShare.PurchaseMoney= HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
+			ChargeShare.PurchasePoint= HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
 			//
 			cardcharge.EnableWindow(TRUE);
 			InvalidateRect(NULL);
@@ -366,7 +366,7 @@ void CPointPurchaseidentityDlg::DrawWhiteText(CDC* pDC)
 	//구입 금액
 	CString money=_T("0");
 	if(chargelen>0)
-		money = HCTypeChanger::byteTostringValue(chargemoney, chargelen);
+		money = HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
 	pDC->DrawText (money, -1, CRect(233,109,397,149), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 	//구입 포인트
 	pDC->DrawText (ChargeShare.PurchasePoint, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
