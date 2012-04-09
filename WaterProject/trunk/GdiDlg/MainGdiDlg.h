@@ -58,6 +58,8 @@ class CMainGdiDlg
 	//추카 
 	//flushing 기능
 	CWaterFlushingDlg waterflushingdlg;
+	//charge cancel 카드 detect
+	CChargeCancelCardDetectDlg chargecancelcarddetectdlg;
 
 	//에러 창 UI
 	CErrorPopDlg* dlgError;

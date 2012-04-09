@@ -174,13 +174,13 @@ void CDebugDlg::OutputString()
 			TCHAR* tpdt = qData.front().GetBuffer(0);
 			// 리스트 박스에 문자열을 추가한다.
 			int pdtlen = DebugMessage.AddString(tpdt);
-			if(hFile!=INVALID_HANDLE_VALUE)
-			{
-				DWORD dwWritten;
-				CString pdt=tpdt;
-				WriteFile(hFile, pdt.GetBuffer(0), pdt.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
-				WriteFile(hFile, crlf.GetBuffer(0), crlf.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
-			}
+// 			if(hFile!=INVALID_HANDLE_VALUE)
+// 			{
+// 				DWORD dwWritten;
+// 				CString pdt=tpdt;
+// 				WriteFile(hFile, pdt.GetBuffer(0), pdt.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
+// 				WriteFile(hFile, crlf.GetBuffer(0), crlf.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
+// 			}
 			//if(SUCCEEDED(SendMessageTimeout( _listbox, LB_ADDSTRING, 0, (LPARAM) pdt,SMTO_ABORTIFHUNG,500,&dwresult)))
 			//{
 			// 리스트 박스의 컨텐츠 개수만큼 커서를 아래로 이동시킨다.

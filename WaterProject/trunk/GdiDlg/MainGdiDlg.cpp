@@ -161,6 +161,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//flushing
 	waterflushingdlg.Create(hWnd);
 	dlgWater[dlgwaterflushing]=&waterflushingdlg;
+	//충전취소 카드 접속 
+	//charge cancel 카드 detect
+	chargecancelcarddetectdlg.Create(hWnd);
+	dlgWater[dlgchargecancelcarddetect]=&chargecancelcarddetectdlg;
 
 	//
 	dlgWater[dlgmanuselect]->Show(SW_SHOW);
@@ -187,9 +191,9 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//처음 시점의 시간
 	flushingtimehour = (oletime.GetHour()+1)%24;
 	flushingtimeminute = oletime.GetMinute();
-	//
-	DebugDlg->DebugFileName(oletime);
 	DebugDlg->Write(_T(""));
+	//디버그 상태를 파일로 생성
+	DebugDlg->DebugFileName(oletime);
 }
 //--------------------------------------------------------------
 //|
@@ -402,6 +406,12 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			ActiveDlg = dlgpointpurchaseidentity;
 			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
 		}break;
+	case IDC_ZBTN_POINTCHECKCARDCHARGE_TOP:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
+		}break;
 	case IDC_ZBTN_POINTCHECKCARDCHARGE_BACKGO_01:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -445,6 +455,12 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			chargeallcancel->DoModal(hWnd);
 		}break;
 	case IDC_ZBTN_CHARGEIDENTITYCARDDETECT_BACKGO_02:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgchargeselectmenu;
+			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGECANCELCARDDETECT_BACKGO_02:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgchargeselectmenu;
@@ -819,6 +835,15 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				//공유 데이터에 함계 포인트 저장
 				ChargeShare.TotalPoint.Format(_T("%d"),long64TotalPoint);
 
+				//count 증가
+				LONG64 long64usecount;
+				HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
+				//Max 99999
+				++long64usecount%=99999;
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				sprintf_s(tempmakechar, MAX_PATH, "%08d", long64usecount);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, MAXLEN_DATALEN);
+
 				//데이터 Write
 				NFCErrorCode rwerr;
 				//point count block write
@@ -868,6 +893,15 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				memset(&tempmakechar[0], 0, MAX_PATH);
 				sprintf_s(tempmakechar, MAX_PATH, "%08d", long64beforepoint);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], tempmakechar, MAXLEN_DATALEN);
+
+				//count 증가
+				LONG64 long64usecount;
+				HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
+				//Max 99999
+				++long64usecount%=99999;
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				sprintf_s(tempmakechar, MAX_PATH, "%08d", long64usecount);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, MAXLEN_DATALEN);
 
 				NFCErrorCode rwerr;
 				//point count block write

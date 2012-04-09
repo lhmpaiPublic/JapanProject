@@ -1340,6 +1340,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\ChargeDlg\ChargeCancelCardDetectDlg.h"
+					>
+				</File>
+				<File
 					RelativePath=".\ChargeDlg\ChargeCancelCompleteDlg.h"
 					>
 				</File>
@@ -1393,6 +1397,10 @@
 				</File>
 				<File
 					RelativePath=".\ChargeDlg\CancelPointidentityDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ChargeDlg\ChargeCancelCardDetectDlg.cpp"
 					>
 				</File>
 				<File
