@@ -3,7 +3,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-#include "PointcheckCardDetectDlg.h"
+#include "ChargeidentityCardDetectDlg.h"
 
 //#define THREAD_LOOPTIME 1000
 
