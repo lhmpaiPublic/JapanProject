@@ -763,7 +763,13 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 						CardShare.beforedate=HCTypeChanger::byteTostringValueback(&outdata[9], MAXLEN_DATALEN);
 					}break;
 				}
-			}			
+			}
+			else
+			{
+				//카드 Reader 이상 상태
+				SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::agianandinquiry, NULL);
+				return 0;
+			}
 		}
 		//카드가 접촉 상태에서 어떤 상태에서 카드가 접촉했는지 판단하기 위한 루틴
 		switch (CardShare.detectflage)
@@ -1214,6 +1220,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 			{
 				DebugDlg->Write(_T("susosu selling....!!"));
 				watercheckcondition=CWaterCmdFormat::watercheck_waterselling;
+				if(sellloop<0) sellloop = 0;
 				sellloop++;
 			}
 			else
@@ -1294,11 +1301,12 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 			{
 				DebugDlg->Write(_T("sell before flushing....!!"));
 				watercheckcondition=CWaterCmdFormat::watercheck_sellflushing;
+				if(sellflushingloop<0) sellflushingloop=0;
 				sellflushingloop++;
 			}
 			else
 			{
-				if(sellflushingloop >= 2)
+				if(sellflushingloop >= 1)
 				{
 					DebugDlg->Write(_T("sell before flushing complete!!"));
 					//다음 단계 UI 
