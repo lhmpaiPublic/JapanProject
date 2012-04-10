@@ -447,8 +447,8 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			//카드 접촉을 왜 했는지 판단하는 flage
 			CardShare.detectflage=CWaterCmdFormat::carddetectflage_cancelpointidentity;
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgchargeidentitycarddetect;
-			dlgWater[dlgchargeidentitycarddetect]->Show(SW_SHOW);
+			ActiveDlg = dlgchargecancelcarddetect;
+			dlgWater[dlgchargecancelcarddetect]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_CANCELPOINTIDENTITY_TOP:
 		{
