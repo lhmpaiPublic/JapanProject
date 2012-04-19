@@ -671,13 +671,24 @@ void CMainGdiDlg::MainThreadFunc()
 		{
 
 			//flushing command
-			DebugDlg->Write(_T("----------regular flushing command start--------------------------"));
+			DebugDlg->Write(_T("----------auto drain 200 command start--------------------------"));
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
 			{
 			}
-			DebugDlg->Write(_T("-----------regular flushing command end-------------------------"));
+			DebugDlg->Write(_T("-----------auto drain 200 command end-------------------------"));
 
 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
+		}
+		else if((oletime.GetHour()==2)&&(oletime.GetMinute()==40))
+		{
+
+			//flushing command
+			DebugDlg->Write(_T("----------auto drain 240 command start--------------------------"));
+			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
+			{
+			}
+			DebugDlg->Write(_T("-----------auto drain 240 command end-------------------------"));
+			watercmdcondition=CWaterCmdFormat::watercmd_autodrain240;
 		}
 		//1시간 마다 flushing
 		else if((oletime.GetHour()==flushingtimehour)&&(oletime.GetMinute()==flushingtimeminute))
