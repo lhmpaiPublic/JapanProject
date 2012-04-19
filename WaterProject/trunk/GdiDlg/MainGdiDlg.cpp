@@ -652,7 +652,7 @@ void CMainGdiDlg::MainThreadFunc()
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgmanuselect;
 			dlgWater[dlgmanuselect]->Show(SW_SHOW);
-			//제조중 표시
+			//버튼 사용 못하게
 			manuselectdlg.StaticImageChange(0, FALSE, FALSE);
 			SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::notusing, NULL);
 		}
@@ -1139,6 +1139,10 @@ DWORD WINAPI CMainGdiDlg::WaterEventFunc(LPVOID lpThreadParameter, byte check)
 }
 DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 {
+	if(CardShare.flowflage==CWaterCmdFormat::flowflage_charge)
+	{
+		return 0;
+	}
 	//시리얼 통신 체크
 	SerialCheckTime = GetTickCount();
 	switch (watercmdcondition)
