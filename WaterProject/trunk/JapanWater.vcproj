@@ -1449,6 +1449,26 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="LogFile"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\LogFile\LogFile.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\LogFile\LogFile.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
 	</Files>
 	<Globals>
 	</Globals>

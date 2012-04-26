@@ -23,8 +23,6 @@ GAFileStream::~GAFileStream(void)
 //---------------------------------------------------------------
 BOOL GAFileStream::CreateLineReadFile(CString filename, vecFileStreamString& vecfile)
 {
-	TCHAR fullpath[MAX_PATH];
-	_stprintf_s(fullpath,MAX_PATH ,_T("%s\\%s"),_T("\\NandFlash\\Water"), filename);
 	TCHAR buf[MAX_PATH];
 	int len;
 	FILE* fp;
@@ -63,8 +61,6 @@ BOOL GAFileStream::CreateLineReadFile(CString filename, vecFileStreamString& vec
 //---------------------------------------------------------------
 BOOL GAFileStream::CreateLineWriteFile(CString filename, vecFileStreamString& vecfile)
 {
-	TCHAR fullpath[MAX_PATH];
-	_stprintf_s(fullpath,MAX_PATH ,_T("%s\\%s"),_T("\\NandFlash\\Water"), filename);
 	FILE* fp;
 	_tfopen_s(&fp, filename, _T("wt"));
 	if(fp)
@@ -118,10 +114,11 @@ BOOL GAFileStream::CreateFEFFWriteFile(CString filename, LPTSTR file)
 //|
 //|
 //---------------------------------------------------------------
-BOOL GAFileStream::CreateReadFile(CString filename, LPBYTE& bytefile, DWORD& dwFileSize)
+BOOL GAFileStream::CreateReadFile(CString filename, BYTE* bytefile, DWORD& dwFileSize)
 {
 	TCHAR fullpath[MAX_PATH];
-	_stprintf_s(fullpath,MAX_PATH ,_T("%s\\%s"),_T("\\NandFlash\\Water"), filename);
+	memset(&fullpath[0], 0, MAX_PATH);
+	_stprintf_s(fullpath,MAX_PATH ,_T("%s"), filename);
 	HANDLE hFile;
 	hFile = CreateFile(fullpath,GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
 		FILE_ATTRIBUTE_NORMAL, NULL);
@@ -129,12 +126,42 @@ BOOL GAFileStream::CreateReadFile(CString filename, LPBYTE& bytefile, DWORD& dwF
 	{
 		DWORD dwRead;
 		DWORD dwfilesz = GetFileSize(hFile, NULL);
-		bytefile = new BYTE[dwfilesz+1];
+		//bytefile = new BYTE[dwfilesz+1];
 		ReadFile(hFile, bytefile, dwfilesz ,&dwRead,NULL);
 		CloseHandle(hFile);
 		if(dwfilesz==dwRead)
 		{
 			dwFileSize=dwRead;	return TRUE;
+		}
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL GAFileStream::CreateWriteFile(CString filename, BYTE* bytefile, DWORD dwFileSize)
+{
+	TCHAR fullpath[MAX_PATH];
+	memset(&fullpath[0], 0, MAX_PATH);
+	_stprintf_s(fullpath,MAX_PATH ,_T("%s"), filename);
+	HANDLE hFile;
+	hFile = CreateFile(fullpath,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL);
+	if(hFile!=INVALID_HANDLE_VALUE)
+	{
+		DWORD dwWritten;
+		DWORD dwfilesz = GetFileSize(hFile, NULL);
+ 		if(dwfilesz)
+ 		{
+ 			DWORD dwfilepointer = SetFilePointer(hFile, 0, NULL, FILE_END);
+ 		}
+		WriteFile(hFile, bytefile, dwFileSize,&dwWritten,NULL);
+		CloseHandle(hFile);
+		if(dwFileSize==dwWritten)
+		{
+			return TRUE;
 		}
 	}
 	return FALSE;
