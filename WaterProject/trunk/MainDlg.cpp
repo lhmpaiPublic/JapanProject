@@ -20,6 +20,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	// center the dialog on the screen
 	CenterWindow();
 
+	CDebugDlg::GetDebug();
 	// set icons
 	HICON hIcon = AtlLoadIconImage(IDR_MAINFRAME, LR_DEFAULTCOLOR, ::GetSystemMetrics(SM_CXICON), ::GetSystemMetrics(SM_CYICON));
 	SetIcon(hIcon, TRUE);
@@ -35,7 +36,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	UIAddChildWindowContainer(m_hWnd);
 	//메인 초기화 함수
 	maingdi.initDlg(m_hWnd);
-	DebugDlg->Write(_T("S"));
+	CDebugDlg::WriteDebug(_T("S"));
 	return TRUE;
 }
 //--------------------------------------------------------------

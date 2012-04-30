@@ -4,7 +4,6 @@
 
 #pragma once
 
-#define DebugDlg CDebugDlg::GetDebug()
 class CDebugDlg : public CDialogImpl<CDebugDlg>, public CMessageFilter
 {
 	typedef deque<CString, allocator<CString> > CHARDEQUE;
@@ -28,6 +27,8 @@ class CDebugDlg : public CDialogImpl<CDebugDlg>, public CMessageFilter
 	//
 	static CString crlf;
 public:
+	//디버기 창 보이기, 숨기기 상태
+	int nCmdShow;
 	enum { IDD = IDD_DEBUGDLG};
 
 	BEGIN_MSG_MAP(CDebugDlg)
@@ -69,7 +70,7 @@ public:
 	//|
 	//|
 	//---------------------------------------------------------------
-	void Write(TCHAR* format,...);
+	void Write(const TCHAR* format,...);
 	//--------------------------------------------------------------
 	//|
 	//|
@@ -93,5 +94,17 @@ public:
 	//|
 	//|
 	//---------------------------------------------------------------
-	void DebugFileName(COleDateTime _dateTime);
+	static void __cdecl WriteDebug(__in_z __format_string const TCHAR * _Format, ...);
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	static void ShowDebug();
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	void DebugFileName();
 };

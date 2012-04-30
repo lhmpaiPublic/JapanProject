@@ -301,7 +301,6 @@ FARPROC CAQdeviceCmd::GetProcAddressFunc(LPCTSTR lpProcName)
 	Farproc = ::GetProcAddress(m_module,ProcName);
 	if(Farproc==NULL)
 	{
-		DebugDlg->Write(_T("FARPROC NULL"));
 	}
 	return Farproc;
 }

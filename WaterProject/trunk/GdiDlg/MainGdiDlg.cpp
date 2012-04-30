@@ -55,6 +55,12 @@ void CMainGdiDlg::Release()
 	//
 	if(backimage)
 		backimage.DeleteObject();
+	// Hide the task bar
+	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+	if(pTaskBar && ::IsWindow(pTaskBar))
+	{
+		pTaskBar.ShowWindow(SW_SHOW);
+	}
 // 	for (int dlg = 0; dlg < (int)dlgWater.size(); dlg++)
 // 	{
 // 		delete dlgWater[dlg];
@@ -74,7 +80,12 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	hWnd = _hWnd;
 	//========================================
 	//디버그 생성
-	DebugDlg->Write(_T("debug start"));
+	CDebugDlg::WriteDebug(_T("debug start"));
+	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+	if(pTaskBar && ::IsWindow(pTaskBar))
+	{
+		pTaskBar.ShowWindow(SW_HIDE);
+	}
 
 	//배경 이미지
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), backimage);
@@ -191,9 +202,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//처음 시점의 시간
 	flushingtimehour = (oletime.GetHour()+1)%24;
 	flushingtimeminute = oletime.GetMinute();
-	DebugDlg->Write(_T(""));
+	CDebugDlg::WriteDebug(_T("file make"));
 	//디버그 상태를 파일로 생성
-	DebugDlg->DebugFileName(oletime);
 }
 //--------------------------------------------------------------
 //|
@@ -257,34 +267,28 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_TESTID_REGULARFLUSHING:
 		{
 			//flushing command
-			DebugDlg->Write(_T("----------regular flushing command start--------------------------"));
+			CDebugDlg::WriteDebug(_T("regular flushing command start"));
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_regularflushing)!=CWaterCmdFormat::watercmd_regularflushing)
 			{
 			}
-			DebugDlg->Write(_T("-----------regular flushing command end-------------------------"));
-
 			watercmdcondition=CWaterCmdFormat::watercmd_regularflushing;
 		}break;
 	case IDC_TESTID_AUTODRAIN200:
 		{
 			//flushing command
-			DebugDlg->Write(_T("----------drain 2:00 command start--------------------------"));
+			CDebugDlg::WriteDebug(_T("drain 2:00 command start"));
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
 			{
 			}
-			DebugDlg->Write(_T("-----------drain 2:00 command end-------------------------"));
-
 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
 		}break;
 	case IDC_TESTID_AUTODRAIN240:
 		{
 			//flushing command
-			DebugDlg->Write(_T("----------drain 2:40 command start--------------------------"));
+			CDebugDlg::WriteDebug(_T("drain 2:40 command start"));
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
 			{
 			}
-			DebugDlg->Write(_T("-----------drain 2:40 command end-------------------------"));
-
 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain240;
 		}break;
 	case IDC_CLOSE:
@@ -307,11 +311,10 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_CONTAINERSETDLGBTN_GETWATERBUTTON:
 		{
 			//sell command
-			DebugDlg->Write(_T("----------water sell command start--------------------------"));
+			CDebugDlg::WriteDebug(_T("water sell command start"));
 			if(WaterCtrl.CommandSend(CardShare.waterquantityselect)!=CardShare.waterquantityselect)
 			{
 			}
-			DebugDlg->Write(_T("-----------water sell command end-------------------------"));
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgwaterout;
 			dlgWater[dlgwaterout]->Show(SW_SHOW);
@@ -659,9 +662,9 @@ void CMainGdiDlg::MainThreadFunc()
 	}
 	//시스템 시간 저장
 	oletime = COleDateTime::GetCurrentTime();
-	CString oleTimeDataString;
-	oleTimeDataString.Format(_T("%02d Hour, %02d Minute, %02d Second"), oletime.GetHour(), oletime.GetMinute(), oletime.GetSecond());
-	DebugDlg->Write(oleTimeDataString.GetBuffer());
+	//CString oleTimeDataString;
+	//oleTimeDataString.Format(_T("%02d Hour, %02d Minute, %02d Second"), oletime.GetHour(), oletime.GetMinute(), oletime.GetSecond());
+	//CDebugDlg::WriteDebug(oleTimeDataString.GetBuffer());
 	//if(watercmdcondition!=CWaterCmdFormat::watercmd_regularflushing && watercmdcondition!=CWaterCmdFormat::watercmd_autodrain200 && watercmdcondition!=CWaterCmdFormat::watercmd_autodrain240)
 	//{
 	if(watercmdcondition==CWaterCmdFormat::watercmd_normal)
@@ -670,24 +673,21 @@ void CMainGdiDlg::MainThreadFunc()
 		if((oletime.GetHour()==2)&&(oletime.GetMinute()==00))
 		{
 
-			//flushing command
-			DebugDlg->Write(_T("----------auto drain 200 command start--------------------------"));
+			//2시 drain command
+			CDebugDlg::WriteDebug(_T("auto drain 200 command start"));
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
 			{
 			}
-			DebugDlg->Write(_T("-----------auto drain 200 command end-------------------------"));
-
 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
 		}
 		else if((oletime.GetHour()==2)&&(oletime.GetMinute()==40))
 		{
 
-			//flushing command
-			DebugDlg->Write(_T("----------auto drain 240 command start--------------------------"));
+			//2시 40분 drain command
+			CDebugDlg::WriteDebug(_T("auto drain 240 command start"));
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
 			{
 			}
-			DebugDlg->Write(_T("-----------auto drain 240 command end-------------------------"));
 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain240;
 		}
 		//1시간 마다 flushing
@@ -695,12 +695,10 @@ void CMainGdiDlg::MainThreadFunc()
 		{
 
 			//flushing command
-			DebugDlg->Write(_T("----------regular flushing command start--------------------------"));
+			CDebugDlg::WriteDebug(_T("regular flushing command start"));
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_regularflushing)!=CWaterCmdFormat::watercmd_regularflushing)
 			{
 			}
-			DebugDlg->Write(_T("-----------regular flushing command end-------------------------"));
-
 			watercmdcondition=CWaterCmdFormat::watercmd_regularflushing;
 		}
 	}
@@ -713,7 +711,7 @@ DWORD WINAPI CMainGdiDlg::AtypEventMessageCall(LPVOID lpThreadParameter, byte* e
 }
 DWORD CMainGdiDlg::AtypEventMessage(byte* eventdata, int eventdatalen)
 {
-	DebugDlg->Write(_T("a type"));
+	CDebugDlg::WriteDebug(_T("a type"));
 	return 0;
 }
 DWORD WINAPI CMainGdiDlg::MtypEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen)
@@ -730,7 +728,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 	}
 	int senddatalen=0;
 	BYTE senddata[BUFFSIZE_1024];
-	DebugDlg->Write(_T("Mifare type"));
+	CDebugDlg::WriteDebug(_T("Mifare type"));
 	senddata[0]=0x31;
 	senddata[1]=0x32;
 	senddata[2]=0x33;
@@ -740,11 +738,11 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 	NFCErrorCode err = cardTtrl.DEA_Authkey(senddata, 4);
 	if(err == DE_OK)
 	{
-		DebugDlg->Write(_T("Mifare type key AUTH"));
+		CDebugDlg::WriteDebug(_T("Mifare type key AUTH"));
 		int outdatalen;
 		BYTE outdata[BUFFSIZE_1024];
 		CString str;
-		DebugDlg->Write(_T("print Card data"));
+		CDebugDlg::WriteDebug(_T("print Card data"));
 		_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\card.wav"));
 		for(int i = 0; i < 3; i++)
 		{
@@ -755,7 +753,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			{
 				memcpy(&CardShare.cardlowedata[(CWaterCmdFormat::CardDataKind)i][0], &outdata[1], MAXLEN_CARDBLOCK);
 				str.Format(_T("blockno:%d, data:%s"), 4+i, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[(CWaterCmdFormat::CardDataKind)i], MAXLEN_CARDBLOCK));
-				DebugDlg->Write(str.GetBuffer(0));
+				CDebugDlg::WriteDebug(str.GetBuffer(0));
 
 				switch ((CWaterCmdFormat::CardDataKind)i)
 				{
@@ -812,7 +810,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				//오늘날짜
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, MAXLEN_DATALEN);
 				CString nowdate=tempmakechar;
-				DebugDlg->Write(nowdate.GetBuffer(0));
+				CDebugDlg::WriteDebug(nowdate.GetBuffer(0));
 
 				//유효기간 체크
 // 				LONG64 long64expiredate;
@@ -880,10 +878,10 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 
 				str=_T("");
 				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
-				DebugDlg->Write(str.GetBuffer(0));
+				CDebugDlg::WriteDebug(str.GetBuffer(0));
 				str=_T("");
 				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
-				DebugDlg->Write(str.GetBuffer(0));
+				CDebugDlg::WriteDebug(str.GetBuffer(0));
 				//충전한 카드 시리얼번호 충전 롤백을 위한 저장
 				ChargeShare.CardSerialNum=CardShare.cardserialnumber;
 
@@ -933,7 +931,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 
 				str=_T("");
 				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
-				DebugDlg->Write(str.GetBuffer(0));
+				CDebugDlg::WriteDebug(str.GetBuffer(0));
 
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 				ActiveDlg = dlgchargecancelcomplete;
@@ -957,7 +955,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					//오늘날짜
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, MAXLEN_DATALEN);
 					CString nowdate=tempmakechar;
-					DebugDlg->Write(nowdate.GetBuffer(0));
+					CDebugDlg::WriteDebug(nowdate.GetBuffer(0));
 					
 					//유효기간 체크
 					LONG64 long64expiredate;
@@ -1005,18 +1003,16 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 
 					str=_T("");
 					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
-					DebugDlg->Write(str.GetBuffer(0));
+					CDebugDlg::WriteDebug(str.GetBuffer(0));
 					str=_T("");
 					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
-					DebugDlg->Write(str.GetBuffer(0));
+					CDebugDlg::WriteDebug(str.GetBuffer(0));
 
 					//flushing command
-					DebugDlg->Write(_T("----------water flushing command start--------------------------"));
+					CDebugDlg::WriteDebug(_T("water flushing command start"));
 					if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellflushing)!=CWaterCmdFormat::watercmd_sellflushing)
 					{
 					}
-					DebugDlg->Write(_T("-----------water flushing command end-------------------------"));
-
 					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
 					//물선택 창
 					CardShare.waterquantityselect=CWaterCmdFormat::watercmd_sell250mlon;
@@ -1048,7 +1044,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					//오늘날짜
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, MAXLEN_DATALEN);
 					CString nowdate=tempmakechar;
-					DebugDlg->Write(nowdate.GetBuffer(0));
+					CDebugDlg::WriteDebug(nowdate.GetBuffer(0));
 
 					
 					//유효 기간 체크
@@ -1098,18 +1094,16 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 
 					str=_T("");
 					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
-					DebugDlg->Write(str.GetBuffer(0));
+					CDebugDlg::WriteDebug(str.GetBuffer(0));
 					str=_T("");
 					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
-					DebugDlg->Write(str.GetBuffer(0));
+					CDebugDlg::WriteDebug(str.GetBuffer(0));
 
 					//flushing command
-					DebugDlg->Write(_T("----------water flushing command start--------------------------"));
+					CDebugDlg::WriteDebug(_T("water flushing command start"));
 					if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellflushing)!=CWaterCmdFormat::watercmd_sellflushing)
 					{
 					}
-					DebugDlg->Write(_T("-----------water flushing command end-------------------------"));
-
 					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
 					//물선택 창
 					CardShare.waterquantityselect=CWaterCmdFormat::watercmd_sell500mlon;
@@ -1140,7 +1134,7 @@ DWORD WINAPI CMainGdiDlg::DisConnectEventMessageCall(LPVOID lpThreadParameter, b
 }
 DWORD CMainGdiDlg::DisConnectEventMessage(byte* eventdata, int eventdatalen)
 {
-	DebugDlg->Write(_T("Card DisConnect"));
+	CDebugDlg::WriteDebug(_T("Card DisConnect"));
 	return 0;
 }
 DWORD WINAPI CMainGdiDlg::WaterEventFunc(LPVOID lpThreadParameter, byte check)
@@ -1162,7 +1156,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 		{
 			if((check==CWaterCmdFormat::watercheck_allcomplete))
 			{
-				DebugDlg->Write(_T("water selling complete"));
+				CDebugDlg::WriteDebug(_T("water selling complete"));
 				watercheckcondition=CWaterCmdFormat::watercheck_allcomplete;
 				if(ActiveDlg == dlgmanuselect)
 				{
@@ -1174,7 +1168,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 			{
 				if(check&CWaterCmdFormat::watercheck_susosucooling)
 				{
-					DebugDlg->Write(_T("susosu cooling!!"));
+					CDebugDlg::WriteDebug(_T("susosu cooling!!"));
 					watercheckcondition=CWaterCmdFormat::watercheck_susosucooling;
 					//창이 띠워져 있지 않으면 창을 띠운다
 					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::watercolding, NULL);
@@ -1186,7 +1180,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 				}
 				else if(check&CWaterCmdFormat::watercheck_susomaking)
 				{
-					DebugDlg->Write(_T("susosu making!!"));
+					CDebugDlg::WriteDebug(_T("susosu making!!"));
 					watercheckcondition=CWaterCmdFormat::watercheck_susomaking;
 					if(ActiveDlg == dlgmanuselect)
 					{
@@ -1196,12 +1190,12 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 				}
 				else if(check&CWaterCmdFormat::watercheck_sensererror)
 				{
-					DebugDlg->Write(_T("senser error!!"));
+					CDebugDlg::WriteDebug(_T("senser error!!"));
 					watercheckcondition=CWaterCmdFormat::watercheck_sensererror;
 				}
 				else if(check&CWaterCmdFormat::watercheck_sellstop)
 				{
-					DebugDlg->Write(_T("ready sellstop"));
+					CDebugDlg::WriteDebug(_T("ready sellstop"));
 					watercheckcondition=CWaterCmdFormat::watercheck_sellstop;
 				}
 				if(check&CWaterCmdFormat::watercheck_autodrain)
@@ -1233,7 +1227,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 		{
 			if(check&CWaterCmdFormat::watercheck_waterselling)
 			{
-				DebugDlg->Write(_T("susosu selling....!!"));
+				CDebugDlg::WriteDebug(_T("susosu selling....!!"));
 				watercheckcondition=CWaterCmdFormat::watercheck_waterselling;
 				if(sellloop<0) sellloop = 0;
 				sellloop++;
@@ -1242,7 +1236,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 			{
 				if(sellloop >= 2)
 				{
-					DebugDlg->Write(_T("susosu selling complete!!"));
+					CDebugDlg::WriteDebug(_T("susosu selling complete!!"));
 					watercmdcondition=CWaterCmdFormat::watercmd_normal;
 					//다음 단계 UI 
 					dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -1266,7 +1260,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 						ActiveDlg = dlgcontainerset;
 						dlgWater[dlgcontainerset]->Show(SW_SHOW);
 						watercmdcondition=CardShare.waterquantityselect;
-						DebugDlg->Write(_T("sell error ~~~~~~~~~~~~~~~~~~"));
+						CDebugDlg::WriteDebug(_T("sell error"));
 					}
 				}
 			}
@@ -1276,14 +1270,14 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 		{
 			if(check&CWaterCmdFormat::watercheck_autodrain)
 			{
-				DebugDlg->Write(_T("autodrain....!!"));
+				CDebugDlg::WriteDebug(_T("autodrain....!!"));
 				watercheckcondition=CWaterCmdFormat::watercheck_autodrain;
 				//창이 띠워져 있지 않으면 창을 띠운다
 				SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::maintenancing, NULL);
 			}
 			else
 			{
-				DebugDlg->Write(_T("autodrain complete!!"));
+				CDebugDlg::WriteDebug(_T("autodrain complete!!"));
 				watercmdcondition=CWaterCmdFormat::watercmd_normal;
 				//drain 완료 시점의 시간
 				//판매 완료 시점의 시간
@@ -1295,14 +1289,14 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 		{
 			if(check&CWaterCmdFormat::watercheck_regularflushing)
 			{
-				DebugDlg->Write(_T("1 hours regularflushing....!!"));
+				CDebugDlg::WriteDebug(_T("1 hours regularflushing....!!"));
 				watercheckcondition=CWaterCmdFormat::watercheck_regularflushing;
 				//창이 띠워져 있지 않으면 창을 띠운다
 				SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::maintenancing, NULL);
 			}
 			else
 			{
-				DebugDlg->Write(_T("regularflushing complete!!"));
+				CDebugDlg::WriteDebug(_T("regularflushing complete!!"));
 				watercmdcondition=CWaterCmdFormat::watercmd_normal;
 				//reguarflushing 완료 시점의 시간
 				//판매 완료 시점의 시간
@@ -1314,7 +1308,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 		{
 			if(check&CWaterCmdFormat::watercheck_sellflushing)
 			{
-				DebugDlg->Write(_T("sell before flushing....!!"));
+				CDebugDlg::WriteDebug(_T("sell before flushing....!!"));
 				watercheckcondition=CWaterCmdFormat::watercheck_sellflushing;
 				if(sellflushingloop<0) sellflushingloop=0;
 				sellflushingloop++;
@@ -1323,7 +1317,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 			{
 				if(sellflushingloop >= 1)
 				{
-					DebugDlg->Write(_T("sell before flushing complete!!"));
+					CDebugDlg::WriteDebug(_T("sell before flushing complete!!"));
 					//다음 단계 UI 
 					dlgWater[ActiveDlg]->Show(SW_HIDE);
 					ActiveDlg = dlgcontainerset;
@@ -1342,14 +1336,14 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 						dlgWater[dlgcontainerset]->Show(SW_SHOW);
 						watercmdcondition=CWaterCmdFormat::watercmd_wating;
 						sellflushingloop = 0;
-						DebugDlg->Write(_T("sellflushing error ~~~~~~~~~~~~~~~~~~"));
+						CDebugDlg::WriteDebug(_T("sellflushing error"));
 					}
 				}
 			}
 		}break;
 	case CWaterCmdFormat::watercmd_wating:
 		{
-			DebugDlg->Write(_T("watting !!!!"));
+			CDebugDlg::WriteDebug(_T("watting !!!!"));
 			if(check&CWaterCmdFormat::watercheck_sellflushing)
 			{
 				dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -1372,6 +1366,6 @@ DWORD  CMainGdiDlg::DebugMessage(byte* data, int datalen, bool bsend)
 	if(bsend==false)
 		str = _T("PCB<< ");
 	str += HCTypeChanger::byteToHexbyteValue(data, datalen);
-	DebugDlg->Write(str.GetBuffer(0));
+	CDebugDlg::WriteDebug(str.GetBuffer(0));
 	return 0;
 }

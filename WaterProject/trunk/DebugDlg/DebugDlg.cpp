@@ -8,6 +8,8 @@
 #define CONTENTSMALLTHREAD_LOOPTIME 200
 #define  DEBUGFILE_MAXLEN 100
 CDebugDlg* CDebugDlg::debug=NULL;
+//파일 Make
+#define DEBUGFILEMAME 0
 //--------------------------------------------------------------
 //|
 //|싱글톤 디버그
@@ -15,12 +17,19 @@ CDebugDlg* CDebugDlg::debug=NULL;
 //---------------------------------------------------------------
 CDebugDlg* CDebugDlg::GetDebug()
 {
+#ifdef _DEBUG
 	if(debug==NULL)
 	{
 		debug=new CDebugDlg();
 		debug->Create(NULL);
-		debug->ShowWindow(SW_SHOW);
+		debug->nCmdShow=SW_HIDE;
+		debug->ShowWindow(SW_HIDE);
 	}
+#if DEBUGFILEMAME
+	if(debug)
+		debug->DebugFileName();
+#endif //DEBUGFILEMAME
+#endif //_DEBUG
 	return debug;
 }
 //--------------------------------------------------------------
@@ -36,6 +45,31 @@ void CDebugDlg::ReleaseDebug()
 		delete debug; debug=NULL;
 	}
 }
+void __cdecl CDebugDlg::WriteDebug(__in_z __format_string const TCHAR * _Format, ...)
+{
+	if(debug!=NULL)
+	{
+		va_list args;
+		TCHAR buffer[BUFFSIZE_2048]={0,};
+		va_start(args, _Format);
+		_vstprintf_s(buffer, BUFFSIZE_2048, _Format, args);
+		va_end(args);
+		debug->Write(buffer);
+	}
+}
+void CDebugDlg::ShowDebug()
+{
+	if(debug->nCmdShow == SW_SHOW)
+	{
+		debug->nCmdShow=SW_HIDE;
+		debug->ShowWindow(SW_HIDE);
+	}
+	else
+	{
+		debug->nCmdShow=SW_SHOW;
+		debug->ShowWindow(SW_SHOW);
+	}
+}
 CDebugDlg::CDebugDlg():
 hFile(INVALID_HANDLE_VALUE)
 {
@@ -48,7 +82,7 @@ LRESULT CDebugDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
-	//애니메이션 스래드
+	//디버깅 스래드
 	Outputthread.Create(ThreadProcess, (LPVOID)this);
 	OutputEvent.Create();
 	
@@ -115,7 +149,7 @@ DWORD WINAPI CDebugDlg::ThreadProcess(LPVOID lpArg)
 //|텍스트 출력
 //|
 //---------------------------------------------------------------
-void CDebugDlg::Write(TCHAR* format,...)
+void CDebugDlg::Write(const TCHAR* format,...)
 {
 	CStaticDataInitCriticalSectionLock  m_cs;
 	m_cs.Lock();
@@ -174,18 +208,18 @@ void CDebugDlg::OutputString()
 			TCHAR* tpdt = qData.front().GetBuffer(0);
 			// 리스트 박스에 문자열을 추가한다.
 			int pdtlen = DebugMessage.AddString(tpdt);
-// 			if(hFile!=INVALID_HANDLE_VALUE)
-// 			{
-// 				DWORD dwWritten;
-// 				CString pdt=tpdt;
-// 				WriteFile(hFile, pdt.GetBuffer(0), pdt.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
-// 				WriteFile(hFile, crlf.GetBuffer(0), crlf.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
-// 			}
-			//if(SUCCEEDED(SendMessageTimeout( _listbox, LB_ADDSTRING, 0, (LPARAM) pdt,SMTO_ABORTIFHUNG,500,&dwresult)))
-			//{
 			// 리스트 박스의 컨텐츠 개수만큼 커서를 아래로 이동시킨다.
 			dwresult = DebugMessage.GetCount()-1;
 			DebugMessage.SetCurSel(dwresult);
+#if DEBUGFILEMAME
+ 			if(hFile!=INVALID_HANDLE_VALUE)
+ 			{
+ 				DWORD dwWritten;
+ 				CString pdt=tpdt;
+ 				WriteFile(hFile, pdt.GetBuffer(0), pdt.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
+ 				WriteFile(hFile, crlf.GetBuffer(0), crlf.GetLength()*sizeof(TCHAR),&dwWritten,NULL);
+ 			}
+#endif //DEBUGFILEMAME
 			//추가 후 하나 제거
 			qData.pop();
 		}
@@ -196,9 +230,9 @@ void CDebugDlg::OutputString()
 //|텍스트 출력
 //|
 //---------------------------------------------------------------
-void CDebugDlg::DebugFileName(COleDateTime _dateTime)
+void CDebugDlg::DebugFileName()
 {
-	dateTime=_dateTime;
+	dateTime = COleDateTime::GetCurrentTime();
 	CString strtime;
 	memset(&filename,NULL, sizeof(filename));
 	strtime.Format(_T("%04d%02d%02d"),dateTime.GetYear(),dateTime.GetMonth(), dateTime.GetDay());
