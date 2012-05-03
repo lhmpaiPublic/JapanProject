@@ -5,8 +5,6 @@
 #include "stdafx.h"
 #include "WaterOutDlg.h"
 
-//#define THREAD_LOOPTIME 1000
-
 CWaterOutDlg::CWaterOutDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
@@ -152,7 +150,7 @@ BOOL CWaterOutDlg::OnEraseBkgnd(CDCHandle dc)
 		{
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmapHandle pOldBitmap;
+			CBitmap pOldBitmap;
 			pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);

@@ -16,6 +16,7 @@ class CChargeSelectManuDlg : public CDialogImpl<CChargeSelectManuDlg>,public IMa
 	CRgnHandle m_hRgn;
 
 	//
+	CSuperButton top;
 	CSuperButton pointcheck;
 	CSuperButton charge;
 

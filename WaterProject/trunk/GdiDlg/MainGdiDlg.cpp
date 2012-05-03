@@ -80,12 +80,12 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	hWnd = _hWnd;
 	//========================================
 	//디버그 생성
-	CDebugDlg::WriteDebug(_T("debug start"));
-	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
-	if(pTaskBar && ::IsWindow(pTaskBar))
-	{
-		pTaskBar.ShowWindow(SW_HIDE);
-	}
+// 	CDebugDlg::WriteDebug(_T("debug start"));
+// 	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+// 	if(pTaskBar && ::IsWindow(pTaskBar))
+// 	{
+// 		pTaskBar.ShowWindow(SW_HIDE);
+// 	}
 
 	//배경 이미지
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), backimage);
@@ -221,7 +221,7 @@ BOOL CMainGdiDlg::EraseBkgnd(CDCHandle dc)
 		// create memory DC
 		CDC * pMemDC = new CDC;
 		pMemDC -> CreateCompatibleDC(dc.m_hDC);
-		CBitmapHandle pOldBitmap;
+		CBitmap pOldBitmap;
 		pMemDC -> SetBkColor(RGB(255,0,0));
 		SIZE bmSize;
 		backimage.GetSize(bmSize);
@@ -408,6 +408,12 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgpointpurchaseidentity;
 			dlgWater[dlgpointpurchaseidentity]->Show(SW_SHOW);
+		}break;
+	case IDC_ZBTN_CHARGESELECTMANU_TOP:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
 		}break;
 	case IDC_ZBTN_POINTCHECKCARDCHARGE_TOP:
 		{
@@ -619,16 +625,17 @@ void CMainGdiDlg::MainThreadFunc()
 {
 	if(dlgWater[ActiveDlg])
 		dlgWater[ActiveDlg]->DrawAnimation();
-	if(ActiveDlg==dlgchargeselectmenu)
-	{
-		DWORD dwTime = GetTickCount();
-		if(dwTime < 5000 || dlgWater[ActiveDlg]->GetCreateTime()+5000 < dwTime)
-		{
-			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgmanuselect;
-			dlgWater[dlgmanuselect]->Show(SW_SHOW);
-		}
-	}
+	//충전에서 판매로 복귀 5초 후
+// 	if(ActiveDlg==dlgchargeselectmenu)
+// 	{
+// 		DWORD dwTime = GetTickCount();
+// 		if(dwTime < 5000 || dlgWater[ActiveDlg]->GetCreateTime()+5000 < dwTime)
+// 		{
+// 			dlgWater[ActiveDlg]->Show(SW_HIDE);
+// 			ActiveDlg = dlgmanuselect;
+// 			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+// 		}
+// 	}
 	if(dlgError)
 	{
 		dlgError->destorytime();
@@ -674,21 +681,21 @@ void CMainGdiDlg::MainThreadFunc()
 		{
 
 			//2시 drain command
-			CDebugDlg::WriteDebug(_T("auto drain 200 command start"));
-			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
-			{
-			}
-			watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
+// 			CDebugDlg::WriteDebug(_T("auto drain 200 command start"));
+// 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
+// 			{
+// 			}
+// 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
 		}
 		else if((oletime.GetHour()==2)&&(oletime.GetMinute()==40))
 		{
 
 			//2시 40분 drain command
-			CDebugDlg::WriteDebug(_T("auto drain 240 command start"));
-			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
-			{
-			}
-			watercmdcondition=CWaterCmdFormat::watercmd_autodrain240;
+// 			CDebugDlg::WriteDebug(_T("auto drain 240 command start"));
+// 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
+// 			{
+// 			}
+// 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain240;
 		}
 		//1시간 마다 flushing
 		else if((oletime.GetHour()==flushingtimehour)&&(oletime.GetMinute()==flushingtimeminute))

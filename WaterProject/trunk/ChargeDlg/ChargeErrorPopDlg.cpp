@@ -5,8 +5,6 @@
 #include "stdafx.h"
 #include "ChargeErrorPopDlg.h"
 
-//#define THREAD_LOOPTIME 1000
-
 CChargeErrorPopDlg::CChargeErrorPopDlg():
 bDestoryFlag(TRUE),
 AniSelectNum(0),
@@ -18,7 +16,6 @@ bTimeCheck(FALSE)
 }
 void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset, HWND hWnd)
 {
-	//창이 생성되어 있는가 확인
 	//창이 생성되어 있는가 확인
 	if(bDestoryFlag==FALSE)
 	{
@@ -193,7 +190,7 @@ BOOL CChargeErrorPopDlg::OnEraseBkgnd(CDCHandle dc)
 		{
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmapHandle pOldBitmap;
+			CBitmap pOldBitmap;
 			pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);

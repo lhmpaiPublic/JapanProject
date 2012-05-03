@@ -5,8 +5,6 @@
 #include "stdafx.h"
 #include "ContainerSetDlg.h"
 
-//#define THREAD_LOOPTIME 1000
-
 CContainerSetDlg::CContainerSetDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
@@ -158,7 +156,7 @@ BOOL CContainerSetDlg::OnEraseBkgnd(CDCHandle dc)
 		{
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmapHandle pOldBitmap;
+			CBitmap pOldBitmap;
 			pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);

@@ -5,8 +5,6 @@
 #include "stdafx.h"
 #include "AllCancelInquireDlg.h"
 
-//#define THREAD_LOOPTIME 1000
-
 CAllCancelInquireDlg::CAllCancelInquireDlg():
 bDestoryFlag(TRUE),
 AniSelectNum(0),
@@ -167,7 +165,7 @@ BOOL CAllCancelInquireDlg::OnEraseBkgnd(CDCHandle dc)
 		{
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmapHandle pOldBitmap;
+			CBitmap pOldBitmap;
 			pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);

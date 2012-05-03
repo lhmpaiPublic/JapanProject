@@ -75,7 +75,7 @@
 			<Tool
 				Name="VCLinkerTool"
 				IgnoreImportLibrary="true"
-				AdditionalOptions=" /subsystem:windowsce,6.00 /machine:THUMB"
+				AdditionalOptions=" /subsystem:windowsce,6.00"
 				AdditionalDependencies="atlsd.lib libcmtd.lib corelibc.lib coredll.lib commctrl.lib ole32.lib oleaut32.lib uuid.lib atl.lib atlosapis.lib $(NOINHERIT) $(NOINHERIT)"
 				LinkIncremental="2"
 				DelayLoadDLLs="$(NOINHERIT)"

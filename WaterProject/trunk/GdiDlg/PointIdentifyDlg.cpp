@@ -5,8 +5,6 @@
 #include "stdafx.h"
 #include "PointIdentifyDlg.h"
 
-//#define THREAD_LOOPTIME 1000
-
 CPointIdentifyDlg::CPointIdentifyDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
@@ -163,7 +161,7 @@ BOOL CPointIdentifyDlg::OnEraseBkgnd(CDCHandle dc)
 		{
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmapHandle pOldBitmap;
+			CBitmap pOldBitmap;
 			pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);

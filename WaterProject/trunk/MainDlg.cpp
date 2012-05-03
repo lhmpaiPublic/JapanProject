@@ -4,7 +4,6 @@
 
 #include "stdafx.h"
 #include "MainDlg.h"
-
 BOOL CMainDlg::PreTranslateMessage(MSG* pMsg)
 {
 	return CWindow::IsDialogMessage(pMsg);
@@ -20,7 +19,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	// center the dialog on the screen
 	CenterWindow();
 
-	CDebugDlg::GetDebug();
+	//CDebugDlg::GetDebug();
 	// set icons
 	HICON hIcon = AtlLoadIconImage(IDR_MAINFRAME, LR_DEFAULTCOLOR, ::GetSystemMetrics(SM_CXICON), ::GetSystemMetrics(SM_CYICON));
 	SetIcon(hIcon, TRUE);

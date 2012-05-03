@@ -5,8 +5,6 @@
 #include "stdafx.h"
 #include "ChargeSelectManuDlg.h"
 
-//#define THREAD_LOOPTIME 1000
-
 CChargeSelectManuDlg::CChargeSelectManuDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
@@ -40,6 +38,9 @@ LRESULT CChargeSelectManuDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
 	bit.DeleteObject();
 
+	//Top 판매화면으로 복귀
+	top.Create(m_hWnd, CRect(40, 80, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CHARGESELECTMANU_TOP);
+	top.initRgnSuperButton(IDB_ZBTN_TOP, IDB_ZBTNMASK_04);
 	//포인트 체크
 	pointcheck.Create(m_hWnd, CRect(40, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CHARGESELECTMANU_POINTIDENTITY);
 	pointcheck.initRgnSuperButton(IDB_ZBTN_POINTIDENTITY,IDB_ZBTNMASK_02);
@@ -72,6 +73,8 @@ LRESULT CChargeSelectManuDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM
 		pointcheck.DestroyWindow();
 	if(charge.IsWindow())
 		charge.DestroyWindow();
+	if(top.IsWindow())
+		top.DestroyWindow();
 
 	//
 	//이미지 ID 제거
@@ -165,7 +168,7 @@ BOOL CChargeSelectManuDlg::OnEraseBkgnd(CDCHandle dc)
 		{
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmapHandle pOldBitmap;
+			CBitmap pOldBitmap;
 			pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);

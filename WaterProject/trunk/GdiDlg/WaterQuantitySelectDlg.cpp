@@ -5,8 +5,6 @@
 #include "stdafx.h"
 #include "WaterQuantitySelectDlg.h"
 
-//#define THREAD_LOOPTIME 1000
-
 CWaterQuantitySelectDlg::CWaterQuantitySelectDlg():
 bDestoryFlag(FALSE),
 AniSelectNum(0),
@@ -157,7 +155,7 @@ BOOL CWaterQuantitySelectDlg::OnEraseBkgnd(CDCHandle dc)
 		{
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmapHandle pOldBitmap;
+			CBitmap pOldBitmap;
 			pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);
