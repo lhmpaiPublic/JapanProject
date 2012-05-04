@@ -26,17 +26,17 @@ LRESULT CWaterQuantitySelectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, 
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
-	backimage.push_back(IDB_DLGBACK_BUYQUANTITYSELECT_01);
-	backimage.push_back(IDB_DLGBACK_BUYQUANTITYSELECT_02);
-
 	CBitmapHandle bit;
-	_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);
+	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUYQUANTITYSELECT_01,_T("PNG"), bit);
+	backbit.push_back(bit);
+	bit=NULL;
+	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUYQUANTITYSELECT_02,_T("PNG"), bit);
+	backbit.push_back(bit);
 	BITMAP bitmap1;
 	::GetObject(bit, sizeof(BITMAP), &bitmap1); 
 	int imgX = bitmap1.bmWidth;
 	int imgY = bitmap1.bmHeight;
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
-	bit.DeleteObject();
 
 	//Water 250
 	water250ml.Create(m_hWnd, CRect(112, 172, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_WATERQUANTITYSELECTDLGBTN_WATER250MLBUY);
@@ -73,7 +73,9 @@ LRESULT CWaterQuantitySelectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 
 	//
 	//이미지 ID 제거
-	backimage.clear();
+	for(int i = 0; i < (int)backbit.size(); i++)
+		backbit[i].DeleteObject();
+	backbit.clear();
 	return 0;
 }
 LRESULT CWaterQuantitySelectDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -147,24 +149,18 @@ void CWaterQuantitySelectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CW
 BOOL CWaterQuantitySelectDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	// create memory DC
-	if( backimage.size())
+	if(backbit[AniSelectNum])
 	{
-		CBitmapHandle bit;
-		_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);
-		if(bit)
-		{
-			CDC * pMemDC = new CDC;
-			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmap pOldBitmap;
-			pMemDC -> SetBkColor(RGB(255,0,0));
-			SIZE bmSize;
-			bit.GetSize(bmSize);
-			pOldBitmap = pMemDC -> SelectBitmap(bit);
-			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-			pMemDC -> SelectBitmap(pOldBitmap);
-			delete pMemDC;
-			bit.DeleteObject();
-		}
+		CDC * pMemDC = new CDC;
+		pMemDC -> CreateCompatibleDC(dc.m_hDC);
+		CBitmap pOldBitmap;
+		pMemDC -> SetBkColor(RGB(255,0,0));
+		SIZE bmSize;
+		backbit[AniSelectNum].GetSize(bmSize);
+		pOldBitmap = pMemDC -> SelectBitmap(backbit[AniSelectNum]);
+		dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+		pMemDC -> SelectBitmap(pOldBitmap);
+		delete pMemDC;
 	}
 	return TRUE;
 }
@@ -188,7 +184,7 @@ void CWaterQuantitySelectDlg::Show(int nCmdShow, int _startImage)
 	{
 		ShowWin = SW_SHOW;
 		ShowWindow(ShowWin);
-		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		if(AniSelectNum>=0 && _startImage < (int)backbit.size())
 		{
 			AniSelectNum=_startImage;
 		}
@@ -199,7 +195,7 @@ void CWaterQuantitySelectDlg::Show(int nCmdShow, int _startImage)
 	{
 		ShowWin = SW_HIDE;
 		ShowWindow(ShowWin);
-		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		if(AniSelectNum>=0 && _startImage < (int)backbit.size())
 		{
 			AniSelectNum=_startImage;
 		}
@@ -213,7 +209,7 @@ void CWaterQuantitySelectDlg::Show(int nCmdShow, int _startImage)
 //---------------------------------------------------------------
 void CWaterQuantitySelectDlg::ImageChange(int _ImageNum)
 {
-	if(_ImageNum>=0 && _ImageNum < (int)backimage.size())
+	if(_ImageNum>=0 && _ImageNum < (int)backbit.size())
 	{
 		AniSelectNum=_ImageNum;
 	}
@@ -225,9 +221,9 @@ void CWaterQuantitySelectDlg::ImageChange(int _ImageNum)
 //---------------------------------------------------------------
 void CWaterQuantitySelectDlg::DrawAnimation()
 {
-	if(backimage.size()>0)
+	if(backbit.size()>0)
 	{
-		++AniSelectNum%=backimage.size();
+		++AniSelectNum%=backbit.size();
 		InvalidateRect(NULL);
 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 		UpdateWindow();

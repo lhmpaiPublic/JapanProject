@@ -71,7 +71,7 @@ void CMainGdiDlg::Release()
 //|dlg 초기화 
 //|
 //---------------------------------------------------------------
-
+#include <WinInet.h>
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
 	//========================================
@@ -86,7 +86,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 // 	{
 // 		pTaskBar.ShowWindow(SW_HIDE);
 // 	}
-
 	//배경 이미지
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), backimage);
 	BITMAP bitmap;
