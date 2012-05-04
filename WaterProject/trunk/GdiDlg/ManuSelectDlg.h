@@ -9,7 +9,7 @@ class CManuSelectDlg : public CDialogImpl<CManuSelectDlg>,public IMainGdiDlg, pu
 {
 	int ShowWin;
 	//배경 이미지
-	vector<UINT> backimage;
+	vector<CBitmapHandle> backbit;
 	//ani image num
 	int AniSelectNum;
 	//static image num

@@ -46,17 +46,17 @@ LRESULT CManuSelectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
-	backimage.push_back(IDB_DLGBACK_BUTTONTOUCH_01);
-	backimage.push_back(IDB_DLGBACK_BUTTONTOUCH_02);
-
 	CBitmapHandle bit;
-	_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);
+	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), bit);
+	backbit.push_back(bit);
+	bit=NULL;
+	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_02,_T("PNG"), bit);
+	backbit.push_back(bit);
 	BITMAP bitmap1;
 	::GetObject(bit, sizeof(BITMAP), &bitmap1); 
 	int imgX = bitmap1.bmWidth;
 	int imgY = bitmap1.bmHeight;
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
-	bit.DeleteObject();
 
 	//charge
 	charge.Create(m_hWnd, CRect(39, 135, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MANUSELECTDLGBTN_POINTCHARGE);
@@ -105,7 +105,9 @@ LRESULT CManuSelectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 
 
 	//이미지 ID 제거
-	backimage.clear();
+	for(int i = 0; i < (int)backbit.size(); i++)
+		backbit[i].DeleteObject();
+	backbit.clear();
 	return 0;
 }
 LRESULT CManuSelectDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -193,24 +195,18 @@ void CManuSelectDlg::OnLButtonDown(UINT nFlags, CPoint point)
 BOOL CManuSelectDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	// create memory DC
-	if( backimage.size())
+	if(backbit[AniSelectNum])
 	{
-		CBitmapHandle bit;
-		_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);
-		if(bit)
-		{
-			CDC * pMemDC = new CDC;
-			pMemDC -> CreateCompatibleDC(dc.m_hDC);
-			CBitmap pOldBitmap;
-			pMemDC -> SetBkColor(RGB(255,0,0));
-			SIZE bmSize;
-			bit.GetSize(bmSize);
-			pOldBitmap = pMemDC -> SelectBitmap(bit);
-			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-			pMemDC -> SelectBitmap(pOldBitmap);
-			delete pMemDC;
-			bit.DeleteObject();
-		}
+		CDC * pMemDC = new CDC;
+		pMemDC -> CreateCompatibleDC(dc.m_hDC);
+		CBitmap pOldBitmap;
+		pMemDC -> SetBkColor(RGB(255,0,0));
+		SIZE bmSize;
+		backbit[AniSelectNum].GetSize(bmSize);
+		pOldBitmap = pMemDC -> SelectBitmap(backbit[AniSelectNum]);
+		dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+		pMemDC -> SelectBitmap(pOldBitmap);
+		delete pMemDC;
 	}
 	return TRUE;
 }
@@ -234,7 +230,7 @@ void CManuSelectDlg::Show(int nCmdShow, int _startImage)
 	{
 		ShowWin = SW_SHOW;
 		ShowWindow(ShowWin);
-		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		if(AniSelectNum>=0 && _startImage < (int)backbit.size())
 		{
 			AniSelectNum=_startImage;
 		}
@@ -247,7 +243,7 @@ void CManuSelectDlg::Show(int nCmdShow, int _startImage)
 	{
 		ShowWin = SW_HIDE;
 		ShowWindow(ShowWin);
-		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		if(AniSelectNum>=0 && _startImage < (int)backbit.size())
 		{
 			AniSelectNum=_startImage;
 		}
@@ -261,7 +257,7 @@ void CManuSelectDlg::Show(int nCmdShow, int _startImage)
 //---------------------------------------------------------------
 void CManuSelectDlg::ImageChange(int _ImageNum)
 {
-	if(_ImageNum>=0 && _ImageNum < (int)backimage.size())
+	if(_ImageNum>=0 && _ImageNum < (int)backbit.size())
 	{
 		AniSelectNum=_ImageNum;
 	}
@@ -273,9 +269,9 @@ void CManuSelectDlg::ImageChange(int _ImageNum)
 //---------------------------------------------------------------
 void CManuSelectDlg::DrawAnimation()
 {
-	if(backimage.size()>0)
+	if(backbit.size()>0)
 	{
-		++AniSelectNum%=backimage.size();
+		++AniSelectNum%=backbit.size();
 		InvalidateRect(NULL);
 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 		UpdateWindow();
