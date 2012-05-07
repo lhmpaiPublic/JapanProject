@@ -61,10 +61,21 @@ void CMainGdiDlg::Release()
 	{
 		pTaskBar.ShowWindow(SW_SHOW);
 	}
-// 	for (int dlg = 0; dlg < (int)dlgWater.size(); dlg++)
-// 	{
-// 		delete dlgWater[dlg];
-// 	}
+	if(dlgWater.IsEmpty()==FALSE)
+	{
+		POSITION pos = dlgWater.GetStartPosition();
+		while (pos)
+		{
+			MyDlgPair dlgpair = NULL;
+			dlgpair = dlgWater.GetNext(pos);
+			if(dlgpair->m_value)
+			{
+				dlgpair->m_value->DlgDestory();
+			}
+		}
+		//리스트에서 모두 삭제
+		dlgWater.RemoveAll();
+	}
 }
 //--------------------------------------------------------------
 //|
@@ -668,11 +679,6 @@ void CMainGdiDlg::MainThreadFunc()
 	}
 	//시스템 시간 저장
 	oletime = COleDateTime::GetCurrentTime();
-	//CString oleTimeDataString;
-	//oleTimeDataString.Format(_T("%02d Hour, %02d Minute, %02d Second"), oletime.GetHour(), oletime.GetMinute(), oletime.GetSecond());
-	//CDebugDlg::WriteDebug(oleTimeDataString.GetBuffer());
-	//if(watercmdcondition!=CWaterCmdFormat::watercmd_regularflushing && watercmdcondition!=CWaterCmdFormat::watercmd_autodrain200 && watercmdcondition!=CWaterCmdFormat::watercmd_autodrain240)
-	//{
 	if(watercmdcondition==CWaterCmdFormat::watercmd_normal)
 	{
 		//2  시 정시 drain
@@ -708,7 +714,6 @@ void CMainGdiDlg::MainThreadFunc()
 			watercmdcondition=CWaterCmdFormat::watercmd_regularflushing;
 		}
 	}
-	//}
 }
 DWORD WINAPI CMainGdiDlg::AtypEventMessageCall(LPVOID lpThreadParameter, byte* eventdata, int eventdatalen)
 {
@@ -1259,7 +1264,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 				else
 				{
 					sellloop--;
-					if(sellloop < -15)
+					if(sellloop < -10)
 					{
 						sellloop = 0;
 						dlgWater[ActiveDlg]->Show(SW_HIDE);
@@ -1334,7 +1339,7 @@ DWORD  CMainGdiDlg::WaterEventMessage(byte check)
 				else
 				{
 					sellflushingloop--;
-					if(sellflushingloop < -15)
+					if(sellflushingloop < -10)
 					{
 						//다음 단계 UI 
 						dlgWater[ActiveDlg]->Show(SW_HIDE);

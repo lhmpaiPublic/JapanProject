@@ -239,7 +239,7 @@
 				Name="VCCLCompilerTool"
 				ExecutionBucket="7"
 				PreprocessorDefinitions="_WIN32_WCE=$(CEVER);UNDER_CE=$(CEVER);WINCE;NDEBUG;$(ARCHFAM);$(_ARCHFAM_);_UNICODE"
-				ExceptionHandling="0"
+				ExceptionHandling="1"
 				RuntimeLibrary="0"
 				UsePrecompiledHeader="2"
 				WarningLevel="3"

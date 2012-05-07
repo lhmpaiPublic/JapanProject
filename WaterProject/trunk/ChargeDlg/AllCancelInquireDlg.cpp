@@ -52,8 +52,6 @@ LRESULT CAllCancelInquireDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 	nobut.initRgnSuperButton(IDB_ZBTN_NO, IDB_ZBTNMASK_04);
 
 	bDestoryFlag=FALSE;
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 
 	return TRUE;
 }
@@ -68,10 +66,6 @@ LRESULT CAllCancelInquireDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-	// 	if(AniThread.IsRunning())
-	// 	{
-	// 		AniThread.Release();
-	// 	}
 	bDestoryFlag=TRUE;
 
 	if(yesbut.IsWindow())
@@ -118,37 +112,6 @@ void CAllCancelInquireDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWind
 	EndDialog(0);
 	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CAllCancelInquireDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CAllCancelInquireDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CAllCancelInquireDlg *Dlg = (CAllCancelInquireDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|

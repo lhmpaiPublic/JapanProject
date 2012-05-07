@@ -40,9 +40,6 @@ LRESULT CContainerSetCardDetectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*
 	//돌아가기
 	prereturn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTAINERSETCARDDETECTDLGBTN_BACKGO);
 	prereturn.initRgnSuperButton(IDB_BTN_BACKGO, IDB_BTNMASK_04);
-
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	return TRUE;
 }
@@ -57,10 +54,6 @@ LRESULT CContainerSetCardDetectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, 
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(prereturn.IsWindow())
 		prereturn.DestroyWindow();
@@ -102,37 +95,6 @@ void CContainerSetCardDetectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID,
 {
 	GetParent().PostMessage(WM_BUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CContainerSetCardDetectDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CContainerSetCardDetectDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CContainerSetCardDetectDlg *Dlg = (CContainerSetCardDetectDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|
@@ -193,7 +155,15 @@ void CContainerSetCardDetectDlg::Show(int nCmdShow, int _startImage)
 		CardShare.detectflage=CWaterCmdFormat::carddetectflage_none;
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CContainerSetCardDetectDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

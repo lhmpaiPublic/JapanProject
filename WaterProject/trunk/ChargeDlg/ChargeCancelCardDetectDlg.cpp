@@ -40,9 +40,6 @@ LRESULT CChargeCancelCardDetectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*
 	//돌아가기
 	prereturn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CHARGECANCELCARDDETECT_BACKGO_02);
 	prereturn.initRgnSuperButton(IDB_ZBTN_BACKGO_02, IDB_ZBTNMASK_03);
-
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	return TRUE;
 }
@@ -57,10 +54,6 @@ LRESULT CChargeCancelCardDetectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, 
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(prereturn.IsWindow())
 		prereturn.DestroyWindow();
@@ -102,37 +95,6 @@ void CChargeCancelCardDetectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID,
 {
 	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CChargeCancelCardDetectDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CChargeCancelCardDetectDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CChargeCancelCardDetectDlg *Dlg = (CChargeCancelCardDetectDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|
@@ -193,7 +155,15 @@ void CChargeCancelCardDetectDlg::Show(int nCmdShow, int _startImage)
 		CardShare.detectflage=CWaterCmdFormat::carddetectflage_none;
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CChargeCancelCardDetectDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

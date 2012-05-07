@@ -18,9 +18,6 @@ class CChargeErrorPopDlg : public CDialogImpl<CChargeErrorPopDlg>, public CMessa
 	int AniSelectNum;
 	//Rgn
 	CRgnHandle m_hRgn;
-
-	//
-	//CThread AniThread;
 	//
 	HWND hWnd;
 	//창 죽는 타임밍 설정
@@ -54,12 +51,9 @@ public:
 	//======================================================//
 	//			
 	//======================================================//
-// Handler prototypes (uncomment arguments if needed):
-//	LRESULT MessageHandler(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
-//	LRESULT CommandHandler(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
-//	LRESULT NotifyHandler(int /*idCtrl*/, LPNMHDR /*pnmh*/, BOOL& /*bHandled*/)
 	//생성자
 	CChargeErrorPopDlg();
+	~CChargeErrorPopDlg();
 	//초기값 설정함수
 	void init(ChargeErrorImageListSet _listset, HWND hWnd);
 	//
@@ -103,18 +97,6 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl);
-	//--------------------------------------------------------------
-	//|
-	//|
-	//|
-	//---------------------------------------------------------------
-	//void AnimationFunc();
-	//--------------------------------------------------------------
-	//|
-	//|//thread 함수
-	//|
-	//---------------------------------------------------------------
-	//static DWORD WINAPI ThreadProcess(LPVOID lpArg);
 	//--------------------------------------------------------------
 	//|
 	//|

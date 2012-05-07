@@ -47,9 +47,6 @@ LRESULT CContainerSetDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 	fontinfo.lfWeight   = FW_BOLD;
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("MS UI Gothic"));
 	fontcolor=0;
-
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	return TRUE;
 }
@@ -64,10 +61,6 @@ LRESULT CContainerSetDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*l
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(givewaterbtn.IsWindow())
 		givewaterbtn.DestroyWindow();
@@ -109,37 +102,6 @@ void CContainerSetDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow w
 {
 	GetParent().PostMessage(WM_BUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CContainerSetDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CContainerSetDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CContainerSetDlg *Dlg = (CContainerSetDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|
@@ -198,7 +160,15 @@ void CContainerSetDlg::Show(int nCmdShow, int _startImage)
 		}
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CContainerSetDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

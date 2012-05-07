@@ -45,9 +45,6 @@ LRESULT CRollbackChargeidentityDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*
 	cancellation.Create(m_hWnd, CRect(421, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_ROLLBACKCHARGEIDENTITY_CANCELLATION);
 	cancellation.initRgnSuperButton(IDB_ZBTN_CANCELLATION, IDB_ZBTNMASK_02);
 
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
-
 	memset(&fontinfo, 0, sizeof(LOGFONT));
 	fontinfo.lfHeight   = 60;
 	fontinfo.lfWeight   = 30;
@@ -68,10 +65,6 @@ LRESULT CRollbackChargeidentityDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, 
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(paymount.IsWindow())
 		paymount.DestroyWindow();
@@ -115,37 +108,6 @@ void CRollbackChargeidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID,
 {
 	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CRollbackChargeidentityDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CRollbackChargeidentityDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CRollbackChargeidentityDlg *Dlg = (CRollbackChargeidentityDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|
@@ -204,7 +166,15 @@ void CRollbackChargeidentityDlg::Show(int nCmdShow, int _startImage)
 		}
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CRollbackChargeidentityDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

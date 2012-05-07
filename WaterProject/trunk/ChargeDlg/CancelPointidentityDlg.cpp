@@ -49,8 +49,6 @@ LRESULT CCancelPointidentityDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, 
 	chargecalcel.Create(m_hWnd, CRect(421, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CANCELPOINTIDENTITY_CHARGECANCEL);
 	chargecalcel.initRgnSuperButton(IDB_ZBTN_CHARGECANCEL, IDB_ZBTNMASK_02);
 
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	memset(&fontinfo, 0, sizeof(LOGFONT));
 	fontinfo.lfHeight   = 60;
@@ -72,10 +70,6 @@ LRESULT CCancelPointidentityDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(topbtn.IsWindow())
 		topbtn.DestroyWindow();
@@ -120,37 +114,6 @@ void CCancelPointidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CW
 {
 	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CCancelPointidentityDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CCancelPointidentityDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CCancelPointidentityDlg *Dlg = (CCancelPointidentityDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|
@@ -209,7 +172,15 @@ void CCancelPointidentityDlg::Show(int nCmdShow, int _startImage)
 		}
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CCancelPointidentityDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

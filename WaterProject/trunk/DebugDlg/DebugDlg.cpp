@@ -255,3 +255,17 @@ void CDebugDlg::DebugFileName()
 		SetFilePointer(hFile, 0,NULL, FILE_END);
 	}
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CDebugDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
+{
+	switch (nID)
+	{
+	case IDC_BUT_MESSAGECLEAR:
+		DebugMessage.ResetContent();
+		break;
+	}
+}

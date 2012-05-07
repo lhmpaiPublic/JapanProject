@@ -15,7 +15,7 @@ class CManuSelectDlg : public CDialogImpl<CManuSelectDlg>,public IMainGdiDlg, pu
 	//static image num
 	int StaticImageNum;
 	//Rgn
-	CRgnHandle m_hRgn;
+	//CRgnHandle m_hRgn;
 
 	//charge button
 	CSuperButton charge;
@@ -24,8 +24,6 @@ class CManuSelectDlg : public CDialogImpl<CManuSelectDlg>,public IMainGdiDlg, pu
 	CSuperButton purchase;
 
 	CSuperStatic waterstate;
-	//
-	//CThread AniThread;
 	//
 	BOOL bDestoryFlag;
 	//
@@ -57,10 +55,6 @@ public:
 	//======================================================//
 	//			
 	//======================================================//
-// Handler prototypes (uncomment arguments if needed):
-//	LRESULT MessageHandler(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
-//	LRESULT CommandHandler(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
-//	LRESULT NotifyHandler(int /*idCtrl*/, LPNMHDR /*pnmh*/, BOOL& /*bHandled*/)
 	//생성자
 	CManuSelectDlg();
 	//초기값 설정함수
@@ -107,15 +101,6 @@ public:
 	//|
 	//|
 	//---------------------------------------------------------------
-	//void AnimationFunc();
-	//
-	//thread 함수
-	//static DWORD WINAPI ThreadProcess(LPVOID lpArg);
-	//--------------------------------------------------------------
-	//|
-	//|
-	//|
-	//---------------------------------------------------------------
 	BOOL OnEraseBkgnd(CDCHandle dc);
 	//--------------------------------------------------------------
 	//|
@@ -135,7 +120,12 @@ public:
 	//|
 	//---------------------------------------------------------------
 	virtual void Show(int nCmdShow, int _startImage=0);
-
+	//--------------------------------------------------------------
+	//|
+	//|//Dlg destory
+	//|
+	//---------------------------------------------------------------
+	virtual void DlgDestory();
 	//--------------------------------------------------------------
 	//|
 	//|//이미지 선택

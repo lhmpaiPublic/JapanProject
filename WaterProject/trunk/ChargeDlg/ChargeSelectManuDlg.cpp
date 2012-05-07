@@ -46,9 +46,6 @@ LRESULT CChargeSelectManuDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 	//구입
 	charge.Create(m_hWnd, CRect(419, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CHARGESELECTMANU_CARDCHARGE);
 	charge.initRgnSuperButton(IDB_ZBTN_CARDCHARGE,IDB_ZBTNMASK_02);
-
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	return TRUE;
 }
@@ -63,10 +60,6 @@ LRESULT CChargeSelectManuDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(pointcheck.IsWindow())
 		pointcheck.DestroyWindow();
@@ -120,37 +113,6 @@ void CChargeSelectManuDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWind
 void CChargeSelectManuDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CChargeSelectManuDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CChargeSelectManuDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CChargeSelectManuDlg *Dlg = (CChargeSelectManuDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|
@@ -226,7 +188,15 @@ void CChargeSelectManuDlg::Show(int nCmdShow, int _startImage)
 		}
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CChargeSelectManuDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

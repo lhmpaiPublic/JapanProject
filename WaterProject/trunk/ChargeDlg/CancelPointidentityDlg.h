@@ -13,7 +13,7 @@ class CCancelPointidentityDlg : public CDialogImpl<CCancelPointidentityDlg>,publ
 	//ani image num
 	int AniSelectNum;
 	//Rgn
-	CRgnHandle m_hRgn;
+	//CRgnHandle m_hRgn;
 
 	//top
 	CSuperButton topbtn;
@@ -21,8 +21,6 @@ class CCancelPointidentityDlg : public CDialogImpl<CCancelPointidentityDlg>,publ
 	CSuperButton prereturn;
 	//top
 	CSuperButton chargecalcel;
-	//
-	//CThread AniThread;
 	//
 	BOOL bDestoryFlag;
 	//
@@ -54,10 +52,6 @@ public:
 	//======================================================//
 	//			
 	//======================================================//
-// Handler prototypes (uncomment arguments if needed):
-//	LRESULT MessageHandler(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
-//	LRESULT CommandHandler(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
-//	LRESULT NotifyHandler(int /*idCtrl*/, LPNMHDR /*pnmh*/, BOOL& /*bHandled*/)
 	//생성자
 	CCancelPointidentityDlg();
 	//초기값 설정함수
@@ -102,18 +96,6 @@ public:
 	//|
 	//|
 	//---------------------------------------------------------------
-	//void AnimationFunc();
-	//--------------------------------------------------------------
-	//|
-	//|//thread 함수
-	//|
-	//---------------------------------------------------------------
-	//static DWORD WINAPI ThreadProcess(LPVOID lpArg);
-	//--------------------------------------------------------------
-	//|
-	//|
-	//|
-	//---------------------------------------------------------------
 	BOOL OnEraseBkgnd(CDCHandle dc);
 
 	//--------------------------------------------------------------
@@ -122,6 +104,12 @@ public:
 	//|
 	//---------------------------------------------------------------
 	virtual void Show(int nCmdShow, int _startImage=0);
+	//--------------------------------------------------------------
+	//|
+	//|//Dlg destory
+	//|
+	//---------------------------------------------------------------
+	virtual void DlgDestory();
 	
 	//--------------------------------------------------------------
 	//|

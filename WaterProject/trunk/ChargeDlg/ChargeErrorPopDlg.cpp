@@ -12,7 +12,14 @@ listsetvalue(blackcard),
 hWnd(NULL),
 bTimeCheck(FALSE)
 {
-
+	backimage.push_back(ChargeErrorImageList(IDB_ZPOP_BLACKCARD, IDB_ZDLGMASK_01));
+	backimage.push_back(ChargeErrorImageList(IDB_ZPOP_CARDEXPIRATION, IDB_ZDLGMASK_01));
+	backimage.push_back(ChargeErrorImageList(IDB_ZPOP_CARDPROBLEMCALLCENTER, IDB_ZDLGMASK_01));
+	backimage.push_back(ChargeErrorImageList(IDB_ZPOP_OVERCHARGEPOINT, IDB_ZDLGMASK_01));
+}
+CChargeErrorPopDlg::~CChargeErrorPopDlg()
+{
+	backimage.clear();
 }
 void CChargeErrorPopDlg::init(ChargeErrorImageListSet _listset, HWND hWnd)
 {
@@ -63,11 +70,6 @@ LRESULT CChargeErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARA
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
-	backimage.push_back(ChargeErrorImageList(IDB_ZPOP_BLACKCARD, IDB_ZDLGMASK_01));
-	backimage.push_back(ChargeErrorImageList(IDB_ZPOP_CARDEXPIRATION, IDB_ZDLGMASK_01));
-	backimage.push_back(ChargeErrorImageList(IDB_ZPOP_CARDPROBLEMCALLCENTER, IDB_ZDLGMASK_01));
-	backimage.push_back(ChargeErrorImageList(IDB_ZPOP_OVERCHARGEPOINT, IDB_ZDLGMASK_01));
-
 	//윈도우 RGN
 	_GARgn::ImageLoadRgn(GetModuleHandle(NULL),backimage[listsetvalue].rgnimgid ,_T("PNG"),m_hRgn);
 	SetWindowRgn(m_hRgn, false);
@@ -83,8 +85,6 @@ LRESULT CChargeErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARA
 	bit.DeleteObject();
 
 	bDestoryFlag=FALSE;
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	return TRUE;
 }
@@ -99,13 +99,8 @@ LRESULT CChargeErrorPopDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 
-	backimage.clear();
 	if(m_hRgn)
 		m_hRgn.DeleteObject();
 
@@ -143,37 +138,6 @@ void CChargeErrorPopDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 {
 	GetParent().PostMessage(WM_BUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CChargeErrorPopDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CChargeErrorPopDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CChargeErrorPopDlg *Dlg = (CChargeErrorPopDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|

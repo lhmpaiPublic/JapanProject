@@ -44,9 +44,6 @@ LRESULT CWaterQuantitySelectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, 
 	//Water 500
 	water500ml.Create(m_hWnd, CRect(513, 172, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_WATERQUANTITYSELECTDLGBTN_WATER500MLBUY);
 	water500ml.initRgnSuperButton(IDB_BTN_WATER500MLBUY,IDB_BTNMASK_06);
-
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	
 	return TRUE;
 }
@@ -61,10 +58,6 @@ LRESULT CWaterQuantitySelectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(water250ml.IsWindow())
 		water250ml.DestroyWindow();
@@ -108,37 +101,6 @@ void CWaterQuantitySelectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CW
 {
 	GetParent().PostMessage(WM_BUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CWaterQuantitySelectDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CWaterQuantitySelectDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CWaterQuantitySelectDlg *Dlg = (CWaterQuantitySelectDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|
@@ -205,7 +167,15 @@ void CWaterQuantitySelectDlg::Show(int nCmdShow, int _startImage)
 		}
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CWaterQuantitySelectDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

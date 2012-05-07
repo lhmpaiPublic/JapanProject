@@ -12,7 +12,18 @@ listsetvalue(agianandinquiry),
 hWnd(NULL),
 bTimeCheck(FALSE)
 {
-
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_AGAINANDINQUIRY, IDB_DLGMASK_02));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_CARDNOTUSING, IDB_DLGMASK_02));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_CARDPOINTSHORTAGE, IDB_DLGMASK_02));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_EXPIRATIONCARD, IDB_DLGMASK_02));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_MAINTENANCING, IDB_DLGMASK_03));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_NOTUSING, IDB_DLGMASK_03));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_NOUSING, IDB_DLGMASK_03));
+	backimage.push_back(ErrorImageList(IDB_DLGPOP_WATERCOLDING, IDB_DLGMASK_03));
+}
+CErrorPopDlg::~CErrorPopDlg()
+{
+	backimage.clear();
 }
 void CErrorPopDlg::init(ErrorImageListSet _listset, HWND hWnd)
 {
@@ -63,15 +74,6 @@ LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
-	backimage.push_back(ErrorImageList(IDB_DLGPOP_AGAINANDINQUIRY, IDB_DLGMASK_02));
-	backimage.push_back(ErrorImageList(IDB_DLGPOP_CARDNOTUSING, IDB_DLGMASK_02));
-	backimage.push_back(ErrorImageList(IDB_DLGPOP_CARDPOINTSHORTAGE, IDB_DLGMASK_02));
-	backimage.push_back(ErrorImageList(IDB_DLGPOP_EXPIRATIONCARD, IDB_DLGMASK_02));
-	backimage.push_back(ErrorImageList(IDB_DLGPOP_MAINTENANCING, IDB_DLGMASK_03));
-	backimage.push_back(ErrorImageList(IDB_DLGPOP_NOTUSING, IDB_DLGMASK_03));
-	backimage.push_back(ErrorImageList(IDB_DLGPOP_NOUSING, IDB_DLGMASK_03));
-	backimage.push_back(ErrorImageList(IDB_DLGPOP_WATERCOLDING, IDB_DLGMASK_03));
-
 	//윈도우 RGN
 	_GARgn::ImageLoadRgn(GetModuleHandle(NULL),backimage[listsetvalue].rgnimgid ,_T("PNG"),m_hRgn);
 	SetWindowRgn(m_hRgn, false);
@@ -87,8 +89,6 @@ LRESULT CErrorPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 	bit.DeleteObject();
 
 	bDestoryFlag=FALSE;
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
 	//
 	SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE);	
 	return TRUE;
@@ -104,13 +104,8 @@ LRESULT CErrorPopDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 
-	backimage.clear();
 	if(m_hRgn)
 		m_hRgn.DeleteObject();
 
@@ -148,37 +143,6 @@ void CErrorPopDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCt
 {
 	GetParent().PostMessage(WM_BUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CErrorPopDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CErrorPopDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CErrorPopDlg *Dlg = (CErrorPopDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|

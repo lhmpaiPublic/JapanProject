@@ -41,9 +41,6 @@ LRESULT CChargeCancelCompleteDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/,
 	cancelcomplete.Create(m_hWnd, CRect(39, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_CHARGECANCELCOMPLETE_CANCELCOMPLETE);
 	cancelcomplete.initRgnSuperButton(IDB_ZBTN_CANCELCOMPLETE, IDB_ZBTNMASK_02);
 
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
-
 	memset(&fontinfo, 0, sizeof(LOGFONT));
 	fontinfo.lfHeight   = 60;
 	fontinfo.lfWeight   = 30;
@@ -64,10 +61,6 @@ LRESULT CChargeCancelCompleteDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LP
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(cancelcomplete.IsWindow())
 		cancelcomplete.DestroyWindow();
@@ -109,37 +102,6 @@ void CChargeCancelCompleteDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, C
 {
 	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
 }
-//--------------------------------------------------------------
-//|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CChargeCancelCompleteDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CChargeCancelCompleteDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CChargeCancelCompleteDlg *Dlg = (CChargeCancelCompleteDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
 //--------------------------------------------------------------
 //|
 //|
@@ -198,7 +160,15 @@ void CChargeCancelCompleteDlg::Show(int nCmdShow, int _startImage)
 		}
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CChargeCancelCompleteDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

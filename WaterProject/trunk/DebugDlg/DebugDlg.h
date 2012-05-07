@@ -34,6 +34,7 @@ public:
 	BEGIN_MSG_MAP(CDebugDlg)
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
+		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		COMMAND_ID_HANDLER(IDOK, OnCloseCmd)
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
@@ -107,4 +108,10 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void DebugFileName();
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	void OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl);
 };

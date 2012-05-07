@@ -23,6 +23,8 @@ interface IMainGdiDlg
 	virtual void DrawAnimation()=0;
 	//생성 타임 가져오기
 	virtual DWORD GetCreateTime()=0;
+	//destory window
+	virtual void DlgDestory()=0;
 };
 
 #endif //__DLGINTERFACE_74F736E25AB94b5dA789E4730F58F2A1_H__

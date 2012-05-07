@@ -24,8 +24,6 @@ class CAllCancelInquireDlg : public CDialogImpl<CAllCancelInquireDlg>, public CM
 	CSuperButton nobut;
 
 	//
-	//CThread AniThread;
-	//
 	HWND hWnd;
 public:
 	//
@@ -47,10 +45,6 @@ public:
 	//======================================================//
 	//			
 	//======================================================//
-	// Handler prototypes (uncomment arguments if needed):
-	//	LRESULT MessageHandler(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
-	//	LRESULT CommandHandler(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
-	//	LRESULT NotifyHandler(int /*idCtrl*/, LPNMHDR /*pnmh*/, BOOL& /*bHandled*/)
 	//생성자
 	CAllCancelInquireDlg();
 	//초기값 설정함수
@@ -92,18 +86,6 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl);
-	//--------------------------------------------------------------
-	//|
-	//|
-	//|
-	//---------------------------------------------------------------
-	//void AnimationFunc();
-	//--------------------------------------------------------------
-	//|
-	//|//thread 함수
-	//|
-	//---------------------------------------------------------------
-	//static DWORD WINAPI ThreadProcess(LPVOID lpArg);
 	//--------------------------------------------------------------
 	//|
 	//|

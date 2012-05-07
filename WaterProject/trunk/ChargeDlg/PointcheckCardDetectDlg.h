@@ -13,12 +13,10 @@ class CPointcheckCardDetectDlg : public CDialogImpl<CPointcheckCardDetectDlg>,pu
 	//ani image num
 	int AniSelectNum;
 	//Rgn
-	CRgnHandle m_hRgn;
+	//CRgnHandle m_hRgn;
 
 	//close
 	CSuperButton prereturn;
-	//
-	//CThread AniThread;
 	//
 	BOOL bDestoryFlag;
 	//
@@ -114,7 +112,12 @@ public:
 	//|
 	//---------------------------------------------------------------
 	virtual void Show(int nCmdShow, int _startImage=0);
-	
+	//--------------------------------------------------------------
+	//|
+	//|//Dlg destory
+	//|
+	//---------------------------------------------------------------
+	virtual void DlgDestory();
 	//--------------------------------------------------------------
 	//|
 	//|//이미지 선택

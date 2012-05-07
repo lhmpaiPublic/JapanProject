@@ -93,9 +93,6 @@ LRESULT CUserIdidentityDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARA
 	number_9.Create(m_hWnd, CRect(676, 192, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_USERIDIDENTITY_9);
 	number_9.initRgnSuperButton(IDB_ZBTN_NUMBER_9, IDB_ZBTNMASK_01);
 
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
-
 	memset(&fontinfo, 0, sizeof(LOGFONT));
 	fontinfo.lfHeight   = 80;
 	fontinfo.lfWeight   = 40;
@@ -116,10 +113,6 @@ LRESULT CUserIdidentityDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(prereturn.IsWindow())
 		prereturn.DestroyWindow();
@@ -228,37 +221,6 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 }
 //--------------------------------------------------------------
 //|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CUserIdidentityDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CUserIdidentityDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CUserIdidentityDlg *Dlg = (CUserIdidentityDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
-//--------------------------------------------------------------
-//|
 //|
 //|
 //---------------------------------------------------------------
@@ -318,7 +280,15 @@ void CUserIdidentityDlg::Show(int nCmdShow, int _startImage)
 		}
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CUserIdidentityDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택

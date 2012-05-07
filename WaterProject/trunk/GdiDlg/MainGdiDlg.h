@@ -80,7 +80,7 @@ class CMainGdiDlg
 	//배경 이미지
 	CBitmapHandle backimage;
 	//Rgn
-	CRgnHandle m_hRgn;
+	//CRgnHandle m_hRgn;
 
 	typedef vector<IImage*> MODEIMAGE;
 	typedef vector<CString> vecApudString;

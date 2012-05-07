@@ -93,9 +93,6 @@ LRESULT CPointPurchaseidentityDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/
 	number_9.Create(m_hWnd, CRect(676, 192, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTPURCHASEIDENTITY_9);
 	number_9.initRgnSuperButton(IDB_ZBTN_NUMBER_9, IDB_ZBTNMASK_01);
 
-	//스래드 생성
-	//AniThread.Create(ThreadProcess, (LPVOID)this);
-
 	memset(&fontinfo, 0, sizeof(LOGFONT));
 	fontinfo.lfHeight   = 50;
 	fontinfo.lfWeight   = 20;
@@ -116,10 +113,6 @@ LRESULT CPointPurchaseidentityDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, L
 	CMessageLoop* pLoop = _Module.GetMessageLoop();
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
-// 	if(AniThread.IsRunning())
-// 	{
-// 		AniThread.Release();
-// 	}
 	bDestoryFlag=TRUE;
 	if(prereturn.IsWindow())
 		prereturn.DestroyWindow();
@@ -239,37 +232,6 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 }
 //--------------------------------------------------------------
 //|
-//|버튼 애니메이션
-//|
-//---------------------------------------------------------------
-// void CPointPurchaseidentityDlg::AnimationFunc()
-// {
-// 	if(backimage.size()>0)
-// 	{
-// 		++AniSelectNum%=backimage.size();
-// 		InvalidateRect(NULL);
-// 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-// 		UpdateWindow();
-// 	}
-// }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-// DWORD WINAPI CPointPurchaseidentityDlg::ThreadProcess(LPVOID lpArg)
-// {
-// 	CPointPurchaseidentityDlg *Dlg = (CPointPurchaseidentityDlg *)lpArg;
-// 	while (Dlg->AniThread.IsRunning()  && Dlg->AniThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
-// 	{
-// 		Dlg->AnimationFunc();
-// 	}
-// 	Dlg->AniThread.SetCloseEvent();
-// 	return 0;
-// }
-//--------------------------------------------------------------
-//|
 //|
 //|
 //---------------------------------------------------------------
@@ -332,7 +294,15 @@ void CPointPurchaseidentityDlg::Show(int nCmdShow, int _startImage)
 		}
 	}
 }
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CPointPurchaseidentityDlg::DlgDestory()
+{
 
+}
 //--------------------------------------------------------------
 //|
 //|//이미지 선택
