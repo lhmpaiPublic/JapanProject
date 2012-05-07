@@ -74,9 +74,9 @@ class CWaterCmd
 	//실제 파서할 데이터 추출 함수
 	int GetNfcLoddingData(byte* data, int& datalen);
 	//이벤트 루프
-	BOOL NfcLoop();
+	BOOL WaterCmdLoop();
 	//이벤트 루프
-	BOOL NfcEventLoop();
+	BOOL WaterCmdEventLoop();
 	//Serial Polling Loop
 	CWaterCmdFormat::WaterErrorCode NfcResponseLoop(byte& func, byte* data, int readlen);
 

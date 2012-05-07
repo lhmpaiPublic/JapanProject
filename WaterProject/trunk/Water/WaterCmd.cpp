@@ -229,7 +229,7 @@ int CWaterCmd::GetNfcLoddingData(byte* data, int& datalen)
 //|
 //|
 //---------------------------------------------------------------
-BOOL CWaterCmd::NfcLoop()
+BOOL CWaterCmd::WaterCmdLoop()
 {
 // 	if(NfcReceivelen==0)
 // 	{
@@ -295,7 +295,7 @@ CWaterCmdFormat::WaterErrorCode CWaterCmd::NfcResponseLoop(byte& func, byte* dat
 //|
 //|
 //---------------------------------------------------------------
-BOOL CWaterCmd::NfcEventLoop()
+BOOL CWaterCmd::WaterCmdEventLoop()
 {
 	byte CommandData[MAX_COMMANDDATA];
 	int  CommandDatalen=MAX_COMMANDDATA;
@@ -362,7 +362,7 @@ DWORD WINAPI CWaterCmd::ThreadProcess(LPVOID lpArg)
 	CWaterCmd *aqdevice = (CWaterCmd *)lpArg;
 	while (aqdevice->NfcThread.IsRunning() && aqdevice->NfcThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
 	{
-		aqdevice->NfcLoop();
+		aqdevice->WaterCmdLoop();
 	}
 	aqdevice->NfcThread.SetCloseEvent();
 	return 0;
@@ -377,7 +377,7 @@ DWORD WINAPI CWaterCmd::EventThreadProcess(LPVOID lpArg)
 	CWaterCmd *aqdevice = (CWaterCmd *)lpArg;
 	while (aqdevice->CmdEventThread.IsRunning() && aqdevice->CmdEventThread.WaitForThread(EVENTTHREAD_LOOPTIME)==FALSE)
 	{
-		aqdevice->NfcEventLoop();
+		aqdevice->WaterCmdEventLoop();
 	}
 	aqdevice->CmdEventThread.SetCloseEvent();
 	return 0;

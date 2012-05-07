@@ -398,6 +398,8 @@ BOOL GARgn::ImageLoadRgn(HMODULE hModule,UINT ResourceName, LPCTSTR ResourceType
 			pImage->Release();
 			pImgFactory->Release();
 		}
+		UnlockResource(hResData);
+		FreeResource(hResData);
 		//CoUninitialize();
 	}
 	return bResult;

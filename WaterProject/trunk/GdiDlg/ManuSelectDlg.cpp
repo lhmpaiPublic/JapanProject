@@ -274,8 +274,8 @@ void CManuSelectDlg::DrawAnimation()
 		++AniSelectNum%=backbit.size();
 		InvalidateRect(NULL);
 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-		UpdateWindow();
-	}
+		//UpdateWindow();
+ 	}
 }
 //--------------------------------------------------------------
 //|

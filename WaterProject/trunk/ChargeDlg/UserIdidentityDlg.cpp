@@ -203,7 +203,7 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 				userid[useridlen++]=nID-IDC_ZBTN_USERIDIDENTITY_0;
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			UpdateWindow();
+			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 
 		}break;
@@ -212,7 +212,7 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 			useridlen=0;
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			UpdateWindow();
+			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 		}break;
 	case IDC_ZBTN_USERIDIDENTITY_DECIDE:

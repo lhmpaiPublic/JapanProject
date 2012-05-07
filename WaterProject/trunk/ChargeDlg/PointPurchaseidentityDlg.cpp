@@ -205,7 +205,7 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 				chargemoney[chargelen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
 				InvalidateRect(NULL);
 				//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-				UpdateWindow();
+				//UpdateWindow();
 			}
 			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 		}break;
@@ -217,7 +217,7 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 			cardcharge.EnableWindow(FALSE);
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			UpdateWindow();
+			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
@@ -228,7 +228,7 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 			cardcharge.EnableWindow(TRUE);
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			UpdateWindow();
+			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
 		}break;
 	default:

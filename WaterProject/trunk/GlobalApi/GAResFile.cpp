@@ -82,7 +82,13 @@ BOOL GAResFile::ImageLoad(HMODULE hModule,UINT ResourceName, LPCTSTR ResourceTyp
 			pImage->Release();
 			pImgFactory->Release();
 		}
+		UnlockResource(hResData);
+		FreeResource(hResData);
 		//CoUninitialize();
 	}
 	return bResult;
 }
+// pImgFactory->CreateImageFromFile(data, 
+// 								   (UINT)dwImageSize, 
+// 								   BufferDisposalFlagNone, 
+// 								   &pImage);

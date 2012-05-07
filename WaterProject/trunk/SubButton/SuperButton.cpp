@@ -498,6 +498,8 @@ BOOL CSuperButton::MakeResource(HMODULE hMod, UINT resId, LPCWSTR type)
 			pImage->Release();
 			pImgFactory->Release();
 		}
+		UnlockResource(hResData);
+		FreeResource(hResData);
 		//CoUninitialize();
 	}
 	return b;

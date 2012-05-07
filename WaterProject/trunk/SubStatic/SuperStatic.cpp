@@ -351,7 +351,7 @@ void CSuperStatic::DrawImageChange(int _mgnum)
 		mgnum=_mgnum;
 		InvalidateRect(NULL);
 		//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-		UpdateWindow();
+		//UpdateWindow();
 	}
 }
 //--------------------------------------------------------------
@@ -488,6 +488,8 @@ BOOL CSuperStatic::MakeResource(HMODULE hMod, UINT resId, LPCWSTR type, UINT img
 			pImage->Release();
 			pImgFactory->Release();
 		}
+		UnlockResource(hResData);
+		FreeResource(hResData);
 		//CoUninitialize();
 	}
 	return b;
