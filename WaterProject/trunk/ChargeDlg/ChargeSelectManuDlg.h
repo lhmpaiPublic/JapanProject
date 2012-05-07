@@ -9,7 +9,7 @@ class CChargeSelectManuDlg : public CDialogImpl<CChargeSelectManuDlg>,public IMa
 {
 	int ShowWin;
 	//배경 이미지
-	vector<CBitmapHandle> backbit;
+	vector<UINT> backimage;
 	//ani image num
 	int AniSelectNum;
 	//Rgn
