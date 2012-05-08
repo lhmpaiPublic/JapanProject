@@ -247,7 +247,7 @@ BOOL CPointPurchaseidentityDlg::OnEraseBkgnd(CDCHandle dc)
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
 			CBitmap pOldBitmap;
-			pMemDC -> SetBkColor(RGB(255,0,0));
+			//pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);
 			pOldBitmap = pMemDC -> SelectBitmap(bit);
@@ -280,7 +280,7 @@ void CPointPurchaseidentityDlg::Show(int nCmdShow, int _startImage)
 		chargelen=0;
 		ChargeShare.PurchasePoint=_T("0");
 		//창 생성 타임
-		dwDlgActiveTime=GetTickCount();
+		//dwDlgActiveTime=GetTickCount();
 		//
 		cardcharge.EnableWindow(FALSE);
 	}

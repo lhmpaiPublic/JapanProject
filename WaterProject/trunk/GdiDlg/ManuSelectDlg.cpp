@@ -163,7 +163,7 @@ BOOL CManuSelectDlg::OnEraseBkgnd(CDCHandle dc)
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
 			CBitmap pOldBitmap;
-			pMemDC -> SetBkColor(RGB(255,0,0));
+			//pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);
 			pOldBitmap = pMemDC -> SelectBitmap(bit);
@@ -202,7 +202,7 @@ void CManuSelectDlg::Show(int nCmdShow, int _startImage)
 		//카드 detect 시 flow가 충전이나 판매나 아니면 아무것도 아니냐 판단
 		CardShare.flowflage = CWaterCmdFormat::flowflage_water;
 		//창 생성 타임
-		dwDlgActiveTime=GetTickCount();
+		//dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{

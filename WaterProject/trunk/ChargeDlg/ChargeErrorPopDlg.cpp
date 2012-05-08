@@ -155,7 +155,7 @@ BOOL CChargeErrorPopDlg::OnEraseBkgnd(CDCHandle dc)
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
 			CBitmap pOldBitmap;
-			pMemDC -> SetBkColor(RGB(255,0,0));
+			//pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);
 			pOldBitmap = pMemDC -> SelectBitmap(bit);

@@ -35,7 +35,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	UIAddChildWindowContainer(m_hWnd);
 	//메인 초기화 함수
 	maingdi.initDlg(m_hWnd);
-	CDebugDlg::WriteDebug(_T("S"));
+	//CDebugDlg::WriteDebug(_T("S"));
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -114,6 +114,17 @@ LRESULT CMainDlg::OnButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam
 LRESULT CMainDlg::OnChargeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	if(maingdi.ChargeButtonClickedMessage(uMsg,wParam)==FALSE)
+		SetMsgHandled(FALSE);
+	return S_OK;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnDlgActiveMsgEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(maingdi.DlgActiveMessage(uMsg,wParam)==FALSE)
 		SetMsgHandled(FALSE);
 	return S_OK;
 }

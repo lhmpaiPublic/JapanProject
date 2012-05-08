@@ -130,7 +130,7 @@ BOOL CChargeSelectManuDlg::OnEraseBkgnd(CDCHandle dc)
 			CDC * pMemDC = new CDC;
 			pMemDC -> CreateCompatibleDC(dc.m_hDC);
 			CBitmap pOldBitmap;
-			pMemDC -> SetBkColor(RGB(255,0,0));
+			//pMemDC -> SetBkColor(RGB(255,0,0));
 			SIZE bmSize;
 			bit.GetSize(bmSize);
 			pOldBitmap = pMemDC -> SelectBitmap(bit);
@@ -176,7 +176,7 @@ void CChargeSelectManuDlg::Show(int nCmdShow, int _startImage)
 		ChargeShare.PurchasePoint=_T("0");
 		ChargeShare.TotalPoint=_T("0");
 		//창 생성 타임
-		dwDlgActiveTime=GetTickCount();
+		//dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{

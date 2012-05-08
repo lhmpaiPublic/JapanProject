@@ -160,7 +160,7 @@ public:
 	//======================================================//
 	//			변수
 	//======================================================//
-	IImagingFactory* pImgFactory;
+	//IImagingFactory* pImgFactory;
 
 	//======================================================//
 	//			인터페이스 선언 재 정의 함수
@@ -181,6 +181,8 @@ public:
 	virtual BOOL WaterErrorPopMessage(UINT uNotifyCode, WPARAM wParam);
 	//
 	virtual BOOL ChargeErrorPopMessage(UINT uNotifyCode, WPARAM wParam);
+	//
+	virtual BOOL DlgActiveMessage(UINT uNotifyCode, WPARAM wParam);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

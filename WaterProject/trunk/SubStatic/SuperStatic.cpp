@@ -185,19 +185,19 @@ void CSuperStatic::DrawStatic(CDC * pDC, UINT state)
 	if(butimage.size()<=0)
 		return;
 	// create memory DC
-	pDC->SetBkColor(RGB(255,0,0));
+	//pDC->SetBkColor(RGB(255,0,0));
 	CDC * pMemDC = new CDC;
 	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
 	CBitmap pOldBitmap;
 
-	CBrush brush;
-	brush.CreateSolidBrush (RGB(0xff,0x00,0x00));
+	//CBrush brush;
+	//brush.CreateSolidBrush (RGB(0xff,0x00,0x00));
 
-	CRgn hRgn=NULL;
+	//CRgn hRgn=NULL;
 	if(m_hRgn)
 	{
-		hRgn = CreateRectRgn(0, 0, 0, 0);
-		GetWindowRgn(hRgn);
+		//hRgn = CreateRectRgn(0, 0, 0, 0);
+		//GetWindowRgn(hRgn);
 		::SelectClipRgn(pMemDC->m_hDC, m_hRgn);
 	}
 
@@ -205,10 +205,10 @@ void CSuperStatic::DrawStatic(CDC * pDC, UINT state)
 	butimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-	if(hRgn)
+	if(m_hRgn)
 	{
 		pDC->SelectClipRgn(NULL);
-		DeleteObject(hRgn);
+		//DeleteObject(hRgn);
 	}
 	pMemDC -> SelectBitmap(pOldBitmap);
 	delete pMemDC;
