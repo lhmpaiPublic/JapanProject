@@ -320,15 +320,15 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		}break;
 	case IDC_CONTAINERSETDLGBTN_GETWATERBUTTON:
 		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgwaterout;
+			dlgWater[dlgwaterout]->Show(SW_SHOW);
+			watercmdcondition=CardShare.waterquantityselect;
 			//sell command
 			//CDebugDlg::WriteDebug(_T("water sell command start"));
 			if(WaterCtrl.CommandSend(CardShare.waterquantityselect)!=CardShare.waterquantityselect)
 			{
 			}
-			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgwaterout;
-			dlgWater[dlgwaterout]->Show(SW_SHOW);
-			watercmdcondition=CardShare.waterquantityselect;
 		}break;
 	case IDC_MANUSELECTDLGBTN_POINTFINDTHIS:
 		{
@@ -1041,6 +1041,11 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 // 					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
 // 					//CDebugDlg::WriteDebug(str.GetBuffer(0));
 
+					//다음단계의 창으로
+					// 					dlgWater[ActiveDlg]->Show(SW_HIDE);
+					// 					ActiveDlg = dlgwaterflushing;
+					// 					dlgWater[dlgwaterflushing]->Show(SW_SHOW);
+					SendMessage(hWnd, WM_DLGACTIVEMSG, dlgwaterflushing, NULL);
 					//flushing command
 					//CDebugDlg::WriteDebug(_T("water flushing command start"));
 					if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellflushing)!=CWaterCmdFormat::watercmd_sellflushing)
@@ -1049,11 +1054,6 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
 					//물선택 창
 					CardShare.waterquantityselect=CWaterCmdFormat::watercmd_sell250mlon;
-					//다음단계의 창으로
-// 					dlgWater[ActiveDlg]->Show(SW_HIDE);
-// 					ActiveDlg = dlgwaterflushing;
-// 					dlgWater[dlgwaterflushing]->Show(SW_SHOW);
-					SendMessage(hWnd, WM_DLGACTIVEMSG, dlgwaterflushing, NULL);
 				} 
 				else
 				{
@@ -1133,6 +1133,12 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 // 					str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_date, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_date], MAXLEN_CARDBLOCK));
 // 					//CDebugDlg::WriteDebug(str.GetBuffer(0));
 
+					//다음 단계 UI 
+					// 					dlgWater[ActiveDlg]->Show(SW_HIDE);
+					// 					ActiveDlg = dlgwaterflushing;
+					// 					dlgWater[dlgwaterflushing]->Show(SW_SHOW);
+					SendMessage(hWnd, WM_DLGACTIVEMSG, dlgwaterflushing, NULL);
+
 					//flushing command
 					//CDebugDlg::WriteDebug(_T("water flushing command start"));
 					if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellflushing)!=CWaterCmdFormat::watercmd_sellflushing)
@@ -1141,11 +1147,6 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
 					//물선택 창
 					CardShare.waterquantityselect=CWaterCmdFormat::watercmd_sell500mlon;
-					//다음 단계 UI 
-// 					dlgWater[ActiveDlg]->Show(SW_HIDE);
-// 					ActiveDlg = dlgwaterflushing;
-// 					dlgWater[dlgwaterflushing]->Show(SW_SHOW);
-					SendMessage(hWnd, WM_DLGACTIVEMSG, dlgwaterflushing, NULL);
 				}
 				else
 				{
