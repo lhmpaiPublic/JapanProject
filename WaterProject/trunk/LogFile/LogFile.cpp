@@ -85,8 +85,36 @@ BOOL CLogFile::FileWrite(const byte *szData, int szDatalen)
 //|
 //|
 //---------------------------------------------------------------
-BOOL CLogFile::GetLogSampleFile(byte *szData, int& szDatalen)
+#define LOGCOUNTPOINT_HEADER 13
+#define LOGCOUNTPOINT_DATA   165
+#define LOGCOUNT_LEN 6
+#define LOGCOUNT_MAXBUF 7
+BOOL CLogFile::SampleLogUpdate()
 {
-	
+	byte LogCount[LOGCOUNT_MAXBUF];
+	LONG64 LogCountlong=0;
+	memset(LogCount,0,LOGCOUNT_MAXBUF);
+	memcpy( &LogCount[0], &file[LOGCOUNTPOINT_HEADER], LOGCOUNT_LEN);
+	HCTypeChanger::stringtolong64(LogCount, LogCountlong);
+	++LogCountlong%=999999;
+	//
+	char LogValue[MAX_PATH];
+	memset(&LogValue[0], 0, MAX_PATH);
+	sprintf_s(LogValue, MAX_PATH, "%06d", LogCountlong);
+	memcpy(&file[LOGCOUNTPOINT_HEADER], &LogValue[0],  LOGCOUNT_LEN);
+	memcpy(&file[LOGCOUNTPOINT_DATA], &LogValue[0],  LOGCOUNT_LEN);
+	GAFileStream::CreateWriteFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &file[0], filelen, FILE_BEGIN);
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CLogFile::GetLogSampleFile()
+{
+	filelen=BUFFSIZE_1024;
+	memset(file,0,filelen);
+	GAFileStream::CreateReadFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &file[0], filelen);
 	return TRUE;
 }

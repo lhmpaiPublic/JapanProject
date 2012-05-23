@@ -19,6 +19,6 @@ public:
 	static BOOL CreateLineWriteFile(CString filename, vecFileStreamString& vecfile);
 	static BOOL CreateFEFFWriteFile(CString filename, LPTSTR file);
 	static BOOL CreateReadFile(CString filename, BYTE* bytefile, DWORD& dwFileSize);
-	static BOOL CreateWriteFile(CString filename, BYTE* bytefile, DWORD dwFileSize);
+	static BOOL CreateWriteFile(CString filename, BYTE* bytefile, DWORD dwFileSize, DWORD dwMoveMethod=FILE_END);
 };
 #endif// __GAFILESTREAM_B7A15A9D01DC403996FC45F7F92F52D3_H__

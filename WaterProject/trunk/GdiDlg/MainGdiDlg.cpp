@@ -97,6 +97,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 // 	{
 // 		pTaskBar.ShowWindow(SW_HIDE);
 // 	}
+	CLogFile logfile;
+	logfile.SampleLogUpdate();
 	//배경 이미지
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), backimage);
 	BITMAP bitmap;
@@ -287,6 +289,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			//flushing command
 			//CDebugDlg::WriteDebug(_T("drain 2:00 command start"));
+			
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
 			{
 			}
@@ -296,6 +299,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			//flushing command
 			//CDebugDlg::WriteDebug(_T("drain 2:40 command start"));
+			
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
 			{
 			}
@@ -323,12 +327,13 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgwaterout;
 			dlgWater[dlgwaterout]->Show(SW_SHOW);
-			watercmdcondition=CardShare.waterquantityselect;
+			Sleep(0);
 			//sell command
 			//CDebugDlg::WriteDebug(_T("water sell command start"));
 			if(WaterCtrl.CommandSend(CardShare.waterquantityselect)!=CardShare.waterquantityselect)
 			{
 			}
+			watercmdcondition=CardShare.waterquantityselect;
 		}break;
 	case IDC_MANUSELECTDLGBTN_POINTFINDTHIS:
 		{
@@ -706,7 +711,8 @@ void CMainGdiDlg::MainThreadFunc()
 		{
 
 			//2시 drain command
-			CDebugDlg::WriteDebug(_T("auto drain 200 command start"));
+			//CDebugDlg::WriteDebug(_T("auto drain 200 command start"));
+			
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
 			{
 			}
@@ -716,7 +722,8 @@ void CMainGdiDlg::MainThreadFunc()
 		{
 
 			//2시 40분 drain command
-			CDebugDlg::WriteDebug(_T("auto drain 240 command start"));
+			//CDebugDlg::WriteDebug(_T("auto drain 240 command start"));
+			
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
 			{
 			}
@@ -728,6 +735,7 @@ void CMainGdiDlg::MainThreadFunc()
 
 			//flushing command
 			//CDebugDlg::WriteDebug(_T("regular flushing command start"));
+			
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_regularflushing)!=CWaterCmdFormat::watercmd_regularflushing)
 			{
 			}
@@ -1048,6 +1056,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					SendMessage(hWnd, WM_DLGACTIVEMSG, dlgwaterflushing, NULL);
 					//flushing command
 					//CDebugDlg::WriteDebug(_T("water flushing command start"));
+										
 					if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellflushing)!=CWaterCmdFormat::watercmd_sellflushing)
 					{
 					}
@@ -1141,6 +1150,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 
 					//flushing command
 					//CDebugDlg::WriteDebug(_T("water flushing command start"));
+					
 					if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellflushing)!=CWaterCmdFormat::watercmd_sellflushing)
 					{
 					}

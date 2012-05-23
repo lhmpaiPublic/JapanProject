@@ -7,11 +7,12 @@
 
 class CLogFile
 {
+	BYTE file[BUFFSIZE_1024];
+	DWORD filelen;
 	//파일 출력
 	HANDLE hFile;
 	//파일이름
 	TCHAR filename[MAX_PATH];
-	BYTE LogSample[BUFFSIZE_512];
 	DWORD LogSamplelen;
 public:
 	//생성자
@@ -23,7 +24,9 @@ public:
 	//
 	BOOL FileWrite(const byte *szData, int szDatalen);
 	//
-	BOOL GetLogSampleFile(byte *szData, int& szDatalen);
+	BOOL GetLogSampleFile();
+	//
+	BOOL SampleLogUpdate();
 };
 
 #endif //__LOGFILE_B7A15A9D01DC403996FC45F7F92F52D3_H__

@@ -141,7 +141,7 @@ BOOL GAFileStream::CreateReadFile(CString filename, BYTE* bytefile, DWORD& dwFil
 //|
 //|
 //---------------------------------------------------------------
-BOOL GAFileStream::CreateWriteFile(CString filename, BYTE* bytefile, DWORD dwFileSize)
+BOOL GAFileStream::CreateWriteFile(CString filename, BYTE* bytefile, DWORD dwFileSize, DWORD dwMoveMethod)
 {
 	TCHAR fullpath[MAX_PATH];
 	memset(&fullpath[0], 0, MAX_PATH);
@@ -155,7 +155,7 @@ BOOL GAFileStream::CreateWriteFile(CString filename, BYTE* bytefile, DWORD dwFil
 		DWORD dwfilesz = GetFileSize(hFile, NULL);
  		if(dwfilesz)
  		{
- 			DWORD dwfilepointer = SetFilePointer(hFile, 0, NULL, FILE_END);
+ 			DWORD dwfilepointer = SetFilePointer(hFile, 0, NULL, dwMoveMethod);
  		}
 		WriteFile(hFile, bytefile, dwFileSize,&dwWritten,NULL);
 		CloseHandle(hFile);

@@ -66,5 +66,6 @@ public:
 	static BOOL  stringtolong64(CString strdata, LONG64& long64data);
 	//Long64 string·Î
 	static BOOL  long64tostring(LONG64 long64data, CString& strdata);
+	static BOOL  long64tobyte(LONG64 long64data, byte* strdata, int strdatalen);
 };
 #endif// __HCTYPECHANGER_B7A15A9D01DC403996FC45F7F92F52D3_H__

@@ -373,3 +373,14 @@ BOOL  HCTypeChanger::long64tostring(LONG64 long64data, CString& strdata)
 	strdata.Format(_T("%d"), long64data);
 	return TRUE;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL  HCTypeChanger::long64tobyte(LONG64 long64data, byte* strdata, int strdatalen)
+{
+	if(long64data<=0) return FALSE;
+	sprintf_s((char*)strdata, strdatalen, "06%d", long64data);
+	return TRUE;
+}
