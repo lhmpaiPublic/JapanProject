@@ -119,6 +119,9 @@ class CMainGdiDlg
 	//판매 flushing와 sell 시에 판단 flage
 	int sellloop;
 	int sellflushingloop;
+
+	//로그파일 클래스
+	CLogFile logfile;
 public:
 	//생성자
 	CMainGdiDlg();

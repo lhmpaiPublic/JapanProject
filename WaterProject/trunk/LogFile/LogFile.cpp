@@ -22,63 +22,23 @@ CLogFile::~CLogFile(void)
 //|
 //|
 //---------------------------------------------------------------
-BOOL CLogFile::LogFileOpen()
+BOOL CLogFile::FileWrite(HANDLE hFile, const byte *szData, int szDatalen, DWORD dwMoveMethod)
 {
-	//
-	COleDateTime dateTime;
-	dateTime = COleDateTime::GetCurrentTime();
-	CString strtime;
-	memset(&filename,NULL, sizeof(filename));
-	strtime.Format(_T("%02d%02d%02d"),dateTime.GetYear(),dateTime.GetMonth(), dateTime.GetDay());
-	_stprintf_s(filename, MAX_PATH, _T("\\NandFlash\\Water\\LogFiles\\card_log%s.txt"), strtime);
-	if(hFile!=INVALID_HANDLE_VALUE)
-	{
-		CloseHandle(hFile); hFile=INVALID_HANDLE_VALUE;
-	}
-	hFile = CreateFile(filename,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
-		FILE_ATTRIBUTE_NORMAL, NULL);
 	if(hFile!=INVALID_HANDLE_VALUE)
 	{
 		DWORD dwWritten;
 		DWORD dwfilesz = GetFileSize(hFile, NULL);
-		if(dwfilesz==0)
+		if(dwfilesz)
 		{
-			WORD wd = 0xFEFF;
-			WriteFile(hFile, &wd, sizeof(WORD),&dwWritten,NULL);
+			DWORD dwfilepointer = SetFilePointer(hFile, 0, NULL, dwMoveMethod);
 		}
-		SetFilePointer(hFile, 0,NULL, FILE_END);
+		WriteFile(hFile, szData, szDatalen,&dwWritten,NULL);
+		if(szDatalen==dwWritten)
+		{
+			return TRUE;
+		}
 	}
-	return TRUE; 
-}
-//--------------------------------------------------------------
-//|
-//|
-//|
-//---------------------------------------------------------------
-BOOL CLogFile::LogFileClose()
-{
-	if(hFile!=INVALID_HANDLE_VALUE)
-	{
-		CloseHandle(hFile); hFile=INVALID_HANDLE_VALUE;
-	}
-	return TRUE;
-}
-//--------------------------------------------------------------
-//|
-//|
-//|
-//---------------------------------------------------------------
-BOOL CLogFile::FileWrite(const byte *szData, int szDatalen)
-{
-	if(hFile!=INVALID_HANDLE_VALUE)
-	{
-		BYTE file[4098];
-		DWORD filelen=4098;
-		memset(file,0,filelen);
-		GAFileStream::CreateReadFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &file[0], filelen);
-		GAFileStream::CreateWriteFile(_T("\\NandFlash\\JapanWater\\CopyCardlogSample.txt"), &file[0], filelen);
-	}
-	return TRUE;
+	return FALSE;
 }
 //--------------------------------------------------------------
 //|
@@ -94,16 +54,19 @@ BOOL CLogFile::SampleLogUpdate()
 	byte LogCount[LOGCOUNT_MAXBUF];
 	LONG64 LogCountlong=0;
 	memset(LogCount,0,LOGCOUNT_MAXBUF);
-	memcpy( &LogCount[0], &file[LOGCOUNTPOINT_HEADER], LOGCOUNT_LEN);
+	memcpy( &LogCount[0], &SampleLogfile[LOGCOUNTPOINT_HEADER], LOGCOUNT_LEN);
 	HCTypeChanger::stringtolong64(LogCount, LogCountlong);
-	++LogCountlong%=999999;
+	if(++LogCountlong==99999)
+	{
+		LogCountlong=1;
+	}
 	//
 	char LogValue[MAX_PATH];
 	memset(&LogValue[0], 0, MAX_PATH);
 	sprintf_s(LogValue, MAX_PATH, "%06d", LogCountlong);
-	memcpy(&file[LOGCOUNTPOINT_HEADER], &LogValue[0],  LOGCOUNT_LEN);
-	memcpy(&file[LOGCOUNTPOINT_DATA], &LogValue[0],  LOGCOUNT_LEN);
-	GAFileStream::CreateWriteFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &file[0], filelen, FILE_BEGIN);
+	memcpy(&SampleLogfile[LOGCOUNTPOINT_HEADER], &LogValue[0],  LOGCOUNT_LEN);
+	memcpy(&SampleLogfile[LOGCOUNTPOINT_DATA], &LogValue[0],  LOGCOUNT_LEN);
+	GAFileStream::CreateWriteFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &SampleLogfile[0], SampleLogfilelen, FILE_BEGIN);
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -111,10 +74,206 @@ BOOL CLogFile::SampleLogUpdate()
 //|
 //|
 //---------------------------------------------------------------
-BOOL CLogFile::GetLogSampleFile()
+BOOL CLogFile::initLogFile()
 {
-	filelen=BUFFSIZE_1024;
-	memset(file,0,filelen);
-	GAFileStream::CreateReadFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &file[0], filelen);
+	SampleLogfilelen=BUFFSIZE_1024;
+	memset(SampleLogfile,0,SampleLogfilelen);
+	GAFileStream::CreateReadFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &SampleLogfile[0], SampleLogfilelen);
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CLogFile::WaterSaleLogWrite(int Usepoint)
+{
+	//파일이름
+	TCHAR filename[MAX_PATH];
+	memset(filename,0,MAX_PATH);
+
+	//
+	COleDateTime dateTime;
+	dateTime = COleDateTime::GetCurrentTime();
+	CString strtime;
+	memset(&filename,NULL, sizeof(filename));
+	strtime.Format(_T("%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
+	_stprintf_s(filename, MAX_PATH, _T("\\NandFlash\\Water\\LogFiles\\card_log%s.txt"), strtime);
+
+	HANDLE hFile;
+	hFile = CreateFile(filename,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL);
+
+	byte LogHeader[MAX_PATH];
+	byte LogData[MAX_PATH];
+	memset(LogHeader,0,MAX_PATH);
+	memset(LogData,0,MAX_PATH);
+	memcpy(&LogHeader[0], &SampleLogfile[HIBYTE(header_samplepoint)],  LOBYTE(header_samplepoint));
+	memcpy(&LogData[0], &SampleLogfile[HIBYTE(data_samplepoint)],  LOBYTE(data_samplepoint));
+
+	//Header 갱신
+	FileWrite(hFile, LogHeader, LOBYTE(header_samplepoint), FILE_BEGIN);
+
+	char logdata[MAX_PATH];
+	//카드를 사용한 날자 시간
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%d%02d%02d%02d%02d%02d", dateTime.GetYear()-2000,dateTime.GetMonth(),
+		dateTime.GetDay(), dateTime.GetHour(),dateTime.GetMinute(), dateTime.GetSecond());
+	memcpy(&LogData[HIBYTE(data_usedate)], &logdata[0],  LOBYTE(data_usedate));
+	//카드 번호
+	char carddata[MAX_PATH];
+	memset(&carddata[0], 0, MAX_PATH);
+	int len = WideCharToMultiByte( CP_ACP, 0, CardShare.cardserialnumber, -1, NULL, 0, NULL, NULL );     
+	WideCharToMultiByte( CP_ACP, 0, CardShare.cardserialnumber, -1, carddata, len, NULL, NULL ); 
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%s00", &carddata[6]);
+	memcpy(&LogData[HIBYTE(data_membershipnumber)], &logdata[0],  LOBYTE(data_membershipnumber));
+
+	//카드 토탈 포인트
+	LONG64 long64carddata;
+	HCTypeChanger::stringtolong64(CardShare.cardpoint, long64carddata);
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%07d", long64carddata);
+	memcpy(&LogData[HIBYTE(data_pointaccumulated)], &logdata[0],  LOBYTE(data_pointaccumulated));
+
+	//사용 포인트
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%06d", Usepoint);
+	memcpy(&LogData[HIBYTE(data_pointexchange)], &logdata[0],  LOBYTE(data_pointexchange));
+
+	//카드 사용 카운트
+	HCTypeChanger::stringtolong64(CardShare.usecount, long64carddata);
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%05d", long64carddata);
+	memcpy(&LogData[HIBYTE(data_frequencyuse)], &logdata[0],  LOBYTE(data_frequencyuse));
+
+	//전회 사용일
+	memset(&carddata[0], 0, MAX_PATH);
+	len = WideCharToMultiByte( CP_ACP, 0, CardShare.beforedate, -1, NULL, 0, NULL, NULL );     
+	WideCharToMultiByte( CP_ACP, 0, CardShare.beforedate, -1, carddata, len, NULL, NULL ); 
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%s", &carddata[2]);
+	memcpy(&LogData[HIBYTE(data_previoususedate)], &logdata[0],  LOBYTE(data_previoususedate));
+
+	//유효기간
+	memset(&carddata[0], 0, MAX_PATH);
+	len = WideCharToMultiByte( CP_ACP, 0, CardShare.expiredate, -1, NULL, 0, NULL, NULL );     
+	WideCharToMultiByte( CP_ACP, 0, CardShare.expiredate, -1, carddata, len, NULL, NULL ); 
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%s", &carddata[2]);
+	memcpy(&LogData[HIBYTE(data_validdate)], &logdata[0],  LOBYTE(data_validdate));
+
+	//충전, 급수, 충전취소 구분 값
+	LogData[HIBYTE(data_dealdiscriminate)]= '2';
+	//data 추가
+	FileWrite(hFile, LogData, LOBYTE(data_samplepoint), FILE_END);
+	CloseHandle(hFile);
+
+	SampleLogUpdate();
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CLogFile::ChargeLogWrite(int Chargepoint, BOOL bCharge)
+{
+	//파일이름
+	TCHAR filename[MAX_PATH];
+	memset(filename,0,MAX_PATH);
+
+	//
+	COleDateTime dateTime;
+	dateTime = COleDateTime::GetCurrentTime();
+	CString strtime;
+	memset(&filename,NULL, sizeof(filename));
+	strtime.Format(_T("%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
+	_stprintf_s(filename, MAX_PATH, _T("\\NandFlash\\Water\\LogFiles\\card_log%s.txt"), strtime);
+
+	HANDLE hFile;
+	hFile = CreateFile(filename,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
+		FILE_ATTRIBUTE_NORMAL, NULL);
+
+	byte LogHeader[MAX_PATH];
+	byte LogData[MAX_PATH];
+	memset(LogHeader,0,MAX_PATH);
+	memset(LogData,0,MAX_PATH);
+	memcpy(&LogHeader[0], &SampleLogfile[HIBYTE(header_samplepoint)],  LOBYTE(header_samplepoint));
+	memcpy(&LogData[0], &SampleLogfile[HIBYTE(data_samplepoint)],  LOBYTE(data_samplepoint));
+
+	//Header 갱신
+	FileWrite(hFile, LogHeader, LOBYTE(header_samplepoint), FILE_BEGIN);
+
+	char logdata[MAX_PATH];
+	//카드를 사용한 날자 시간
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%d%02d%02d%02d%02d%02d", dateTime.GetYear()-2000,dateTime.GetMonth(),
+		dateTime.GetDay(), dateTime.GetHour(),dateTime.GetMinute(), dateTime.GetSecond());
+	memcpy(&LogData[HIBYTE(data_usedate)], &logdata[0],  LOBYTE(data_usedate));
+	//카드 번호
+	char carddata[MAX_PATH];
+	memset(&carddata[0], 0, MAX_PATH);
+	int len = WideCharToMultiByte( CP_ACP, 0, CardShare.cardserialnumber, -1, NULL, 0, NULL, NULL );     
+	WideCharToMultiByte( CP_ACP, 0, CardShare.cardserialnumber, -1, carddata, len, NULL, NULL ); 
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%s00", &carddata[6]);
+	memcpy(&LogData[HIBYTE(data_membershipnumber)], &logdata[0],  LOBYTE(data_membershipnumber));
+
+	//카드 토탈 포인트
+	LONG64 long64carddata;
+	HCTypeChanger::stringtolong64(CardShare.cardpoint, long64carddata);
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%07d", long64carddata);
+	memcpy(&LogData[HIBYTE(data_pointaccumulated)], &logdata[0],  LOBYTE(data_pointaccumulated));
+
+	//충전 포인트(매상 금액)
+	memset(&logdata[0], 0, MAX_PATH);
+	if(bCharge)
+		sprintf_s(logdata, MAX_PATH, "+%07d", Chargepoint);
+	else
+		sprintf_s(logdata, MAX_PATH, "-%07d", Chargepoint);
+	memcpy(&LogData[HIBYTE(data_amountsale)], &logdata[0],  LOBYTE(data_amountsale));
+
+	//충전 포인트(매상 포인트)
+	memset(&logdata[0], 0, MAX_PATH);
+	if(bCharge)
+		sprintf_s(logdata, MAX_PATH, "+%05d", Chargepoint);
+	else
+		sprintf_s(logdata, MAX_PATH, "-%05d", Chargepoint);
+	memcpy(&LogData[HIBYTE(data_pointsale)], &logdata[0],  LOBYTE(data_pointsale));
+
+	//카드 사용 카운트
+	HCTypeChanger::stringtolong64(CardShare.usecount, long64carddata);
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%05d", long64carddata);
+	memcpy(&LogData[HIBYTE(data_frequencyuse)], &logdata[0],  LOBYTE(data_frequencyuse));
+
+	//전회 사용일
+	memset(&carddata[0], 0, MAX_PATH);
+	len = WideCharToMultiByte( CP_ACP, 0, CardShare.beforedate, -1, NULL, 0, NULL, NULL );     
+	WideCharToMultiByte( CP_ACP, 0, CardShare.beforedate, -1, carddata, len, NULL, NULL ); 
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%s", &carddata[2]);
+	memcpy(&LogData[HIBYTE(data_previoususedate)], &logdata[0],  LOBYTE(data_previoususedate));
+
+	//유효기간
+	memset(&carddata[0], 0, MAX_PATH);
+	len = WideCharToMultiByte( CP_ACP, 0, CardShare.expiredate, -1, NULL, 0, NULL, NULL );     
+	WideCharToMultiByte( CP_ACP, 0, CardShare.expiredate, -1, carddata, len, NULL, NULL ); 
+	memset(&logdata[0], 0, MAX_PATH);
+	sprintf_s(logdata, MAX_PATH, "%s", &carddata[2]);
+	memcpy(&LogData[HIBYTE(data_validdate)], &logdata[0],  LOBYTE(data_validdate));
+
+	//충전, 급수, 충전취소 구분 값
+	if(bCharge)
+		LogData[HIBYTE(data_dealdiscriminate)]= '1';
+	else
+		LogData[HIBYTE(data_dealdiscriminate)]= '3';
+	//data 추가
+	FileWrite(hFile, LogData, LOBYTE(data_samplepoint), FILE_END);
+	CloseHandle(hFile);
+
+	SampleLogUpdate();
 	return TRUE;
 }

@@ -97,8 +97,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 // 	{
 // 		pTaskBar.ShowWindow(SW_HIDE);
 // 	}
-	CLogFile logfile;
-	logfile.SampleLogUpdate();
 	//배경 이미지
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), backimage);
 	BITMAP bitmap;
@@ -216,6 +214,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	flushingtimeminute = oletime.GetMinute();
 	//CDebugDlg::WriteDebug(_T("file make"));
 	//디버그 상태를 파일로 생성
+
+	logfile.initLogFile();
 }
 //--------------------------------------------------------------
 //|
@@ -893,7 +893,10 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				LONG64 long64usecount;
 				HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
 				//Max 99999
-				++long64usecount%=99999;
+				if(++long64usecount==99999)
+				{
+					long64usecount=1;
+				}
 				memset(&tempmakechar[0], 0, MAX_PATH);
 				sprintf_s(tempmakechar, MAX_PATH, "%08d", long64usecount);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, MAXLEN_DATALEN);
@@ -928,6 +931,9 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 // 				ActiveDlg = dlgchargetotalpoint;
 // 				dlgWater[dlgchargetotalpoint]->Show(SW_SHOW);
 				SendMessage(hWnd, WM_DLGACTIVEMSG, dlgchargetotalpoint, NULL);
+
+				//로그파일
+				logfile.ChargeLogWrite((int)long64PurchasePoint);
 			}break;
 		case CWaterCmdFormat::carddetectflage_cancelpointidentity:
 			{
@@ -953,7 +959,10 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				LONG64 long64usecount;
 				HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
 				//Max 99999
-				++long64usecount%=99999;
+				if(++long64usecount==99999)
+				{
+					long64usecount=1;
+				}
 				memset(&tempmakechar[0], 0, MAX_PATH);
 				sprintf_s(tempmakechar, MAX_PATH, "%08d", long64usecount);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, MAXLEN_DATALEN);
@@ -977,6 +986,12 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 // 				ActiveDlg = dlgchargecancelcomplete;
 // 				dlgWater[dlgchargecancelcomplete]->Show(SW_SHOW);
 				SendMessage(hWnd, WM_DLGACTIVEMSG, dlgchargecancelcomplete, NULL);
+
+				//로그파일
+				LONG64 long64PurchasePoint;
+				//구매 point 형변환 string -> long64
+				HCTypeChanger::stringtolong64(ChargeShare.PurchasePoint, long64PurchasePoint);
+				logfile.ChargeLogWrite((int)long64PurchasePoint, FALSE);
 			}break;
 		case CWaterCmdFormat::carddetectflage_water250mlbuy:
 			{
@@ -1021,7 +1036,10 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					LONG64 long64usecount;
 					HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
 					//Max 99999
-					++long64usecount%=99999;
+					if(++long64usecount==99999)
+					{
+						long64usecount=1;
+					}
 					memset(&tempmakechar[0], 0, MAX_PATH);
 					sprintf_s(tempmakechar, MAX_PATH, "%08d", long64usecount);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, MAXLEN_DATALEN);
@@ -1068,6 +1086,8 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				{
 					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::cardpointshortage, NULL);
 				}
+				//로그 파일
+				logfile.WaterSaleLogWrite(100);
 
 			}break;
 		case CWaterCmdFormat::carddetectflage_water500mlbuy:
@@ -1114,7 +1134,10 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					LONG64 long64usecount;
 					HCTypeChanger::stringtolong64(CardShare.usecount, long64usecount);
 					//Max 99999
-					++long64usecount%=99999;
+					if(++long64usecount==99999)
+					{
+						long64usecount=1;
+					}
 					memset(&tempmakechar[0], 0, MAX_PATH);
 					sprintf_s(tempmakechar, MAX_PATH, "%08d", long64usecount);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], tempmakechar, MAXLEN_DATALEN);
@@ -1162,6 +1185,8 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				{
 					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::cardpointshortage, NULL);
 				}
+				//로그 파일
+				logfile.WaterSaleLogWrite(150);
 			}break;
 		case CWaterCmdFormat::carddetectflage_waterpurchasepointcheck:
 			{
