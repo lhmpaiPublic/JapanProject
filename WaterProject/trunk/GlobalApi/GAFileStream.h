@@ -20,5 +20,7 @@ public:
 	static BOOL CreateFEFFWriteFile(CString filename, LPTSTR file);
 	static BOOL CreateReadFile(CString filename, BYTE* bytefile, DWORD& dwFileSize);
 	static BOOL CreateWriteFile(CString filename, BYTE* bytefile, DWORD dwFileSize, DWORD dwMoveMethod=FILE_END);
+	//특정 디렉토리 파일 목록
+	static BOOL DirectoryFileFind(CString filename, vecFileStreamString& filelist);
 };
 #endif// __GAFILESTREAM_B7A15A9D01DC403996FC45F7F92F52D3_H__

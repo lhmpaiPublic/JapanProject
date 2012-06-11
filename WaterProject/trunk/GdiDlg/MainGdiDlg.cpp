@@ -272,7 +272,7 @@ static int looptemp = 0;
 static int loopchargetemp = 0;
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
-	_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
+	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 	BOOL b=FALSE;
 	switch(nID)
 	{
@@ -406,7 +406,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 //---------------------------------------------------------------
 BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 {
-	_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
+	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 	BOOL b=FALSE;
 	switch(nID)
 	{
@@ -782,7 +782,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 		BYTE outdata[BUFFSIZE_1024];
 		CString str;
 		//CDebugDlg::WriteDebug(_T("print Card data"));
-		_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\card.wav"));
+		_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\card.wav"));
 		for(int i = 0; i < 3; i++)
 		{
 			str=_T("");
@@ -1081,13 +1081,13 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
 					//물선택 창
 					CardShare.waterquantityselect=CWaterCmdFormat::watercmd_sell250mlon;
+					//로그 파일
+					logfile.WaterSaleLogWrite(100);
 				} 
 				else
 				{
 					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::cardpointshortage, NULL);
 				}
-				//로그 파일
-				logfile.WaterSaleLogWrite(100);
 
 			}break;
 		case CWaterCmdFormat::carddetectflage_water500mlbuy:
@@ -1180,13 +1180,14 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
 					//물선택 창
 					CardShare.waterquantityselect=CWaterCmdFormat::watercmd_sell500mlon;
+					//로그 파일
+					logfile.WaterSaleLogWrite(150);
 				}
 				else
 				{
 					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::cardpointshortage, NULL);
 				}
-				//로그 파일
-				logfile.WaterSaleLogWrite(150);
+				
 			}break;
 		case CWaterCmdFormat::carddetectflage_waterpurchasepointcheck:
 			{

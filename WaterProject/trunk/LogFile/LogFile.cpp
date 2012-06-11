@@ -66,7 +66,7 @@ BOOL CLogFile::SampleLogUpdate()
 	sprintf_s(LogValue, MAX_PATH, "%06d", LogCountlong);
 	memcpy(&SampleLogfile[LOGCOUNTPOINT_HEADER], &LogValue[0],  LOGCOUNT_LEN);
 	memcpy(&SampleLogfile[LOGCOUNTPOINT_DATA], &LogValue[0],  LOGCOUNT_LEN);
-	GAFileStream::CreateWriteFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &SampleLogfile[0], SampleLogfilelen, FILE_BEGIN);
+	GAFileStream::CreateWriteFile(_T("\\NandFlash\\Water\\CardlogSample.txt"), &SampleLogfile[0], SampleLogfilelen, FILE_BEGIN);
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -78,7 +78,7 @@ BOOL CLogFile::initLogFile()
 {
 	SampleLogfilelen=BUFFSIZE_1024;
 	memset(SampleLogfile,0,SampleLogfilelen);
-	GAFileStream::CreateReadFile(_T("\\NandFlash\\JapanWater\\CardlogSample.txt"), &SampleLogfile[0], SampleLogfilelen);
+	GAFileStream::CreateReadFile(_T("\\NandFlash\\Water\\CardlogSample.txt"), &SampleLogfile[0], SampleLogfilelen);
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -88,17 +88,31 @@ BOOL CLogFile::initLogFile()
 //---------------------------------------------------------------
 BOOL CLogFile::WaterSaleLogWrite(int Usepoint)
 {
-	//파일이름
-	TCHAR filename[MAX_PATH];
-	memset(filename,0,MAX_PATH);
-
 	//
 	COleDateTime dateTime;
+	CString filename=_T("");
 	dateTime = COleDateTime::GetCurrentTime();
-	CString strtime;
-	memset(&filename,NULL, sizeof(filename));
-	strtime.Format(_T("%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
-	_stprintf_s(filename, MAX_PATH, _T("\\NandFlash\\Water\\LogFiles\\card_log%s.txt"), strtime);
+	{
+		vecFileStreamString logfilelist;
+		GAFileStream::DirectoryFileFind(_T("\\NandFlash\\Water\\LogFiles"), logfilelist);
+		CString CompareLogfile;
+		CompareLogfile.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
+		for(int i = 0; i < (int)logfilelist.size(); i++)
+		{
+			CString tempstr = logfilelist[i].Left(CompareLogfile.GetLength());
+			if(CompareLogfile.Compare(logfilelist[i].Left(CompareLogfile.GetLength()))==0)
+			{
+				filename = logfilelist[i]; break;
+			}
+		}
+	}
+	//파일이름
+	if(filename.Compare(_T(""))==0)
+	{
+		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%2d%2d%2d.txt"),
+			dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay(),dateTime.GetHour(), 
+			dateTime.GetMinute(), dateTime.GetSecond());
+	}
 
 	HANDLE hFile;
 	hFile = CreateFile(filename,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
@@ -179,17 +193,31 @@ BOOL CLogFile::WaterSaleLogWrite(int Usepoint)
 //---------------------------------------------------------------
 BOOL CLogFile::ChargeLogWrite(int Chargepoint, BOOL bCharge)
 {
-	//파일이름
-	TCHAR filename[MAX_PATH];
-	memset(filename,0,MAX_PATH);
-
 	//
 	COleDateTime dateTime;
+	CString filename=_T("");
 	dateTime = COleDateTime::GetCurrentTime();
-	CString strtime;
-	memset(&filename,NULL, sizeof(filename));
-	strtime.Format(_T("%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
-	_stprintf_s(filename, MAX_PATH, _T("\\NandFlash\\Water\\LogFiles\\card_log%s.txt"), strtime);
+	{
+		vecFileStreamString logfilelist;
+		GAFileStream::DirectoryFileFind(_T("\\NandFlash\\Water\\LogFiles"), logfilelist);
+		CString CompareLogfile;
+		CompareLogfile.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
+		for(int i = 0; i < (int)logfilelist.size(); i++)
+		{
+			CString tempstr = logfilelist[i].Left(CompareLogfile.GetLength());
+			if(CompareLogfile.Compare(logfilelist[i].Left(CompareLogfile.GetLength()))==0)
+			{
+				filename = logfilelist[i]; break;
+			}
+		}
+	}
+	//파일이름
+	if(filename.Compare(_T(""))==0)
+	{
+		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%2d%2d%2d.txt"),
+			dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay(),dateTime.GetHour(), 
+			dateTime.GetMinute(), dateTime.GetSecond());
+	}
 
 	HANDLE hFile;
 	hFile = CreateFile(filename,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
