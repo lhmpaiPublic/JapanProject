@@ -43,7 +43,8 @@ public:
 		watercmd_regularflushing = 0x4A,
 		watercmd_watercheck = 0x50,
 		watercmd_errorcheck = 0x70,
-		watercmd_normal = 0xFF
+		watercmd_normal = 0xF0,
+		watercmd_error = 0xFF
 	};
 // 	static enum WaterCmdResp{
 // 		watercmdresp_sellflushing = 0x40,
@@ -110,6 +111,11 @@ public:
 		//FLOW 진행 상태 파악
 		flowflage_water = 0x01,
 		flowflage_charge = 0x02
+	};
+	static enum WaterConfigFlage{
+		//FLOW 진행 상태 파악
+		waterconfigflage_ok = 0x01,
+		waterconfigflage_error = 0xFF
 	};
 };
 //전체 공용 데이터

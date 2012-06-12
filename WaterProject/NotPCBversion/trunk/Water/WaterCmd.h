@@ -13,6 +13,7 @@ typedef DWORD (WINAPI *WATERDEBUGFUNC)(LPVOID lpThreadParameter, byte* data, int
 typedef WATERDEBUGFUNC WATERDEBUGFUNC_ROUTINE;
 class CWaterCmd
 {
+	CWaterCmdFormat::WaterConfigFlage WaterConfig;
 	//동기화
 	CAutoCriticalSection section;
 	//command 명령 저장

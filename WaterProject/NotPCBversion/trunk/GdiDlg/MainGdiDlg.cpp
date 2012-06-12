@@ -1,6 +1,9 @@
 #include "stdAfx.h"
 #include "MainGdiDlg.h"
 #include <imaging.h>
+
+//
+DWORD TestWaterTime = 0;
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -85,6 +88,7 @@ void CMainGdiDlg::Release()
 #include <WinInet.h>
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
+
 	//========================================
 	// HWND 저장
 	//========================================
@@ -114,7 +118,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 
 	//정수기 PCB
 	//
-	WaterCtrl.initWaterCtrl(this, WaterEventFunc, DebugFunc);
+	//WaterCtrl.initWaterCtrl(this, WaterEventFunc, DebugFunc);
 
 	//null dlg
 	IMainGdiDlg* _dlgnull=NULL;
@@ -272,7 +276,7 @@ static int looptemp = 0;
 static int loopchargetemp = 0;
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
-	_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
+	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 	BOOL b=FALSE;
 	switch(nID)
 	{
@@ -282,6 +286,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			//CDebugDlg::WriteDebug(_T("regular flushing command start"));
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_regularflushing)!=CWaterCmdFormat::watercmd_regularflushing)
 			{
+				//watercmdcondition=CWaterCmdFormat::watercmd_error; break;
 			}
 			watercmdcondition=CWaterCmdFormat::watercmd_regularflushing;
 		}break;
@@ -292,6 +297,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain200)!=CWaterCmdFormat::watercmd_autodrain200)
 			{
+				//watercmdcondition=CWaterCmdFormat::watercmd_error; break;
 			}
 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain200;
 		}break;
@@ -302,6 +308,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			
 			if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_autodrain240)!=CWaterCmdFormat::watercmd_autodrain240)
 			{
+				//watercmdcondition=CWaterCmdFormat::watercmd_error; break;
 			}
 			watercmdcondition=CWaterCmdFormat::watercmd_autodrain240;
 		}break;
@@ -328,10 +335,12 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			ActiveDlg = dlgwaterout;
 			dlgWater[dlgwaterout]->Show(SW_SHOW);
 			Sleep(0);
+			TestWaterTime = GetTickCount();
 			//sell command
 			//CDebugDlg::WriteDebug(_T("water sell command start"));
 			if(WaterCtrl.CommandSend(CardShare.waterquantityselect)!=CardShare.waterquantityselect)
 			{
+				//watercmdcondition=CWaterCmdFormat::watercmd_error; break;
 			}
 			watercmdcondition=CardShare.waterquantityselect;
 		}break;
@@ -406,7 +415,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 //---------------------------------------------------------------
 BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 {
-	_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
+	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 	BOOL b=FALSE;
 	switch(nID)
 	{
@@ -692,14 +701,40 @@ void CMainGdiDlg::MainThreadFunc()
 	if(CardShare.flowflage!=CWaterCmdFormat::flowflage_charge)
 	{
 		DWORD dwTime = GetTickCount();
-		if(dwTime < 6000 || SerialCheckTime+60000 < dwTime)
+// 		if(dwTime < 60000 || SerialCheckTime+60000 < dwTime)
+// 		{
+// 			dlgWater[ActiveDlg]->Show(SW_HIDE);
+// 			ActiveDlg = dlgmanuselect;
+// 			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+// 			//버튼 사용 못하게
+// 			manuselectdlg.StaticImageChange(0, FALSE, FALSE);
+// 			SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::notusing, NULL);
+// 		}
+	}
+	//테스트 용도
+	if(watercmdcondition==CWaterCmdFormat::watercmd_sellflushing)
+	{
+		DWORD dwTime = GetTickCount();
+		if(dwTime < 6000 || TestWaterTime+6000 < dwTime)
 		{
-			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgmanuselect;
-			dlgWater[dlgmanuselect]->Show(SW_SHOW);
-			//버튼 사용 못하게
-			manuselectdlg.StaticImageChange(0, FALSE, FALSE);
-			SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::notusing, NULL);
+			SendMessage(hWnd, WM_DLGACTIVEMSG, dlgcontainerset, NULL);
+			watercmdcondition=CWaterCmdFormat::watercmd_wating;
+		}
+
+	}
+	else if(watercmdcondition==CWaterCmdFormat::watercmd_sell250mlon || watercmdcondition==CWaterCmdFormat::watercmd_sell500mlon)
+	{
+		DWORD dwTime = GetTickCount();
+		if(dwTime < 6000 || TestWaterTime+6000 < dwTime)
+		{
+			watercmdcondition=CWaterCmdFormat::watercmd_normal;
+			SendMessage(hWnd, WM_DLGACTIVEMSG, dlgwateroutcomplete, NULL);
+			//메인 메뉴 복귀 타임 설정
+			bWaterManuSet=TRUE;
+			dwWaterManuSetTime=GetTickCount()+5000;
+			//판매 완료 시점의 시간
+			flushingtimehour = (oletime.GetHour()+1)%24;
+			flushingtimeminute = oletime.GetMinute();
 		}
 	}
 	//시스템 시간 저장
@@ -782,7 +817,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 		BYTE outdata[BUFFSIZE_1024];
 		CString str;
 		//CDebugDlg::WriteDebug(_T("print Card data"));
-		_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\card.wav"));
+		_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\card.wav"));
 		for(int i = 0; i < 3; i++)
 		{
 			str=_T("");
@@ -1078,16 +1113,18 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellflushing)!=CWaterCmdFormat::watercmd_sellflushing)
 					{
 					}
+					TestWaterTime = GetTickCount();
 					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
 					//물선택 창
 					CardShare.waterquantityselect=CWaterCmdFormat::watercmd_sell250mlon;
+
+					//로그 파일
+					logfile.WaterSaleLogWrite(100);
 				} 
 				else
 				{
 					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::cardpointshortage, NULL);
 				}
-				//로그 파일
-				logfile.WaterSaleLogWrite(100);
 
 			}break;
 		case CWaterCmdFormat::carddetectflage_water500mlbuy:
@@ -1177,16 +1214,18 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					if(WaterCtrl.CommandSend(CWaterCmdFormat::watercmd_sellflushing)!=CWaterCmdFormat::watercmd_sellflushing)
 					{
 					}
+					TestWaterTime = GetTickCount();
 					watercmdcondition=CWaterCmdFormat::watercmd_sellflushing;
 					//물선택 창
 					CardShare.waterquantityselect=CWaterCmdFormat::watercmd_sell500mlon;
+					//로그 파일
+					logfile.WaterSaleLogWrite(150);
 				}
 				else
 				{
 					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::cardpointshortage, NULL);
 				}
-				//로그 파일
-				logfile.WaterSaleLogWrite(150);
+				
 			}break;
 		case CWaterCmdFormat::carddetectflage_waterpurchasepointcheck:
 			{

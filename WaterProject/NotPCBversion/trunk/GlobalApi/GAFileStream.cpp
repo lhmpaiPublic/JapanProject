@@ -166,3 +166,23 @@ BOOL GAFileStream::CreateWriteFile(CString filename, BYTE* bytefile, DWORD dwFil
 	}
 	return FALSE;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL GAFileStream::DirectoryFileFind(CString filename, vecFileStreamString& filelist)
+{
+	HANDLE hFile;
+	WIN32_FIND_DATA FindData;
+	hFile = FindFirstFile(filename+_T("\\*.*"), &FindData);
+	if(hFile == INVALID_HANDLE_VALUE)
+	{
+		return FALSE;
+	}
+	do 
+	{
+		filelist.push_back(filename+_T("\\")+FindData.cFileName);
+	} while (FindNextFile(hFile, &FindData));
+	return TRUE;
+}

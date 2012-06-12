@@ -197,7 +197,7 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			//UpdateWindow();
-			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
+			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 
 		}break;
 	case IDC_ZBTN_USERIDIDENTITY_CLEAR:
@@ -206,12 +206,12 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			//UpdateWindow();
-			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
+			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_ZBTN_USERIDIDENTITY_DECIDE:
 		{
 			ChargeShare.ChargeId= HCTypeChanger::byteTostringValueback(userid, useridlen);
-			_GASOUND::SoundPlay(_T("\\NandFlash\\JapanWater\\button.wav"));
+			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	default:
 		{

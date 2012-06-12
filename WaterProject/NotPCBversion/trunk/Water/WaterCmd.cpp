@@ -38,7 +38,8 @@ watercheckfunc(NULL),
 waterdebug(NULL),
 lpEventTaget(NULL),
 bRespEvent(FALSE),
-sendcommanddata(CWaterCmdFormat::watercmd_normal)
+sendcommanddata(CWaterCmdFormat::watercmd_normal),
+WaterConfig(CWaterCmdFormat::waterconfigflage_error)
 {
 }
 //--------------------------------------------------------------
@@ -93,6 +94,7 @@ CWaterCmdFormat::WaterErrorCode CWaterCmd::initWaterCtrl(LPVOID lpThreadParamete
 		CmdEventThread.Create(EventThreadProcess, (LPVOID)this);
 		RespEvent.Create();
 		EventRespEvent.Create();
+		WaterConfig=CWaterCmdFormat::waterconfigflage_ok;
 	}
 	return ErrorCode;
 }
@@ -326,6 +328,10 @@ BOOL CWaterCmd::WaterCmdEventLoop()
 //---------------------------------------------------------------
 CWaterCmdFormat::WaterCmd CWaterCmd::CommandSend(CWaterCmdFormat::WaterCmd data)
 {
+	if(WaterConfig==CWaterCmdFormat::waterconfigflage_error)
+	{
+		return CWaterCmdFormat::watercmd_error;
+	}
 	byte CommandData[MAX_COMMANDDATA];
 	int  CommandDatalen=MAX_COMMANDDATA;
 
