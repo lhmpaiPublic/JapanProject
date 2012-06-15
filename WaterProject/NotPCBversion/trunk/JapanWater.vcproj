@@ -288,7 +288,7 @@
 			/>
 			<DeploymentTool
 				ForceDirty="-1"
-				RemoteDirectory="\NandFlash\JapanWater"
+				RemoteDirectory="\NandFlash\Water"
 				RegisterOutput="0"
 				AdditionalFiles="atl90.dll|$(VCInstallDir)ce\dll\$(INSTRUCTIONSET)\|%CSIDL_WINDOWS%|0;"
 			/>

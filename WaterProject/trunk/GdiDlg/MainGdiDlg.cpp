@@ -760,6 +760,11 @@ DWORD WINAPI CMainGdiDlg::MtypEventMessageCall(LPVOID lpThreadParameter, byte* e
 }
 DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 {
+	if(ActiveDlg!=dlgcontainersetcarddetect&&ActiveDlg!=dlgcarddetect&&ActiveDlg!= dlgpointcheckcarddetect
+		&& ActiveDlg!=dlgchargeidentitycarddetect && ActiveDlg!=dlgchargecancelcarddetect)
+	{
+		_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\error.wav")); return 0;
+	}
 	//¿¡·¯Ã¢
 	if(dlgError->isdestory()==FALSE || dlgChargeError->isdestory()==FALSE)
 	{
