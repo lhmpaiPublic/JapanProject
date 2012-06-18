@@ -49,14 +49,14 @@ BOOL CLogFile::FileWrite(HANDLE hFile, const byte *szData, int szDatalen, DWORD 
 #define LOGCOUNTPOINT_DATA   165
 #define LOGCOUNT_LEN 6
 #define LOGCOUNT_MAXBUF 7
-BOOL CLogFile::SampleLogUpdate()
+BOOL CLogFile::SampleLogUpdate(BOOL bReset)
 {
 	byte LogCount[LOGCOUNT_MAXBUF];
 	LONG64 LogCountlong=0;
 	memset(LogCount,0,LOGCOUNT_MAXBUF);
 	memcpy( &LogCount[0], &SampleLogfile[LOGCOUNTPOINT_HEADER], LOGCOUNT_LEN);
 	HCTypeChanger::stringtolong64(LogCount, LogCountlong);
-	if(++LogCountlong==99999)
+	if(bReset || ++LogCountlong==99999)
 	{
 		LogCountlong=1;
 	}
@@ -112,6 +112,7 @@ BOOL CLogFile::WaterSaleLogWrite(int Usepoint)
 		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%2d%2d%2d.txt"),
 			dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay(),dateTime.GetHour(), 
 			dateTime.GetMinute(), dateTime.GetSecond());
+		SampleLogUpdate(TRUE);
 	}
 
 	HANDLE hFile;
@@ -217,6 +218,7 @@ BOOL CLogFile::ChargeLogWrite(int Chargepoint, BOOL bCharge)
 		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%2d%2d%2d.txt"),
 			dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay(),dateTime.GetHour(), 
 			dateTime.GetMinute(), dateTime.GetSecond());
+		SampleLogUpdate(TRUE);
 	}
 
 	HANDLE hFile;

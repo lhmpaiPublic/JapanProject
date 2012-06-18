@@ -82,7 +82,6 @@ void CMainGdiDlg::Release()
 //|dlg 초기화 
 //|
 //---------------------------------------------------------------
-#include <WinInet.h>
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
 	//========================================
@@ -265,7 +264,7 @@ void CMainGdiDlg::DrawPaint()
 
 //--------------------------------------------------------------
 //|
-//| 버튼 클릭 이벤트 메시지
+//| 급수FLOW 버튼 클릭 이벤트 메시지
 //|
 //---------------------------------------------------------------
 static int looptemp = 0;
@@ -401,7 +400,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 }
 //--------------------------------------------------------------
 //|
-//| 버튼 클릭 이벤트 메시지
+//| Charge FLOW 버튼 클릭 이벤트 메시지
 //|
 //---------------------------------------------------------------
 BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
@@ -833,9 +832,49 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			}break;
 		case CWaterCmdFormat::carddetectflage_pointcheckcarddetect:
 			{
-				dlgWater[ActiveDlg]->Show(SW_HIDE);
-				ActiveDlg = dlgpointcheckcardcharge;
-				dlgWater[dlgpointcheckcardcharge]->Show(SW_SHOW);
+				//============================================
+				// 날짜 시간 얻기 date block
+				//=============================================
+				char tempmakechar[MAX_PATH];
+				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
+				//오늘날짜
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, MAXLEN_DATALEN);
+				CString nowdate=tempmakechar;
+				//CDebugDlg::WriteDebug(nowdate.GetBuffer(0));
+
+
+				//유효 기간 체크
+				LONG64 long64expiredate;
+				LONG64 long64nowdate;
+				HCTypeChanger::stringtolong64(CardShare.expiredate, long64expiredate);
+				HCTypeChanger::stringtolong64(nowdate, long64nowdate);
+
+				LONG64 long64cardpoint;
+				HCTypeChanger::stringtolong64(CardShare.cardpoint, long64cardpoint);
+				if(long64expiredate<long64nowdate && long64cardpoint!=0)
+				{
+					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::expirationcard, NULL);
+					break;
+				}
+
+				//유효기간 갱신
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				//충전 시 유효날자 1년 연장
+				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear()+1,oletime.GetMonth(), oletime.GetDay());
+				//유효 날짜
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, MAXLEN_DATALEN);
+				NFCErrorCode rwerr;
+				//유효날자, 오늘날자 write
+				rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_date, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_date]);
+
+				//날자 block
+				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
+
+// 				dlgWater[ActiveDlg]->Show(SW_HIDE);
+// 				ActiveDlg = dlgpointcheckcardcharge;
+// 				dlgWater[dlgpointcheckcardcharge]->Show(SW_SHOW);
+				SendMessage(hWnd, WM_DLGACTIVEMSG, dlgpointcheckcardcharge, NULL);
 			}break;
 		case CWaterCmdFormat::carddetectflage_chargepurchasepoint:
 			{
@@ -843,16 +882,12 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				// 날짜 시간 얻기 date block
 				//=============================================
 				char tempmakechar[MAX_PATH];
-// 				memset(&tempmakechar[0], 0, MAX_PATH);
-// 				//충전 시 유효날자 2013년 12월 31일 세팅
-// 				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", 2013,12, 31);
-// 				//유효 날짜
-// 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, MAXLEN_DATALEN);
 				//
 				memset(&tempmakechar[0], 0, MAX_PATH);
 				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
 				//오늘날짜
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, MAXLEN_DATALEN);
+
 				CString nowdate=tempmakechar;
 				//CDebugDlg::WriteDebug(nowdate.GetBuffer(0));
 
@@ -867,6 +902,12 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					break;
 				}
 
+				//유효기간 갱신
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				//충전 시 유효날자 1년 연장
+				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear()+1,oletime.GetMonth(), oletime.GetDay());
+				//유효 날짜
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, MAXLEN_DATALEN);
 				//============================================
 				// point block
 				//=============================================
@@ -922,6 +963,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				//날자 block
 				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
+				//기간은 CardShare에 업데이트안함 : 로그파일에서 사용하기 위해서
 
 // 				str=_T("");
 // 				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
@@ -1028,6 +1070,13 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 						SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::expirationcard, NULL);
 						break;
 					}
+
+					//유효기간 갱신
+					memset(&tempmakechar[0], 0, MAX_PATH);
+					//충전 시 유효날자 1년 연장
+					sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear()+1,oletime.GetMonth(), oletime.GetDay());
+					//유효 날짜
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, MAXLEN_DATALEN);
 					//============================================
 					// point block
 					//=============================================
@@ -1126,6 +1175,12 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 						break;
 					}
 
+					//유효기간 갱신
+					memset(&tempmakechar[0], 0, MAX_PATH);
+					//충전 시 유효날자 1년 연장
+					sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear()+1,oletime.GetMonth(), oletime.GetDay());
+					//유효 날짜
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, MAXLEN_DATALEN);
 					//============================================
 					// point block
 					//=============================================
@@ -1196,6 +1251,45 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 			}break;
 		case CWaterCmdFormat::carddetectflage_waterpurchasepointcheck:
 			{
+				//============================================
+				// 날짜 시간 얻기 date block
+				//=============================================
+				char tempmakechar[MAX_PATH];
+				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
+				//오늘날짜
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, MAXLEN_DATALEN);
+				CString nowdate=tempmakechar;
+				//CDebugDlg::WriteDebug(nowdate.GetBuffer(0));
+
+
+				//유효 기간 체크
+				LONG64 long64expiredate;
+				LONG64 long64nowdate;
+				HCTypeChanger::stringtolong64(CardShare.expiredate, long64expiredate);
+				HCTypeChanger::stringtolong64(nowdate, long64nowdate);
+
+				LONG64 long64cardpoint;
+				HCTypeChanger::stringtolong64(CardShare.cardpoint, long64cardpoint);
+				if(long64expiredate<long64nowdate && long64cardpoint!=0)
+				{
+					SendMessage(hWnd, WM_WATERERRORPOP, CErrorPopDlg::expirationcard, NULL);
+					break;
+				}
+
+				//유효기간 갱신
+				memset(&tempmakechar[0], 0, MAX_PATH);
+				//충전 시 유효날자 1년 연장
+				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear()+1,oletime.GetMonth(), oletime.GetDay());
+				//유효 날짜
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], tempmakechar, MAXLEN_DATALEN);
+				NFCErrorCode rwerr;
+				//유효날자, 오늘날자 write
+				rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_date, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_date]);
+
+				//날자 block
+				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
+				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
+
 // 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 // 				ActiveDlg = dlgpointidentify;
 // 				dlgWater[dlgpointidentify]->Show(SW_SHOW);

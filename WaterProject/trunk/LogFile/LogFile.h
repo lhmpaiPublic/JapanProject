@@ -52,7 +52,7 @@ public:
 	//
 	BOOL initLogFile();
 	//
-	BOOL SampleLogUpdate();
+	BOOL SampleLogUpdate(BOOL bReset=FALSE);
 	//
 	BOOL WaterSaleLogWrite(int Usepoint);
 	//
