@@ -186,3 +186,19 @@ BOOL GAFileStream::DirectoryFileFind(CString filename, vecFileStreamString& file
 	} while (FindNextFile(hFile, &FindData));
 	return TRUE;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+CString GAFileStream::XOREncryper(CString packet, CString secretkey)
+{
+	CString encryp=_T("");
+	for(int i = 0, k=0; i < packet.GetLength(); i++)
+	{
+		encryp+=(char)(packet.GetAt(i)^secretkey.GetAt(k));
+		if(++k>secretkey.GetLength())
+			k = 0;
+	}
+	return encryp;
+}
