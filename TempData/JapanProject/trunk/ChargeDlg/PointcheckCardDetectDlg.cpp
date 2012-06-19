@@ -1,0 +1,196 @@
+//  : interface of the CAboutDlg class
+//
+/////////////////////////////////////////////////////////////////////////////
+
+#include "stdafx.h"
+#include "PointcheckCardDetectDlg.h"
+
+CPointcheckCardDetectDlg::CPointcheckCardDetectDlg():
+bDestoryFlag(FALSE),
+AniSelectNum(0),
+hWnd(NULL),
+ShowWin(SW_HIDE),
+dwDlgActiveTime(0)
+{
+
+}
+void CPointcheckCardDetectDlg::init(HWND _hWnd)
+{
+	hWnd = _hWnd;
+}
+
+LRESULT CPointcheckCardDetectDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	// register object for message filtering and idle updates
+	CMessageLoop* pLoop = _Module.GetMessageLoop();
+	ATLASSERT(pLoop != NULL);
+	pLoop->AddMessageFilter(this);
+
+	backimage.push_back(IDB_ZDLGBACK_POINTCHECKCARDDETECT_01);
+
+	CBitmapHandle bit;
+	_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);
+	BITMAP bitmap1;
+	::GetObject(bit, sizeof(BITMAP), &bitmap1); 
+	int imgX = bitmap1.bmWidth;
+	int imgY = bitmap1.bmHeight;
+	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
+	bit.DeleteObject();
+
+	//돌아가기
+	prereturn.Create(m_hWnd, CRect(39, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTCHECKCARDDETECT_BACKGO_02);
+	prereturn.initRgnSuperButton(IDB_ZBTN_BACKGO_02, IDB_ZBTNMASK_03);
+	
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|객체 소멸 함수
+//|
+//---------------------------------------------------------------
+LRESULT CPointcheckCardDetectDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	// unregister message filtering and idle updates
+	CMessageLoop* pLoop = _Module.GetMessageLoop();
+	ATLASSERT(pLoop != NULL);
+	pLoop->RemoveMessageFilter(this);
+	bDestoryFlag=TRUE;
+	if(prereturn.IsWindow())
+		prereturn.DestroyWindow();
+
+	//이미지 ID 제거
+	backimage.clear();
+
+	return 0;
+}
+LRESULT CPointcheckCardDetectDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
+{
+	DestroyWindow();
+	return 0;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CPointcheckCardDetectDlg::PreTranslateMessage(MSG* pMsg)
+{
+	return CWindow::IsDialogMessage(pMsg);
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CPointcheckCardDetectDlg::OnMouseMove(UINT nFlags, CPoint point)
+{
+	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CPointcheckCardDetectDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
+{
+	GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CPointcheckCardDetectDlg::OnEraseBkgnd(CDCHandle dc)
+{
+	// create memory DC
+	if( backimage.size())
+	{
+		CBitmapHandle bit;
+		_GARes::ImageLoad(GetModuleHandle(NULL),backimage[AniSelectNum],_T("PNG"), bit);
+		if(bit)
+		{
+			CDC * pMemDC = new CDC;
+			pMemDC -> CreateCompatibleDC(dc.m_hDC);
+			CBitmap pOldBitmap;
+			//pMemDC -> SetBkColor(RGB(255,0,0));
+			SIZE bmSize;
+			bit.GetSize(bmSize);
+			pOldBitmap = pMemDC -> SelectBitmap(bit);
+			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+			pMemDC -> SelectBitmap(pOldBitmap);
+			delete pMemDC;
+			bit.DeleteObject();
+		}
+	}
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|//Dlg Show
+//|
+//---------------------------------------------------------------
+void CPointcheckCardDetectDlg::Show(int nCmdShow, int _startImage)
+{
+	if(nCmdShow==SW_SHOW && ShowWin != SW_SHOW)
+	{
+		ShowWin = SW_SHOW;
+		ShowWindow(ShowWin);
+		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		{
+			AniSelectNum=_startImage;
+		}
+		//창 생성 타임
+		//dwDlgActiveTime=GetTickCount();
+	}
+	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
+	{
+		ShowWin = SW_HIDE;
+		ShowWindow(ShowWin);
+		if(AniSelectNum>=0 && _startImage < (int)backimage.size())
+		{
+			AniSelectNum=_startImage;
+		}
+		//카드 접속 창이 사라질 때 flage 삭제하고 물 재 판매를 위한 백업
+		CardShare.detectflagebackup=CardShare.detectflage;
+		CardShare.detectflage=CWaterCmdFormat::carddetectflage_none;
+	}
+}
+//--------------------------------------------------------------
+//|
+//|//Dlg destory
+//|
+//---------------------------------------------------------------
+void CPointcheckCardDetectDlg::DlgDestory()
+{
+
+}
+//--------------------------------------------------------------
+//|
+//|//이미지 선택
+//|
+//---------------------------------------------------------------
+void CPointcheckCardDetectDlg::ImageChange(int _ImageNum)
+{
+	if(_ImageNum>=0 && _ImageNum < (int)backimage.size())
+	{
+		AniSelectNum=_ImageNum;
+	}
+}
+//--------------------------------------------------------------
+//|
+//|//배경 애니메이션
+//|
+//---------------------------------------------------------------
+void CPointcheckCardDetectDlg::DrawAnimation()
+{
+
+}
+//--------------------------------------------------------------
+//|
+//|생성 타임 가져오기
+//|
+//---------------------------------------------------------------
+DWORD CPointcheckCardDetectDlg::GetCreateTime()
+{
+	return 0;
+}
