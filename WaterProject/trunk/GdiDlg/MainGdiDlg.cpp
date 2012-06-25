@@ -186,6 +186,20 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	chargecancelcarddetectdlg.Create(hWnd);
 	dlgWater[dlgchargecancelcarddetect]=&chargecancelcarddetectdlg;
 
+	//	Manager mode
+	//관리자 세팅 id 입력창
+	managermaindlg.Create(hWnd);
+	dlgWater[dlgmanagermain]=&managermaindlg;
+	//id 바꾸기
+	manageridchangedlg.Create(hWnd);
+	dlgWater[dlgmanageridchange]=&manageridchangedlg;
+	// id,  business code 설정 선택 화면
+	managersettingselectdlg.Create(hWnd);
+	dlgWater[dlgmanagersettingselect]=&managersettingselectdlg;
+	// business code 입력
+	managerbusinesscodechangedlg.Create(hWnd);
+	dlgWater[dlgmanagerbusinesscodechange]=&managerbusinesscodechangedlg;
+
 	//
 	dlgWater[dlgmanuselect]->Show(SW_SHOW);
 	ActiveDlg = dlgmanuselect;
@@ -554,6 +568,26 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgchargeselectmenu;
 			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
+		}break;
+	}
+	return b;
+}
+//--------------------------------------------------------------
+//|
+//| Charge FLOW 버튼 클릭 이벤트 메시지
+//|
+//---------------------------------------------------------------
+BOOL CMainGdiDlg::ManagerModeButtonClickedMessage(UINT uNotifyCode, int nID)
+{
+	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
+	BOOL b = FALSE;
+	switch(nID)
+	{
+	case IDC_MANAGERMODE_ACTIVE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanagermain;
+			dlgWater[dlgmanagermain]->Show(SW_SHOW);
 		}break;
 	}
 	return b;

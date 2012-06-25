@@ -32,7 +32,12 @@ static enum DlgKind{
 	dlgchargepurchasepoint=0x20,
 	dlgchargetotalpoint=0x21,
 	dlgwaterflushing=0x22,
-	dlgchargecancelcarddetect=0x23
+	dlgchargecancelcarddetect=0x23,
+	//manager dlg
+	dlgmanagermain=0x31,
+	dlgmanagersettingselect=0x32,
+	dlgmanageridchange=0x33,
+	dlgmanagerbusinesscodechange=0x34
 };
 
 //초기 메뉴 선택 창
@@ -85,6 +90,16 @@ static enum DlgKind{
 #include "WaterFlushingDlg.h"
 //충전 취소 카드 접촉 분리
 #include "../ChargeDlg/ChargeCancelCardDetectDlg.h"
+
+//관리자모드
+//관리자모드 세팅 첫창(id 입력 확인)
+#include "../ManagerMode/ManagerMainDlg.h"
+//
+#include "../ManagerMode/ManagerSettingSelectDlg.h"
+//
+#include "../ManagerMode/ManagerIdChangeDlg.h"
+//
+#include "../ManagerMode/ManagerBusinessCodeChangeDlg.h"
 
 //
 //총괄 창

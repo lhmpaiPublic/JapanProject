@@ -61,6 +61,12 @@ class CMainGdiDlg
 	//charge cancel 카드 detect
 	CChargeCancelCardDetectDlg chargecancelcarddetectdlg;
 
+	//관리자모드
+	CManagerMainDlg managermaindlg;
+	CManagerIdChangeDlg manageridchangedlg;
+	CManagerSettingSelectDlg managersettingselectdlg;
+	CManagerBusinessCodeChangeDlg managerbusinesscodechangedlg;
+
 	//에러 창 UI
 	CErrorPopDlg* dlgError;
 	//충전 에러장 UI
@@ -180,6 +186,8 @@ public:
 	virtual BOOL ButtonClickedMessage(UINT uNotifyCode, int nID);
 	//charge button click message
 	virtual BOOL ChargeButtonClickedMessage(UINT uNotifyCode, int nID);
+	//manager mode button click message
+	virtual BOOL ManagerModeButtonClickedMessage(UINT uNotifyCode, int nID);
 	//
 	virtual BOOL WaterErrorPopMessage(UINT uNotifyCode, WPARAM wParam);
 	//

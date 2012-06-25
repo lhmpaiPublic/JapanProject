@@ -23,6 +23,7 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		MESSAGE_HANDLER(WM_BUTTONLICKMSG, OnButtonClickedEvent)
 		MESSAGE_HANDLER(WM_CHARGEBUTTONLICKMSG, OnChargeButtonClickedEvent)
+		MESSAGE_HANDLER(WM_MANAGERMODEBUTTONLICKMSG, OnManagerModeButtonClickedEvent)
 		MESSAGE_HANDLER(WM_WATERERRORPOP, OnWaterErrorPopEvent)
 		MESSAGE_HANDLER(WM_DLGACTIVEMSG, OnDlgActiveMsgEvent)
 		MESSAGE_HANDLER(WM_CHARGEERRORPOP, OnChargeErrorPopEvent)
@@ -53,6 +54,9 @@ public:
 	LRESULT OnButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//charge button event
 	LRESULT OnChargeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+
+	//manager mode button event
+	LRESULT OnManagerModeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//======================================================//
 	//			종료 함수
 	//======================================================//

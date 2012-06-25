@@ -141,9 +141,9 @@ void CManuSelectDlg::OnLButtonDown(UINT nFlags, CPoint point)
 {
 	if((point.x>0 && point.x < 50) && point.y < 50)
 		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_CLOSE);
-	if((point.x>100 && point.x < 150) && point.y < 50)
-		GetParent().PostMessage(WM_BUTTONLICKMSG, IDC_TESTID_REGULARFLUSHING);
-	if((point.x>750 && point.x < 800)  && point.y < 50)
+	if((point.x>710 && point.x < 760) && (point.y > 50 && point.y < 80))
+		GetParent().PostMessage(WM_MANAGERMODEBUTTONLICKMSG, IDC_MANAGERMODE_ACTIVE);
+	if((point.x>100 && point.x < 300)  && point.y < 50)
 		CDebugDlg::ShowDebug();
 }
 //--------------------------------------------------------------

@@ -122,6 +122,17 @@ LRESULT CMainDlg::OnChargeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*
 //|
 //|
 //---------------------------------------------------------------
+LRESULT CMainDlg::OnManagerModeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(maingdi.ManagerModeButtonClickedMessage(uMsg,wParam)==FALSE)
+		SetMsgHandled(FALSE);
+	return S_OK;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
 LRESULT CMainDlg::OnDlgActiveMsgEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	if(maingdi.DlgActiveMessage(uMsg,wParam)==FALSE)

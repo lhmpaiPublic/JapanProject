@@ -42,7 +42,7 @@ BEGIN
 END
 
 IDD_MODALDLG DIALOG  0, 0, 524, 249
-STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_SYSMENU
+STYLE DS_SETFONT | WS_POPUP | WS_SYSMENU
 FONT 8, "MS Shell Dlg"
 BEGIN
 END
@@ -180,6 +180,10 @@ IDB_ZPOP_CARDPROBLEMCALLCENTER PNG                     "res\\zCDlgImage\\pop_car
 IDB_ZPOP_CHARGECANCELIDENTITY PNG                     "res\\zCDlgImage\\pop_chargecancelidentity.png"
 IDB_ZPOP_OVERCHARGEPOINT PNG                     "res\\zCDlgImage\\pop_overchargepoint.png"
 IDB_DLGBACK_WATERFLUSHING_01 PNG                     "res\\DlgImage\\back_waterflushing_01.png"
+IDB_MDLGBACK_MANAGERIDCHANGE_01 PNG                     "res\\mMDlgImage\\back_manageridchange_01.png"
+IDB_MDLGBACK_MANAGERMAIN_01 PNG                     "res\\mMDlgImage\\back_managermain_01.png"
+IDB_MDLGBACK_MANAGERSETTINGSELECT_01 PNG                     "res\\mMDlgImage\\back_managersettingselect_01.png"
+IDB_MDLGBACK_MAMAGERBUSINESSCODECHANGE_01 PNG                     "res\\mMDlgImage\\back_namagerbusinesscodechange_01.png"
 #endif    // ÇÑ±¹¾î resources
 /////////////////////////////////////////////////////////////////////////////
 
