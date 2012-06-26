@@ -13,6 +13,8 @@
 #define MAXLEN_CHARGEINPUTID 4
 #define MAXLEN_CARDBLOCK 16
 #define MAXLEN_DATALEN 8
+#define MAXLEN_MANAGERID 8
+#define MAXLEN_BUSINESSCODE 4
 
 class CWaterCmdFormat
 {

@@ -872,6 +872,38 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="mMBtnImage"
+				>
+				<File
+					RelativePath=".\res\mMBtnImage\backgo.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\mMBtnImage\businesscodechange.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\mMBtnImage\idchange.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\mMBtnImage\ok.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="mMBtnMask"
+				>
+				<File
+					RelativePath=".\res\mMBtnMask\01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\mMBtnMask\02.png"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="GdiDlg"

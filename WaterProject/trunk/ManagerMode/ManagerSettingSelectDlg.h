@@ -17,33 +17,11 @@ class CManagerSettingSelectDlg : public CDialogImpl<CManagerSettingSelectDlg>,pu
 
 	//뒤로
 	CSuperButton prereturn;
-	//카드 충전
-	CSuperButton cardcharge;
+	//
+	CSuperButton idchange;
+	//
+	CSuperButton businesscodechange;
 
-	//clear
-	CSuperButton number_clear;
-	//decide
-	CSuperButton number_decide;
-	//0
-	CSuperButton number_0;
-	//1
-	CSuperButton number_1;
-	//2
-	CSuperButton number_2;
-	//3
-	CSuperButton number_3;
-	//4
-	CSuperButton number_4;
-	//5
-	CSuperButton number_5;
-	//6
-	CSuperButton number_6;
-	//7
-	CSuperButton number_7;
-	//8
-	CSuperButton number_8;
-	//9
-	CSuperButton number_9;
 	//
 	BOOL bDestoryFlag;
 	//
@@ -52,9 +30,6 @@ class CManagerSettingSelectDlg : public CDialogImpl<CManagerSettingSelectDlg>,pu
 	LOGFONT fontinfo;
 	//폰트 칼라
 	COLORREF fontcolor;
-	//money
-	byte chargemoney[MAXLEN_MAXMONEY];
-	int chargelen;
 	//창이 활성화 타임
 	DWORD dwDlgActiveTime;
 public:

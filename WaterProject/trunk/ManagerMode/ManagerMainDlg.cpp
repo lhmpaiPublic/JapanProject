@@ -38,12 +38,12 @@ LRESULT CManagerMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /
 	bit.DeleteObject();
 
 	//돌아가기
-	prereturn.Create(m_hWnd, CRect(39, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTPURCHASEIDENTITY_BACKGO_01);
-	prereturn.initRgnSuperButton(IDB_ZBTN_BACKGO_01, IDB_ZBTNMASK_02);
+	prereturn.Create(m_hWnd, CRect(251, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MBTN_MANAGERMAIN_BACKGO);
+	prereturn.initRgnSuperButton(IDB_MBTN_BACKGO, IDB_MBTNMASK_02);
 
 	//카드 충전
-	cardcharge.Create(m_hWnd, CRect(421, 368, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTPURCHASEIDENTITY_CARDCHARGE);
-	cardcharge.initRgnSuperButton(IDB_ZBTN_CARDCHARGE, IDB_ZBTNMASK_02);
+	ok.Create(m_hWnd, CRect(40, 396, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MBTN_MANAGERMAIN_OK);
+	ok.initRgnSuperButton(IDB_MBTN_OK, IDB_MBTNMASK_02);
 
 	//clear
 	number_clear.Create(m_hWnd, CRect(484, 274, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR);
@@ -116,8 +116,8 @@ LRESULT CManagerMainDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 	bDestoryFlag=TRUE;
 	if(prereturn.IsWindow())
 		prereturn.DestroyWindow();
-	if(cardcharge.IsWindow())
-		cardcharge.DestroyWindow();
+	if(ok.IsWindow())
+		ok.DestroyWindow();
 
 	if(number_clear.IsWindow())
 		number_clear.DestroyWindow();
@@ -192,41 +192,29 @@ void CManagerMainDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wn
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_8:
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
 		{
-			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&chargelen==0) break;
-			if((chargelen<MAXLEN_MAXMONEY))
+			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&chargemanageridlen==0) break;
+			if((chargemanageridlen<MAXLEN_MANAGERID))
 			{
-				chargemoney[chargelen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
+				chargemanagerid[chargemanageridlen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
 				InvalidateRect(NULL);
-				//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-				//UpdateWindow();
 			}
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR:
 		{
-			chargelen=0;
-			ChargeShare.PurchasePoint=_T("0");
+			chargemanageridlen=0;
 			//
-			cardcharge.EnableWindow(FALSE);
 			InvalidateRect(NULL);
-			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
 		{
-			ChargeShare.PurchaseMoney= HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
-			ChargeShare.PurchasePoint= HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
-			//
-			cardcharge.EnableWindow(TRUE);
 			InvalidateRect(NULL);
-			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	default:
 		{
-			GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);
+			GetParent().PostMessage(WM_MANAGERMODEBUTTONLICKMSG, nID);
 		}break;
 	}
 }
@@ -275,14 +263,9 @@ void CManagerMainDlg::Show(int nCmdShow, int _startImage)
 		{
 			AniSelectNum=_startImage;
 		}
-		//money 입력 데이터
-		memset(&chargemoney[0], 0, MAXLEN_MAXMONEY);
-		chargelen=0;
-		ChargeShare.PurchasePoint=_T("0");
-		//창 생성 타임
-		//dwDlgActiveTime=GetTickCount();
-		//
-		cardcharge.EnableWindow(FALSE);
+		//id 입력 데이터
+		memset(&chargemanagerid[0], 0, MAXLEN_MANAGERID);
+		chargemanageridlen=0;
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -326,18 +309,21 @@ void CManagerMainDlg::DrawAnimation()
 }
 void CManagerMainDlg::DrawWhiteText(CDC* pDC)
 {
+	CBrush brush;
+	brush.CreateSolidBrush(RGB(255, 0, 0));
+	pDC->FillRect(CRect(138,159,437,245), brush);
 	CFont font;
 	font.CreateFontIndirect(&fontinfo);
 	int nOldMode = pDC->SetBkMode(TRANSPARENT);
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//구입 금액
-	CString money=_T("0");
-	if(chargelen>0)
-		money = HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
-	pDC->DrawText (money, -1, CRect(233,109,397,149), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
-	//구입 포인트
-	pDC->DrawText (ChargeShare.PurchasePoint, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	CString id=_T("");
+	for (int i = 0; i < chargemanageridlen; i++)
+	{
+		id+=_T("*");
+	}
+	pDC->DrawText (id, -1, CRect(138,159,435,245), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);
 	pDC->SetBkMode(nOldMode);

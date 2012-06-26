@@ -589,6 +589,54 @@ BOOL CMainGdiDlg::ManagerModeButtonClickedMessage(UINT uNotifyCode, int nID)
 			ActiveDlg = dlgmanagermain;
 			dlgWater[dlgmanagermain]->Show(SW_SHOW);
 		}break;
+	case IDC_MBTN_MANAGERMAIN_OK:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanagersettingselect;
+			dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+		}break;
+	case IDC_MBTN_MANAGERSETTINGSELECT_IDCHANGE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanageridchange;
+			dlgWater[dlgmanageridchange]->Show(SW_SHOW);
+		}break;
+	case IDC_MBTN_MANAGERSETTINGSELECT_BUSINESSCODECHANGE:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanagerbusinesscodechange;
+			dlgWater[dlgmanagerbusinesscodechange]->Show(SW_SHOW);
+		}break;
+	case IDC_MBTN_MANAGERSETTINGSELECT_BACKGO:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+		}break;
+	case IDC_MBTN_MANAGERIDCHANGE_BACKGO:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanagersettingselect;
+			dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+		}break;
+	case IDC_MBTN_MANAGERIDCHANGE_OK:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanagersettingselect;
+			dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+		}break;
+	case IDC_MBTN_MANAGERBUSINESSCODECHANGE_BACKGO:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanagersettingselect;
+			dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+		}break;
+	case IDC_MBTN_MANAGERBUSINESSCODECHANGE_OK:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanagersettingselect;
+			dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+		}break;
 	}
 	return b;
 }

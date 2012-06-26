@@ -17,8 +17,8 @@ class CManagerIdChangeDlg : public CDialogImpl<CManagerIdChangeDlg>,public IMain
 
 	//뒤로
 	CSuperButton prereturn;
-	//카드 충전
-	CSuperButton cardcharge;
+	//ok
+	CSuperButton ok;
 
 	//clear
 	CSuperButton number_clear;
@@ -53,8 +53,8 @@ class CManagerIdChangeDlg : public CDialogImpl<CManagerIdChangeDlg>,public IMain
 	//폰트 칼라
 	COLORREF fontcolor;
 	//money
-	byte chargemoney[MAXLEN_MAXMONEY];
-	int chargelen;
+	byte managerid[MAXLEN_MAXMONEY];
+	int manageridlen;
 	//창이 활성화 타임
 	DWORD dwDlgActiveTime;
 public:

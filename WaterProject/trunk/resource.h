@@ -100,6 +100,13 @@
 #define IDB_MDLGBACK_MANAGERSETTINGSELECT_01 296
 #define IDB_MDLGBACK_Ma                 298
 #define IDB_MDLGBACK_MAMAGERBUSINESSCODECHANGE_01 298
+#define IDB_MBTN_BACKGO                 299
+#define IDB_MBTN_BUSINESSCODECHANGE     300
+#define IDB_MBTN_IDCHANGE               301
+#define IDB_MBTN_OK                     302
+#define IDB_MBTNMASK_01                 303
+#define IDB_PNG2                        304
+#define IDB_MBTNMASK_02                 304
 #define IDC_LIST_DEBUGMESSAGE           1000
 #define IDC_BUTTON1                     1001
 #define IDC_BUT_MESSAGECLEAR            1001
@@ -109,7 +116,7 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        299
+#define _APS_NEXT_RESOURCE_VALUE        305
 #define _APS_NEXT_COMMAND_VALUE         32772
 #define _APS_NEXT_CONTROL_VALUE         1002
 #define _APS_NEXT_SYMED_VALUE           101

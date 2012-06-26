@@ -18,7 +18,7 @@ class CManagerBusinessCodeChangeDlg : public CDialogImpl<CManagerBusinessCodeCha
 	//뒤로
 	CSuperButton prereturn;
 	//카드 충전
-	CSuperButton cardcharge;
+	CSuperButton ok;
 
 	//clear
 	CSuperButton number_clear;
@@ -53,8 +53,8 @@ class CManagerBusinessCodeChangeDlg : public CDialogImpl<CManagerBusinessCodeCha
 	//폰트 칼라
 	COLORREF fontcolor;
 	//money
-	byte chargemoney[MAXLEN_MAXMONEY];
-	int chargelen;
+	byte businesscode[MAXLEN_MAXMONEY];
+	int businesscodelen;
 	//창이 활성화 타임
 	DWORD dwDlgActiveTime;
 public:
