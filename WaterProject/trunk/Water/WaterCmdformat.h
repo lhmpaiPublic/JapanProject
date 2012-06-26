@@ -141,12 +141,12 @@ extern CardSharData CardShare;
 
 struct ChargePurchaseShareData{
 	CString CardSerialNum;
-	CString ChargeId;
 	CString PurchaseMoney;
 	CString PurchasePoint;
 	CString BeforePoint;
 	CString TotalPoint;
 };
 extern ChargePurchaseShareData ChargeShare;
+
 #endif //__WATERCMDFORMAT_74F736E25AB94b5dA789E4730F58F2A1_H__
 

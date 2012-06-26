@@ -52,11 +52,16 @@ class CManagerIdChangeDlg : public CDialogImpl<CManagerIdChangeDlg>,public IMain
 	LOGFONT fontinfo;
 	//폰트 칼라
 	COLORREF fontcolor;
-	//money
-	byte managerid[MAXLEN_MAXMONEY];
-	int manageridlen;
+	//manager id
+	byte newmanagerid[MAXLEN_MANAGERID];
+	int newmanageridlen;
+	byte newagainmanagerid[MAXLEN_MANAGERID];
+	int newagainmanageridlen;
 	//창이 활성화 타임
 	DWORD dwDlgActiveTime;
+
+	vector<CRect> inputarea;
+	UINT areaset;
 public:
 	//이미지
 	static enum BackgrandSelect{
@@ -72,6 +77,7 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnCloseCmd)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MSG_WM_MOUSEMOVE(OnMouseMove)
+		MSG_WM_LBUTTONDOWN(OnLButtonDown)
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
@@ -156,4 +162,10 @@ public:
 	virtual void DrawAnimation();
 	//
 	void DrawWhiteText(CDC* pDC);
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	void OnLButtonDown(UINT nFlags, CPoint point);
 };

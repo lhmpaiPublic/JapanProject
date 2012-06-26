@@ -170,7 +170,6 @@ void CChargeSelectManuDlg::Show(int nCmdShow, int _startImage)
 		CardShare.flowflage = CWaterCmdFormat::flowflage_charge;
 		//충전 저장 객체 초기화
 		ChargeShare.CardSerialNum=_T("0");
-		ChargeShare.ChargeId=_T("0");
 		ChargeShare.PurchaseMoney=_T("0");
 		ChargeShare.BeforePoint=_T("0");
 		ChargeShare.PurchasePoint=_T("0");

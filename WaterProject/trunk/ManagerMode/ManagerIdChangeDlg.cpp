@@ -11,6 +11,9 @@ AniSelectNum(0),
 hWnd(NULL),
 ShowWin(SW_HIDE),
 dwDlgActiveTime(0)
+,areaset(0)
+,newmanageridlen(0)
+,newagainmanageridlen(0)
 {
 
 }
@@ -37,6 +40,9 @@ LRESULT CManagerIdChangeDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPAR
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
 	bit.DeleteObject();
 
+	//영역
+	inputarea.push_back(CRect(160, 116, 437, 183));
+	inputarea.push_back(CRect(160, 250, 437, 317));
 	//돌아가기
 	prereturn.Create(m_hWnd, CRect(251, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MBTN_MANAGERIDCHANGE_BACKGO);
 	prereturn.initRgnSuperButton(IDB_MBTN_BACKGO, IDB_MBTNMASK_02);
@@ -147,6 +153,7 @@ LRESULT CManagerIdChangeDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 	//이미지 ID 제거
 	backimage.clear();
 
+	inputarea.clear();
 	return 0;
 }
 LRESULT CManagerIdChangeDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -192,18 +199,30 @@ void CManagerIdChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindo
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_8:
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
 		{
-			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&manageridlen==0) break;
-			if((manageridlen<MAXLEN_MANAGERID))
+			if(areaset == 0 && (newmanageridlen<MAXLEN_MANAGERID))
 			{
-				managerid[manageridlen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
+				if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&newmanageridlen==0) break;
+				newmanagerid[newmanageridlen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
 				InvalidateRect(NULL);
-				//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-				//UpdateWindow();
+			}
+			else if(areaset == 1 && (newagainmanageridlen<MAXLEN_MANAGERID))
+			{
+				if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&newagainmanageridlen==0) break;
+				newagainmanagerid[newagainmanageridlen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
+				InvalidateRect(NULL);
 			}
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR:
 		{
+			if(areaset == 0)
+			{
+				newmanageridlen=0;
+			}
+			else if(areaset == 1 )
+			{
+				newagainmanageridlen=0;
+			}
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			//UpdateWindow();
@@ -216,10 +235,31 @@ void CManagerIdChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindo
 			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
+	case IDC_MBTN_MANAGERIDCHANGE_OK:
+		{
+
+		}
 	default:
 		{
 			GetParent().PostMessage(WM_MANAGERMODEBUTTONLICKMSG, nID);
 		}break;
+	}
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CManagerIdChangeDlg::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	UINT backuparea = areaset;
+	if((point.x>inputarea[0].left&& point.x < inputarea[0].right) && (point.y > inputarea[0].top && point.y < inputarea[0].bottom))
+		areaset = 0;
+	else if((point.x>inputarea[1].left&& point.x < inputarea[1].right) && (point.y > inputarea[1].top && point.y < inputarea[1].bottom))
+		areaset = 1;
+	if(backuparea != areaset)
+	{
+		InvalidateRect(NULL);
 	}
 }
 //--------------------------------------------------------------
@@ -243,7 +283,7 @@ BOOL CManagerIdChangeDlg::OnEraseBkgnd(CDCHandle dc)
 			SIZE bmSize;
 			bit.GetSize(bmSize);
 			pOldBitmap = pMemDC -> SelectBitmap(bit);
-			//DrawWhiteText(pMemDC);
+			DrawWhiteText(pMemDC);
 			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 			pMemDC -> SelectBitmap(pOldBitmap);
 			delete pMemDC;
@@ -268,8 +308,11 @@ void CManagerIdChangeDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//id 입력 데이터
-		memset(&managerid[0], 0, MAXLEN_MANAGERID);
-		manageridlen=0;
+		memset(&newmanagerid[0], 0, MAXLEN_MANAGERID);
+		memset(&newagainmanagerid[0], 0, MAXLEN_MANAGERID);
+		newmanageridlen=0;
+		newagainmanageridlen=0;
+		areaset=0;
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -313,21 +356,25 @@ void CManagerIdChangeDlg::DrawAnimation()
 }
 void CManagerIdChangeDlg::DrawWhiteText(CDC* pDC)
 {
-// 	CFont font;
-// 	font.CreateFontIndirect(&fontinfo);
-// 	int nOldMode = pDC->SetBkMode(TRANSPARENT);
-// 	pDC->SetTextColor(fontcolor);
-// 	HFONT hOldFont  = pDC->SelectFont (font);
-// 	//구입 금액
-// 	CString money=_T("0");
-// 	if(manageridlen>0)
-// 		money = HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
-// 	pDC->DrawText (money, -1, CRect(233,109,397,149), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
-// 	//구입 포인트
-// 	pDC->DrawText (ChargeShare.PurchasePoint, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
-// 
-// 	pDC->SelectFont (hOldFont);
-// 	pDC->SetBkMode(nOldMode);
+	CBrush brush;
+	brush.CreateSolidBrush(RGB(255, 0, 0));
+	pDC->FillRect(inputarea[areaset], brush);
+	CFont font;
+	font.CreateFontIndirect(&fontinfo);
+	int nOldMode = pDC->SetBkMode(TRANSPARENT);
+	pDC->SetTextColor(fontcolor);
+	HFONT hOldFont  = pDC->SelectFont (font);
+
+	//
+	CString id=_T("");
+	id = PWViewString.Left(newmanageridlen);
+	pDC->DrawText (id, -1, inputarea[0], DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	id = _T("");
+	id = PWViewString.Left(newagainmanageridlen);
+	pDC->DrawText (id, -1, inputarea[1], DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+
+	pDC->SelectFont (hOldFont);
+	pDC->SetBkMode(nOldMode);
 }
 //--------------------------------------------------------------
 //|

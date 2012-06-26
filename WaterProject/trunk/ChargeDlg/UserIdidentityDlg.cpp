@@ -192,8 +192,8 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 	case IDC_ZBTN_USERIDIDENTITY_8:
 	case IDC_ZBTN_USERIDIDENTITY_9:
 		{
-			if(useridlen<MAXLEN_CHARGEINPUTID)
-				userid[useridlen++]=nID-IDC_ZBTN_USERIDIDENTITY_0;
+			if(managridlen<MAXLEN_CHARGEINPUTID)
+				managrid[managridlen++]=nID-IDC_ZBTN_USERIDIDENTITY_0;
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			//UpdateWindow();
@@ -202,7 +202,7 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 		}break;
 	case IDC_ZBTN_USERIDIDENTITY_CLEAR:
 		{
-			useridlen=0;
+			managridlen=0;
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			//UpdateWindow();
@@ -210,7 +210,6 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 		}break;
 	case IDC_ZBTN_USERIDIDENTITY_DECIDE:
 		{
-			ChargeShare.ChargeId= HCTypeChanger::byteTostringValueback(userid, useridlen);
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	default:
@@ -265,8 +264,8 @@ void CUserIdidentityDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//id
-		memset(&userid[0], 0, MAXLEN_CHARGEINPUTID);
-		useridlen=0;
+		memset(&managrid[0], 0, MAXLEN_CHARGEINPUTID);
+		managridlen=0;
 		//창 생성 타임
 		//dwDlgActiveTime=GetTickCount();
 	}
@@ -324,8 +323,7 @@ void CUserIdidentityDlg::DrawWhiteText(CDC* pDC)
 	HFONT hOldFont  = pDC->SelectFont (font);
 	//아이디
 	CString id=_T("");
-	if(useridlen>0)
-		id = HCTypeChanger::Changbytetostring(userid, useridlen);
+	id = PWViewString.Left(managridlen);
 	pDC->DrawText (id, -1, CRect(140,163,437,246), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);

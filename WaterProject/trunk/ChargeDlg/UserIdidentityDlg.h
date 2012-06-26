@@ -53,8 +53,8 @@ class CUserIdidentityDlg : public CDialogImpl<CUserIdidentityDlg>,public IMainGd
 	//폰트 칼라
 	COLORREF fontcolor;
 	//id
-	byte userid[MAXLEN_CHARGEINPUTID];
-	int useridlen;
+	byte managrid[MAXLEN_CHARGEINPUTID];
+	int managridlen;
 	//창이 활성화 타임
 	DWORD dwDlgActiveTime;
 public:

@@ -14,6 +14,8 @@ SharData GlobalShare;
 CardSharData CardShare;
 //충전 FLOW 공유 데이터
 ChargePurchaseShareData ChargeShare;
+//
+CString PWViewString = _T("********");
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -739,6 +741,8 @@ DWORD WINAPI CMainGdiDlg::ThreadProcess(LPVOID lpArg)
 //---------------------------------------------------------------
 void CMainGdiDlg::MainThreadFunc()
 {
+	if(dlgWater.IsEmpty())
+		return ;
 	if(dlgWater[ActiveDlg])
 		dlgWater[ActiveDlg]->DrawAnimation();
 	//충전에서 판매로 복귀 5초 후

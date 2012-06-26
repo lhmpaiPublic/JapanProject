@@ -11,6 +11,9 @@ AniSelectNum(0),
 hWnd(NULL),
 ShowWin(SW_HIDE),
 dwDlgActiveTime(0)
+,businesscodelen(0)
+,newbusinesscodelen(0)
+,newagainbusinesscodelen(0)
 {
 
 }
@@ -36,6 +39,11 @@ LRESULT CManagerBusinessCodeChangeDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wPar
 	int imgY = bitmap1.bmHeight;
 	SetWindowPos( NULL, 0, 0, imgX, imgY, 0);
 	bit.DeleteObject();
+
+	//영역
+	inputarea.push_back(CRect(160, 90, 437, 157));
+	inputarea.push_back(CRect(160, 183, 437, 249));
+	inputarea.push_back(CRect(160, 275, 437, 341));
 
 	//돌아가기
 	prereturn.Create(m_hWnd, CRect(251, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MBTN_MANAGERBUSINESSCODECHANGE_BACKGO);
@@ -147,6 +155,7 @@ LRESULT CManagerBusinessCodeChangeDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*
 	//이미지 ID 제거
 	backimage.clear();
 
+	inputarea.clear();
 	return 0;
 }
 LRESULT CManagerBusinessCodeChangeDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -192,19 +201,40 @@ void CManagerBusinessCodeChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int n
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_8:
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
 		{
-			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&businesscodelen==0) break;
-			if((businesscodelen<MAXLEN_BUSINESSCODE))
+			if(areaset == 0 && (businesscodelen<MAXLEN_BUSINESSCODE))
 			{
+				if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&businesscodelen==0) break;
 				businesscode[businesscodelen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
 				InvalidateRect(NULL);
-				//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-				//UpdateWindow();
+			}
+			else if(areaset == 1 && (newbusinesscodelen<MAXLEN_BUSINESSCODE))
+			{
+				if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&newbusinesscodelen==0) break;
+				newbusinesscode[newbusinesscodelen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
+				InvalidateRect(NULL);
+			}
+			else if(areaset == 2 && (newagainbusinesscodelen<MAXLEN_BUSINESSCODE))
+			{
+				if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&newagainbusinesscodelen==0) break;
+				newagainbusinesscode[newagainbusinesscodelen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
+				InvalidateRect(NULL);
 			}
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR:
 		{
-			businesscodelen=0;
+			if(areaset == 0)
+			{
+				businesscodelen=0;
+			}
+			else if(areaset == 1 )
+			{
+				newbusinesscodelen=0;
+			}
+			else if(areaset == 2)
+			{
+				newagainbusinesscodelen=0;
+			}
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 			//UpdateWindow();
@@ -217,10 +247,33 @@ void CManagerBusinessCodeChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int n
 			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
+	case IDC_MBTN_MANAGERIDCHANGE_OK:
+		{
+
+		}
 	default:
 		{
 			GetParent().PostMessage(WM_MANAGERMODEBUTTONLICKMSG, nID);
 		}break;
+	}
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CManagerBusinessCodeChangeDlg::OnLButtonDown(UINT nFlags, CPoint point)
+{
+	UINT backuparea = areaset;
+	if((point.x>inputarea[0].left&& point.x < inputarea[0].right) && (point.y > inputarea[0].top && point.y < inputarea[0].bottom))
+		areaset = 0;
+	else if((point.x>inputarea[1].left&& point.x < inputarea[1].right) && (point.y > inputarea[1].top && point.y < inputarea[1].bottom))
+		areaset = 1;
+	else if((point.x>inputarea[2].left&& point.x < inputarea[2].right) && (point.y > inputarea[2].top && point.y < inputarea[2].bottom))
+		areaset = 2;
+	if(backuparea != areaset)
+	{
+		InvalidateRect(NULL);
 	}
 }
 //--------------------------------------------------------------
@@ -244,7 +297,7 @@ BOOL CManagerBusinessCodeChangeDlg::OnEraseBkgnd(CDCHandle dc)
 			SIZE bmSize;
 			bit.GetSize(bmSize);
 			pOldBitmap = pMemDC -> SelectBitmap(bit);
-			//DrawWhiteText(pMemDC);
+			DrawWhiteText(pMemDC);
 			dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 			pMemDC -> SelectBitmap(pOldBitmap);
 			delete pMemDC;
@@ -271,6 +324,10 @@ void CManagerBusinessCodeChangeDlg::Show(int nCmdShow, int _startImage)
 		//businesscode 입력 데이터
 		memset(&businesscode[0], 0, MAXLEN_BUSINESSCODE);
 		businesscodelen=0;
+		memset(&newbusinesscode[0], 0, MAXLEN_BUSINESSCODE);
+		newbusinesscodelen=0;
+		memset(&newagainbusinesscode[0], 0, MAXLEN_BUSINESSCODE);
+		newagainbusinesscodelen=0;
 		//창 생성 타임
 		//dwDlgActiveTime=GetTickCount();
 		//
@@ -317,21 +374,28 @@ void CManagerBusinessCodeChangeDlg::DrawAnimation()
 }
 void CManagerBusinessCodeChangeDlg::DrawWhiteText(CDC* pDC)
 {
-// 	CFont font;
-// 	font.CreateFontIndirect(&fontinfo);
-// 	int nOldMode = pDC->SetBkMode(TRANSPARENT);
-// 	pDC->SetTextColor(fontcolor);
-// 	HFONT hOldFont  = pDC->SelectFont (font);
-// 	//구입 금액
-// 	CString money=_T("0");
-// 	if(chargelen>0)
-// 		money = HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
-// 	pDC->DrawText (money, -1, CRect(233,109,397,149), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
-// 	//구입 포인트
-// 	pDC->DrawText (ChargeShare.PurchasePoint, -1, CRect(233,221,397,262), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
-// 
-// 	pDC->SelectFont (hOldFont);
-// 	pDC->SetBkMode(nOldMode);
+	CBrush brush;
+	brush.CreateSolidBrush(RGB(255, 0, 0));
+	pDC->FillRect(inputarea[areaset], brush);
+	CFont font;
+	font.CreateFontIndirect(&fontinfo);
+	int nOldMode = pDC->SetBkMode(TRANSPARENT);
+	pDC->SetTextColor(fontcolor);
+	HFONT hOldFont  = pDC->SelectFont (font);
+
+	//
+	CString id=_T("");
+	id = PWViewString.Left(businesscodelen);
+	pDC->DrawText (id, -1, inputarea[0], DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	id = _T("");
+	id = PWViewString.Left(newbusinesscodelen);
+	pDC->DrawText (id, -1, inputarea[1], DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+	id = _T("");
+	id = PWViewString.Left(newagainbusinesscodelen);
+	pDC->DrawText (id, -1, inputarea[2], DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
+
+	pDC->SelectFont (hOldFont);
+	pDC->SetBkMode(nOldMode);
 }
 //--------------------------------------------------------------
 //|

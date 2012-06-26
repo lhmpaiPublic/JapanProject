@@ -53,8 +53,8 @@ class CManagerMainDlg : public CDialogImpl<CManagerMainDlg>,public IMainGdiDlg, 
 	//폰트 칼라
 	COLORREF fontcolor;
 	//충전 관리자 id 숫자
-	byte chargemanagerid[MAXLEN_MANAGERID];
-	int chargemanageridlen;
+	byte managerid[MAXLEN_MANAGERID];
+	int manageridlen;
 	//창이 활성화 타임
 	DWORD dwDlgActiveTime;
 public:

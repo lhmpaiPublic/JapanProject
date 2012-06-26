@@ -192,17 +192,17 @@ void CManagerMainDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wn
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_8:
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
 		{
-			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&chargemanageridlen==0) break;
-			if((chargemanageridlen<MAXLEN_MANAGERID))
+			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&manageridlen==0) break;
+			if((manageridlen<MAXLEN_MANAGERID))
 			{
-				chargemanagerid[chargemanageridlen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
+				managerid[manageridlen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
 				InvalidateRect(NULL);
 			}
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_CLEAR:
 		{
-			chargemanageridlen=0;
+			manageridlen=0;
 			//
 			InvalidateRect(NULL);
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
@@ -264,8 +264,9 @@ void CManagerMainDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//id 입력 데이터
-		memset(&chargemanagerid[0], 0, MAXLEN_MANAGERID);
-		chargemanageridlen=0;
+		manageridlen=0;
+		memset(&managerid[0], 0, MAXLEN_MANAGERID);
+		manageridlen=0;
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -309,20 +310,14 @@ void CManagerMainDlg::DrawAnimation()
 }
 void CManagerMainDlg::DrawWhiteText(CDC* pDC)
 {
-	CBrush brush;
-	brush.CreateSolidBrush(RGB(255, 0, 0));
-	pDC->FillRect(CRect(138,159,437,245), brush);
 	CFont font;
 	font.CreateFontIndirect(&fontinfo);
 	int nOldMode = pDC->SetBkMode(TRANSPARENT);
 	pDC->SetTextColor(fontcolor);
 	HFONT hOldFont  = pDC->SelectFont (font);
-	//구입 금액
+	//
 	CString id=_T("");
-	for (int i = 0; i < chargemanageridlen; i++)
-	{
-		id+=_T("*");
-	}
+	id = PWViewString.Left(manageridlen);
 	pDC->DrawText (id, -1, CRect(138,159,435,245), DT_SINGLELINE | DT_RIGHT |DT_VCENTER);
 
 	pDC->SelectFont (hOldFont);

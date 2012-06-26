@@ -52,11 +52,18 @@ class CManagerBusinessCodeChangeDlg : public CDialogImpl<CManagerBusinessCodeCha
 	LOGFONT fontinfo;
 	//폰트 칼라
 	COLORREF fontcolor;
-	//money
-	byte businesscode[MAXLEN_MAXMONEY];
+	//
+	byte businesscode[MAXLEN_BUSINESSCODE];
 	int businesscodelen;
+	byte newbusinesscode[MAXLEN_BUSINESSCODE];
+	int newbusinesscodelen;
+	byte newagainbusinesscode[MAXLEN_BUSINESSCODE];
+	int newagainbusinesscodelen;
 	//창이 활성화 타임
 	DWORD dwDlgActiveTime;
+
+	vector<CRect> inputarea;
+	UINT areaset;
 public:
 	//이미지
 	static enum BackgrandSelect{
@@ -72,6 +79,7 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnCloseCmd)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MSG_WM_MOUSEMOVE(OnMouseMove)
+		MSG_WM_LBUTTONDOWN(OnLButtonDown)
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
@@ -156,4 +164,10 @@ public:
 	virtual void DrawAnimation();
 	//
 	void DrawWhiteText(CDC* pDC);
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	void OnLButtonDown(UINT nFlags, CPoint point);
 };
