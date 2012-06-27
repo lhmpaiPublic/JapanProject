@@ -16,13 +16,15 @@ CWinceIni::~CWinceIni()
 }
 
                                                                                                          //스트링받을 버퍼, <= size
-DWORD CWinceIni::GetPrivateProfileString(LPCTSTR lpAppName, LPCTSTR lpKeyName, LPCTSTR lpDefault, LPTSTR lpReturnedString, DWORD nSize, LPCTSTR lpFileName)
+DWORD CWinceIni::GetPrivateProfileString(LPCTSTR lpAppName, LPCTSTR lpKeyName, CString& keydata,  LPCTSTR lpFileName)
 {
 	TCHAR ch;
 	bool search = true;
 	bool find = false;
 	int state = 0;
 	int idx = 0;
+	TCHAR lpReturnedString[MAX_PATH];
+	memset(&lpReturnedString, 0, MAX_PATH);
 	FILE* fp;
 	errno_t err = _tfopen_s(&fp, lpFileName, _T("rt"));
 
@@ -111,10 +113,10 @@ DWORD CWinceIni::GetPrivateProfileString(LPCTSTR lpAppName, LPCTSTR lpKeyName, L
 			break;
 		}
 	}
-
-	if (!find)
-		_tcscpy_s(lpReturnedString, nSize, lpDefault);
-
+	if (find)
+	{
+		keydata = lpReturnedString;
+	}
 	if (fp != NULL)
 		fclose(fp);
 
@@ -132,7 +134,7 @@ BOOL CWinceIni::WritePrivateProfileString(LPCTSTR lpAppName, LPCTSTR lpKeyName, 
 	int state = 0;
 	int idx = 0;
 	FILE* fp;
-	errno_t err = _tfopen_s(&fp, lpFileName, _T("rt"));
+	errno_t err = _tfopen_s(&fp, lpFileName, _T("wt"));
 
 	if (fp == NULL)
 		search = false;

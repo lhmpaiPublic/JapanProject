@@ -7,9 +7,10 @@
 
 #ifdef WINCE
 class CWinceIni{
+public:
 	CWinceIni();
 	~CWinceIni();
-	static DWORD GetPrivateProfileString(LPCTSTR lpAppName, LPCTSTR lpKeyName, LPCTSTR lpDefault, LPTSTR lpReturnedString, DWORD nSize, LPCTSTR lpFileName);
+	static DWORD GetPrivateProfileString(LPCTSTR lpAppName, LPCTSTR lpKeyName, CString& keydata,  LPCTSTR lpFileName);
 	static BOOL WritePrivateProfileString(LPCTSTR lpAppName, LPCTSTR lpKeyName, LPCTSTR lpString, LPCTSTR lpFileName);
 };
 

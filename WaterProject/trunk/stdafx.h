@@ -64,6 +64,8 @@ using std::allocator;
 //Edit 슈퍼 클래싱 클래스
 #include "SubEdit/SubEdit.h"
 #include "Serial/Serial.h"
+//ini파일 
+#include "WinceIni/WinceIni.h"
 #include "Water/Water.h"
 #include "Nfcdevice/Nfcdevice.h"
 #include "LogFile/LogFile.h"

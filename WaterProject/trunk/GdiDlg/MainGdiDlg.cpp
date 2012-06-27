@@ -86,6 +86,9 @@ void CMainGdiDlg::Release()
 //---------------------------------------------------------------
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
+	//CString striddata;
+	//int stridlen = CWinceIni::GetPrivateProfileString(_T("MANAGER"), _T("ID"), striddata, _T("\\NandFlash\\Water\\managerinfo.ini"));
+	
 	//========================================
 	// HWND ¿˙¿Â
 	//========================================
