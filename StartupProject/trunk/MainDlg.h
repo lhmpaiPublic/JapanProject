@@ -23,6 +23,7 @@ public:
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		MSG_WM_ERASEBKGND(OnEraseBkgnd)
 		MSG_WM_PAINT(OnPaint)
+		MESSAGE_HANDLER(WM_MAINDLGCALLMSG, OnMainDlgCallMessage)
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
@@ -50,4 +51,8 @@ public:
 	//			
 	//======================================================//
 	BOOL OnEraseBkgnd(CDCHandle dc);
+	//======================================================//
+	//			
+	//======================================================//
+	LRESULT OnMainDlgCallMessage(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/);
 };

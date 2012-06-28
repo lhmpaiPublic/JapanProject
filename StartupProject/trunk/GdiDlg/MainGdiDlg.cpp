@@ -44,13 +44,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//========================================
 	hWnd = _hWnd;
 	//========================================
-	//디버그 생성
-// 	CDebugDlg::WriteDebug(_T("debug start"));
-// 	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
-// 	if(pTaskBar && ::IsWindow(pTaskBar))
-// 	{
-// 		pTaskBar.ShowWindow(SW_HIDE);
-// 	}
+	SetWindowPos(hWnd, NULL, 0, 0, 0, 0, 0);
+	PostMessage(hWnd, WM_MAINDLGCALLMSG, 0, 0);
 }
 //--------------------------------------------------------------
 //|
@@ -125,4 +120,48 @@ DWORD WINAPI CMainGdiDlg::ThreadProcess(LPVOID lpArg)
 void CMainGdiDlg::MainThreadFunc()
 {
 	
+}
+//--------------------------------------------------------------
+//|
+//| Main dlg call message
+//|
+//---------------------------------------------------------------
+BOOL CMainGdiDlg::MainDlgCallMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
+{
+	BOOL b = TRUE;
+	switch (uMsg)
+	{
+	case WM_MAINDLGCALLMSG:
+		{
+			if(ActiveExe(_T("\\NandFlash\\Water\\JapanWater.exe")))
+				_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
+			else
+				_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\error.wav"));
+			WPARAM wparam = MAKEWPARAM(IDOK,IDOK);
+			PostMessage(hWnd, WM_COMMAND, wparam, 0);
+		}
+		break;
+	}
+	return b;
+}
+//--------------------------------------------------------------
+//|
+//|실행파일을 실행 시키고, bExitCode 코드 FALSE 면 실행시키고 빠져나가고, TRUE이면 종료할 때까지 기다린다
+//|
+//---------------------------------------------------------------
+BOOL CMainGdiDlg::ActiveExe(LPCTSTR ex)
+{
+	static PROCESS_INFORMATION pi;
+	DWORD dwCreationFlags = 0;
+	BOOL b=CreateProcess(ex, _T(""), NULL, NULL, FALSE, dwCreationFlags, NULL,NULL, NULL, &pi);
+	if(b) 
+	{
+		WaitForSingleObject(pi.hProcess, 2000);
+		if(pi.hProcess)
+			CloseHandle( pi.hProcess );
+		if(pi.hThread)
+			CloseHandle( pi.hThread );
+		return TRUE;
+	}			
+	return FALSE;
 }

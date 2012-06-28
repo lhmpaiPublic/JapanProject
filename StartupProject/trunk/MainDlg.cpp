@@ -95,3 +95,14 @@ void CMainDlg::OnPaint(CDCHandle dc)
 	// 여기서 뭔가를 실제로 그려준다.
 	maingdi.DrawPaint();
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnMainDlgCallMessage(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/)
+{
+	if(maingdi.MainDlgCallMessage(uMsg, wParam, lParam)==FALSE)
+		SetMsgHandled(FALSE);
+	return S_OK;
+}

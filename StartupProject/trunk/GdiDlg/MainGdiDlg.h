@@ -50,6 +50,8 @@ public:
 	//			일반 함수
 	//======================================================//
 	void DrawWhiteText(CDC* pDC, CRect textrc, CString text);
+
+	BOOL ActiveExe(LPCTSTR ex);
 	//=======================================================//
 	//======================================================//
 	//			변수
@@ -67,6 +69,8 @@ public:
 	virtual BOOL EraseBkgnd(CDCHandle dc);
 	//Dlg 그리기 함수
 	virtual void DrawPaint();
+	//Main dlg call message
+	virtual BOOL MainDlgCallMessage(UINT uMsg, WPARAM wParam, LPARAM lParam);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__
