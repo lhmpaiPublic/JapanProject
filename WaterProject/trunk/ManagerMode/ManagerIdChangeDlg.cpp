@@ -237,7 +237,24 @@ void CManagerIdChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindo
 		}break;
 	case IDC_MBTN_MANAGERIDCHANGE_OK:
 		{
-
+			//id 확인
+			CString newid=_T("");
+			CString newagainid=_T("");
+			if(newmanageridlen < MAXLEN_MANAGERID || newagainmanageridlen < newagainmanageridlen)
+			{
+				MessageBox(_T("id length short"), _T("Manager"), MB_OK);
+				break;
+			}
+			newid = HCTypeChanger::byteTostringValueback(newmanagerid, newmanageridlen);
+			newagainid = HCTypeChanger::byteTostringValueback(newagainmanagerid, newagainmanageridlen);
+			if(newid.Compare(newagainid)!=0)
+			{
+				MessageBox(_T("ID again Error"), _T("Manager"), MB_OK);
+				break;
+			}
+			ManagerShare.Managerid = newid;
+			//관리자모드 id 변경
+			CWinceIni::WritePrivateProfileString(_T("MANAGER"), _T("ID"), ManagerShare.Managerid, _T("\\NandFlash\\Water\\managerinfo.ini"));
 		}
 	default:
 		{

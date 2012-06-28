@@ -14,6 +14,8 @@ SharData GlobalShare;
 CardSharData CardShare;
 //충전 FLOW 공유 데이터
 ChargePurchaseShareData ChargeShare;
+//관리자 데이터 공용
+ManagerShareData ManagerShare;
 //
 CString PWViewString = _T("********");
 //--------------------------------------------------------------
@@ -86,9 +88,6 @@ void CMainGdiDlg::Release()
 //---------------------------------------------------------------
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
-	//CString striddata;
-	//int stridlen = CWinceIni::GetPrivateProfileString(_T("MANAGER"), _T("ID"), striddata, _T("\\NandFlash\\Water\\managerinfo.ini"));
-	
 	//========================================
 	// HWND 저장
 	//========================================
@@ -234,6 +233,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//디버그 상태를 파일로 생성
 
 	logfile.initLogFile();
+
+	//관리자모드 ini파일 로딩
+	CWinceIni::GetPrivateProfileString(_T("MANAGER"), _T("ID"), ManagerShare.Managerid, _T("\\NandFlash\\Water\\managerinfo.ini"));
+	CWinceIni::GetPrivateProfileString(_T("MANAGER"), _T("BUSINESSCODE"), ManagerShare.Businesscode, _T("\\NandFlash\\Water\\managerinfo.ini"));
 }
 //--------------------------------------------------------------
 //|
@@ -291,7 +294,22 @@ static int loopchargetemp = 0;
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
-	BOOL b=FALSE;
+	BOOL b=TRUE;
+	switch(nID)
+	{
+	case IDC_MANUSELECTDLGBTN_POINTFINDTHIS:
+	case IDC_MANUSELECTDLGBTN_BUYTHIS:
+	case IDC_MANUSELECTDLGBTN_POINTCHARGE:
+		{
+			if(ManagerShare.Managerid.GetLength()==0 || ManagerShare.Businesscode.GetLength()==0)
+			{
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgmanagersettingselect;
+				dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+				return b;
+			}
+		}
+	}
 	switch(nID)
 	{
 	case IDC_TESTID_REGULARFLUSHING:
@@ -414,6 +432,10 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			ActiveDlg = dlgcontainersetcarddetect;
 			dlgWater[dlgcontainersetcarddetect]->Show(SW_SHOW);
 		}break;
+	default:
+		{
+			b=FALSE;
+		}break;
 	}
 	return b;
 }
@@ -425,7 +447,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
-	BOOL b=FALSE;
+	BOOL b=TRUE;
 	switch(nID)
 	{
 	case IDC_ZBTN_CHARGESELECTMANU_POINTIDENTITY:
@@ -574,6 +596,10 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 			ActiveDlg = dlgchargeselectmenu;
 			dlgWater[dlgchargeselectmenu]->Show(SW_SHOW);
 		}break;
+	default:
+		{
+			b=FALSE;
+		}break;
 	}
 	return b;
 }
@@ -585,20 +611,35 @@ BOOL CMainGdiDlg::ChargeButtonClickedMessage(UINT uNotifyCode, int nID)
 BOOL CMainGdiDlg::ManagerModeButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
-	BOOL b = FALSE;
+	BOOL b = TRUE;
 	switch(nID)
 	{
 	case IDC_MANAGERMODE_ACTIVE:
 		{
-			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgmanagermain;
-			dlgWater[dlgmanagermain]->Show(SW_SHOW);
+			if(ManagerShare.Managerid.GetLength()==0 || ManagerShare.Businesscode.GetLength()==0)
+			{
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgmanagersettingselect;
+				dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+			}
+			else
+			{
+				dlgWater[ActiveDlg]->Show(SW_HIDE);
+				ActiveDlg = dlgmanagermain;
+				dlgWater[dlgmanagermain]->Show(SW_SHOW);
+			}
 		}break;
 	case IDC_MBTN_MANAGERMAIN_OK:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgmanagersettingselect;
 			dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+		}break;
+	case IDC_MBTN_MANAGERMAIN_BACKGO:
+		{
+			dlgWater[ActiveDlg]->Show(SW_HIDE);
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
 		}break;
 	case IDC_MBTN_MANAGERSETTINGSELECT_IDCHANGE:
 		{
@@ -641,6 +682,10 @@ BOOL CMainGdiDlg::ManagerModeButtonClickedMessage(UINT uNotifyCode, int nID)
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
 			ActiveDlg = dlgmanagersettingselect;
 			dlgWater[dlgmanagersettingselect]->Show(SW_SHOW);
+		}break;
+	default:
+		{
+			b=FALSE;
 		}break;
 	}
 	return b;
@@ -892,6 +937,13 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				case CWaterCmdFormat::carddata_serial:
 					{
 						CardShare.cardserialnumber=HCTypeChanger::byteTostringValueback(&outdata[1], MAXLEN_CARDBLOCK);
+						CString serialcompare = CardShare.cardserialnumber.Left(ManagerShare.Businesscode.GetLength());
+						if(serialcompare.Compare(ManagerShare.Businesscode)!=0)
+						{
+							//카드 Reader 이상 상태
+							SendMessage(hWnd, WM_CHARGEERRORPOP, CChargeErrorPopDlg::blackcard, NULL);
+							return 0;
+						}
 					}break;
 				case CWaterCmdFormat::carddata_point:
 					{

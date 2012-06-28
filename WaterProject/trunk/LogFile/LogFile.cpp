@@ -109,7 +109,7 @@ BOOL CLogFile::WaterSaleLogWrite(int Usepoint)
 	//파일이름
 	if(filename.Compare(_T(""))==0)
 	{
-		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%2d%2d%2d.txt"),
+		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%02d%02d%02d.txt"),
 			dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay(),dateTime.GetHour(), 
 			dateTime.GetMinute(), dateTime.GetSecond());
 		SampleLogUpdate(TRUE);
@@ -215,7 +215,7 @@ BOOL CLogFile::ChargeLogWrite(int Chargepoint, BOOL bCharge)
 	//파일이름
 	if(filename.Compare(_T(""))==0)
 	{
-		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%2d%2d%2d.txt"),
+		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%02d%02d%02d.txt"),
 			dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay(),dateTime.GetHour(), 
 			dateTime.GetMinute(), dateTime.GetSecond());
 		SampleLogUpdate(TRUE);

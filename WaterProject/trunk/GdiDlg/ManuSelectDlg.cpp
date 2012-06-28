@@ -201,6 +201,12 @@ void CManuSelectDlg::Show(int nCmdShow, int _startImage)
 		}
 		//카드 detect 시 flow가 충전이나 판매나 아니면 아무것도 아니냐 판단
 		CardShare.flowflage = CWaterCmdFormat::flowflage_water;
+		//
+		ChargeShare.CardSerialNum=_T("0");
+		ChargeShare.PurchaseMoney=_T("0");
+		ChargeShare.BeforePoint=_T("0");
+		ChargeShare.PurchasePoint=_T("0");
+		ChargeShare.TotalPoint=_T("0");
 		//창 생성 타임
 		//dwDlgActiveTime=GetTickCount();
 	}

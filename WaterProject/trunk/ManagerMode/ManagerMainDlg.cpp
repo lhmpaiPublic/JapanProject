@@ -41,7 +41,7 @@ LRESULT CManagerMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /
 	prereturn.Create(m_hWnd, CRect(251, 395, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MBTN_MANAGERMAIN_BACKGO);
 	prereturn.initRgnSuperButton(IDB_MBTN_BACKGO, IDB_MBTNMASK_02);
 
-	//카드 충전
+	//
 	ok.Create(m_hWnd, CRect(40, 396, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MBTN_MANAGERMAIN_OK);
 	ok.initRgnSuperButton(IDB_MBTN_OK, IDB_MBTNMASK_02);
 
@@ -212,6 +212,18 @@ void CManagerMainDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wn
 			InvalidateRect(NULL);
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
+	case IDC_MBTN_MANAGERMAIN_OK:
+		{
+			//id 확인
+			CString id=_T("");
+			if(manageridlen>0)
+				id = HCTypeChanger::byteTostringValueback(managerid, manageridlen);
+			if(id.Compare(ManagerShare.Managerid)!=0)
+			{
+				MessageBox(_T("ID Error"), _T("Manager"), MB_OK);
+				break;
+			}
+		}
 	default:
 		{
 			GetParent().PostMessage(WM_MANAGERMODEBUTTONLICKMSG, nID);

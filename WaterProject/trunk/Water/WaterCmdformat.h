@@ -13,7 +13,7 @@
 #define MAXLEN_CHARGEINPUTID 4
 #define MAXLEN_CARDBLOCK 16
 #define MAXLEN_DATALEN 8
-#define MAXLEN_MANAGERID 8
+#define MAXLEN_MANAGERID 4
 #define MAXLEN_BUSINESSCODE 4
 
 class CWaterCmdFormat
@@ -147,6 +147,12 @@ struct ChargePurchaseShareData{
 	CString TotalPoint;
 };
 extern ChargePurchaseShareData ChargeShare;
+
+struct ManagerShareData{
+	CString Managerid;
+	CString Businesscode;
+};
+extern ManagerShareData ManagerShare;
 
 #endif //__WATERCMDFORMAT_74F736E25AB94b5dA789E4730F58F2A1_H__
 

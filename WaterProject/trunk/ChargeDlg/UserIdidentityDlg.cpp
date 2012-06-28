@@ -192,11 +192,13 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 	case IDC_ZBTN_USERIDIDENTITY_8:
 	case IDC_ZBTN_USERIDIDENTITY_9:
 		{
-			if(managridlen<MAXLEN_CHARGEINPUTID)
-				managrid[managridlen++]=nID-IDC_ZBTN_USERIDIDENTITY_0;
+			if(nID==IDC_ZBTN_USERIDIDENTITY_0&&managridlen==0) break;
+			if((managridlen<MAXLEN_CHARGEINPUTID))
+			{
+				managrid[managridlen++]=(nID-IDC_ZBTN_USERIDIDENTITY_0)+0x30;
+				InvalidateRect(NULL);
+			}
 			InvalidateRect(NULL);
-			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 
 		}break;
@@ -212,6 +214,18 @@ void CUserIdidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow
 		{
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
+	case IDC_ZBTN_USERIDIDENTITY_CARDCHARGE:
+		{
+			//id 확인
+			CString id=_T("");
+			if(managridlen>0)
+				id = HCTypeChanger::byteTostringValueback(managrid, managridlen);
+			if(id.Compare(ManagerShare.Managerid)!=0)
+			{
+				MessageBox(_T("ID Error"), _T("Change"), MB_OK);
+				break;
+			}
+		}
 	default:
 		{
 			GetParent().PostMessage(WM_CHARGEBUTTONLICKMSG, nID);

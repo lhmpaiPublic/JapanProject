@@ -134,7 +134,7 @@ BOOL CWinceIni::WritePrivateProfileString(LPCTSTR lpAppName, LPCTSTR lpKeyName, 
 	int state = 0;
 	int idx = 0;
 	FILE* fp;
-	errno_t err = _tfopen_s(&fp, lpFileName, _T("wt"));
+	errno_t err = _tfopen_s(&fp, lpFileName, _T("rt"));
 
 	if (fp == NULL)
 		search = false;

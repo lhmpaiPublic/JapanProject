@@ -247,9 +247,33 @@ void CManagerBusinessCodeChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int n
 			//UpdateWindow();
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
-	case IDC_MBTN_MANAGERIDCHANGE_OK:
+	case IDC_MBTN_MANAGERBUSINESSCODECHANGE_OK:
 		{
-
+			//id 확인
+			CString newcode=_T("");
+			CString newagaincode=_T("");
+			CString identitycode=_T("");
+			if(newbusinesscodelen < MAXLEN_BUSINESSCODE || newagainbusinesscodelen < MAXLEN_BUSINESSCODE || businesscodelen < MAXLEN_BUSINESSCODE)
+			{
+				MessageBox(_T("business code length short"), _T("Manager"), MB_OK);
+				break;
+			}
+			newcode = HCTypeChanger::byteTostringValueback(newbusinesscode, newbusinesscodelen);
+			newagaincode = HCTypeChanger::byteTostringValueback(newagainbusinesscode, newagainbusinesscodelen);
+			if(newcode.Compare(newagaincode)!=0)
+			{
+				MessageBox(_T("business code again Error"), _T("Manager"), MB_OK);
+				break;
+			}
+			identitycode = HCTypeChanger::byteTostringValueback(businesscode, businesscodelen);
+			if(identitycode.Compare(ManagerShare.Businesscode)!=0)
+			{
+				MessageBox(_T("business identity Error"), _T("Manager"), MB_OK);
+				break;
+			}
+			ManagerShare.Businesscode = newcode;
+			//관리자모드 business code 변경
+			CWinceIni::WritePrivateProfileString(_T("MANAGER"), _T("BUSINESSCODE"), ManagerShare.Businesscode, _T("\\NandFlash\\Water\\managerinfo.ini"));
 		}
 	default:
 		{
@@ -328,6 +352,7 @@ void CManagerBusinessCodeChangeDlg::Show(int nCmdShow, int _startImage)
 		newbusinesscodelen=0;
 		memset(&newagainbusinesscode[0], 0, MAXLEN_BUSINESSCODE);
 		newagainbusinesscodelen=0;
+		areaset = 0;
 		//창 생성 타임
 		//dwDlgActiveTime=GetTickCount();
 		//
