@@ -21,12 +21,6 @@ public:
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
-		MESSAGE_HANDLER(WM_BUTTONLICKMSG, OnButtonClickedEvent)
-		MESSAGE_HANDLER(WM_CHARGEBUTTONLICKMSG, OnChargeButtonClickedEvent)
-		MESSAGE_HANDLER(WM_MANAGERMODEBUTTONLICKMSG, OnManagerModeButtonClickedEvent)
-		MESSAGE_HANDLER(WM_WATERERRORPOP, OnWaterErrorPopEvent)
-		MESSAGE_HANDLER(WM_DLGACTIVEMSG, OnDlgActiveMsgEvent)
-		MESSAGE_HANDLER(WM_CHARGEERRORPOP, OnChargeErrorPopEvent)
 		MSG_WM_ERASEBKGND(OnEraseBkgnd)
 		MSG_WM_PAINT(OnPaint)
 		REFLECT_NOTIFICATIONS()
@@ -49,15 +43,6 @@ public:
 	//======================================================//
 	void OnPaint(CDCHandle dc);
 	//======================================================//
-	//			버튼의 클릭 메시지 받는다
-	//======================================================//
-	LRESULT OnButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-	//charge button event
-	LRESULT OnChargeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-
-	//manager mode button event
-	LRESULT OnManagerModeButtonClickedEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-	//======================================================//
 	//			종료 함수
 	//======================================================//
 	void CloseDialog(int nVal);
@@ -65,10 +50,4 @@ public:
 	//			
 	//======================================================//
 	BOOL OnEraseBkgnd(CDCHandle dc);
-	//
-	LRESULT OnWaterErrorPopEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-	//charge button event
-	LRESULT OnChargeErrorPopEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-	//
-	LRESULT OnDlgActiveMsgEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 };

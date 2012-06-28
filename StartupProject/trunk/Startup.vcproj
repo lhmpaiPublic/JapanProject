@@ -395,11 +395,11 @@
 			Filter="cpp;c;cxx;def;odl;idl;hpj;bat;asm"
 			>
 			<File
-				RelativePath=".\Startup.cpp"
+				RelativePath=".\MainDlg.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\MainDlg.cpp"
+				RelativePath=".\Startup.cpp"
 				>
 			</File>
 			<File
@@ -912,22 +912,6 @@
 				Name="Header Files"
 				>
 				<File
-					RelativePath=".\GdiDlg\CardDetectDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\ContainerSetCardDetectDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\ContainerSetDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\ErrorPopDlg.h"
-					>
-				</File>
-				<File
 					RelativePath=".\GdiDlg\GdiDlg.h"
 					>
 				</File>
@@ -935,76 +919,12 @@
 					RelativePath=".\GdiDlg\MainGdiDlg.h"
 					>
 				</File>
-				<File
-					RelativePath=".\GdiDlg\ManuSelectDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\PointIdentifyDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\WaterFlushingDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\WaterOutCompleteDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\WaterOutDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\WaterQuantitySelectDlg.h"
-					>
-				</File>
 			</Filter>
 			<Filter
 				Name="Source Files"
 				>
 				<File
-					RelativePath=".\GdiDlg\CardDetectDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\ContainerSetCardDetectDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\ContainerSetDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\ErrorPopDlg.cpp"
-					>
-				</File>
-				<File
 					RelativePath=".\GdiDlg\MainGdiDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\ManuSelectDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\PointIdentifyDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\WaterFlushingDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\WaterOutCompleteDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\WaterOutDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\GdiDlg\WaterQuantitySelectDlg.cpp"
 					>
 				</File>
 			</Filter>
@@ -1071,34 +991,6 @@
 			<Filter
 				Name="Source Files"
 				>
-			</Filter>
-		</Filter>
-		<Filter
-			Name="Nfcdevice"
-			>
-			<Filter
-				Name="Header Files"
-				>
-				<File
-					RelativePath=".\Nfcdevice\NfcCmd.h"
-					>
-				</File>
-				<File
-					RelativePath=".\Nfcdevice\NfcCmddll.h"
-					>
-				</File>
-				<File
-					RelativePath=".\Nfcdevice\Nfcdevice.h"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Source Files"
-				>
-				<File
-					RelativePath=".\Nfcdevice\NfcCmd.cpp"
-					>
-				</File>
 			</Filter>
 		</Filter>
 		<Filter
@@ -1173,38 +1065,6 @@
 				>
 				<File
 					RelativePath=".\SubStatic\SuperStatic.cpp"
-					>
-				</File>
-			</Filter>
-		</Filter>
-		<Filter
-			Name="Water"
-			>
-			<Filter
-				Name="Header Files"
-				>
-				<File
-					RelativePath=".\Water\Water.h"
-					>
-				</File>
-				<File
-					RelativePath=".\Water\WaterCmd.h"
-					>
-				</File>
-				<File
-					RelativePath=".\Water\WaterCmdformat.h"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Source Files"
-				>
-				<File
-					RelativePath=".\Water\WaterCmd.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\Water\WaterCmdformat.cpp"
 					>
 				</File>
 			</Filter>
@@ -1378,150 +1238,6 @@
 			</File>
 		</Filter>
 		<Filter
-			Name="ChargeDlg"
-			>
-			<Filter
-				Name="Header Files"
-				>
-				<File
-					RelativePath=".\ChargeDlg\AllCancelInquireDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\CancelPointidentityDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeCancelCardDetectDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeCancelCompleteDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeErrorPopDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeidentityCardDetectDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargePurchasePointDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeSelectManuDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeTotalPointDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\PointcheckCardChargeDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\PointcheckCardDetectDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\PointPurchaseidentityDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\RollbackChargeidentityDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\UserIdidentityDlg.h"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Source Files"
-				>
-				<File
-					RelativePath=".\ChargeDlg\AllCancelInquireDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\CancelPointidentityDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeCancelCardDetectDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeCancelCompleteDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeErrorPopDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeidentityCardDetectDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargePurchasePointDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeSelectManuDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\ChargeTotalPointDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\PointcheckCardChargeDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\PointcheckCardDetectDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\PointPurchaseidentityDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\RollbackChargeidentityDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ChargeDlg\UserIdidentityDlg.cpp"
-					>
-				</File>
-			</Filter>
-		</Filter>
-		<Filter
-			Name="LogFile"
-			>
-			<Filter
-				Name="Header Files"
-				>
-				<File
-					RelativePath=".\LogFile\LogFile.h"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Source Files"
-				>
-				<File
-					RelativePath=".\LogFile\LogFile.cpp"
-					>
-				</File>
-			</Filter>
-		</Filter>
-		<Filter
 			Name="WinceIni"
 			>
 			<Filter
@@ -1537,50 +1253,6 @@
 				>
 				<File
 					RelativePath=".\WinceIni\WinceIni.h"
-					>
-				</File>
-			</Filter>
-		</Filter>
-		<Filter
-			Name="MannagerMode"
-			>
-			<Filter
-				Name="Header Files"
-				>
-				<File
-					RelativePath=".\ManagerMode\ManagerBusinessCodeChangeDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ManagerMode\ManagerIdChangeDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ManagerMode\ManagerMainDlg.h"
-					>
-				</File>
-				<File
-					RelativePath=".\ManagerMode\ManagerSettingSelectDlg.h"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Source Files"
-				>
-				<File
-					RelativePath=".\ManagerMode\ManagerBusinessCodeChangeDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ManagerMode\ManagerIdChangeDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ManagerMode\ManagerMainDlg.cpp"
-					>
-				</File>
-				<File
-					RelativePath=".\ManagerMode\ManagerSettingSelectDlg.cpp"
 					>
 				</File>
 			</Filter>
