@@ -230,10 +230,8 @@ void CManagerIdChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindo
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
 		{
-			InvalidateRect(NULL);
-			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			//UpdateWindow();
-			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
+// 			InvalidateRect(NULL);
+// 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_MBTN_MANAGERIDCHANGE_OK:
 		{

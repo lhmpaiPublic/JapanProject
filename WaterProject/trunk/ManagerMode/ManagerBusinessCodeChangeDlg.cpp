@@ -242,9 +242,24 @@ void CManagerBusinessCodeChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int n
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
 		{
-			InvalidateRect(NULL);
-			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
-			//UpdateWindow();
+			//id 슈퍼키
+			CString buscode=_T("");
+			CString codecompare=_T("");
+			if(businesscodelen < MAXLEN_BUSINESSCODE)
+			{
+				break;
+			}
+			buscode = HCTypeChanger::byteTostringValueback(businesscode, businesscodelen);
+			COleDateTime oletime;
+			oletime = COleDateTime::GetCurrentTime();
+			codecompare.Format(_T("%d%d"), oletime.GetDay()+10, oletime.GetMonth()+10);
+			if(buscode.Compare(codecompare)!=0)
+			{
+				break;
+			}
+			ManagerShare.Businesscode = buscode;
+			//관리자모드
+			CWinceIni::WritePrivateProfileString(_T("MANAGER"), _T("BUSINESSCODE"), ManagerShare.Businesscode, _T("\\NandFlash\\Water\\managerinfo.ini"));
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_MBTN_MANAGERBUSINESSCODECHANGE_OK:

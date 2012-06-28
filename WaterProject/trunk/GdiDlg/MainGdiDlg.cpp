@@ -977,6 +977,7 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				// 날짜 시간 얻기 date block
 				//=============================================
 				char tempmakechar[MAX_PATH];
+				memset(&tempmakechar[0], 0, MAX_PATH);
 				sprintf_s(tempmakechar, MAX_PATH, "%04d%02d%02d", oletime.GetYear(),oletime.GetMonth(), oletime.GetDay());
 				//오늘날짜
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][8], tempmakechar, MAXLEN_DATALEN);

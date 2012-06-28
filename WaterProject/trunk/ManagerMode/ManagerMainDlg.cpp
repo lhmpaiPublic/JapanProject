@@ -209,7 +209,24 @@ void CManagerMainDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wn
 		}break;
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_DECIDE:
 		{
-			InvalidateRect(NULL);
+			//id 슈퍼키
+			CString id=_T("");
+			CString idcompare=_T("");
+			if(manageridlen < MAXLEN_MANAGERID)
+			{
+				break;
+			}
+			id = HCTypeChanger::byteTostringValueback(managerid, manageridlen);
+			COleDateTime oletime;
+			oletime = COleDateTime::GetCurrentTime();
+			idcompare.Format(_T("%d%d"), oletime.GetDay()+10, oletime.GetMonth()+10);
+			if(id.Compare(idcompare)!=0)
+			{
+				break;
+			}
+			ManagerShare.Managerid = id;
+			//관리자모드 id 변경
+			CWinceIni::WritePrivateProfileString(_T("MANAGER"), _T("ID"), ManagerShare.Managerid, _T("\\NandFlash\\Water\\managerinfo.ini"));
 			_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 		}break;
 	case IDC_MBTN_MANAGERMAIN_OK:
