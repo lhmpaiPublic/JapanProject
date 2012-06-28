@@ -291,11 +291,15 @@ CString HCTypeChanger::byteTostringValueback(byte* data, int len)
 	CString hex="";
 	int i=0;
 	while(data[i]==_T('0')){i++;}
+	BOOL bNodata = TRUE;
 	for (; i < len; i++)
 	{
 		if(data[i]==NULL) break;
 		hex += data[i];
+		bNodata = FALSE;
 	}
+	if(bNodata)
+		hex = _T("0");
 	return hex;
 }
 //--------------------------------------------------------------
