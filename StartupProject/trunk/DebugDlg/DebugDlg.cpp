@@ -262,10 +262,4 @@ void CDebugDlg::DebugFileName()
 //---------------------------------------------------------------
 void CDebugDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 {
-	switch (nID)
-	{
-	case IDC_BUT_MESSAGECLEAR:
-		DebugMessage.ResetContent();
-		break;
-	}
 }
