@@ -289,6 +289,7 @@ void CManagerBusinessCodeChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int n
 			ManagerShare.Businesscode = newcode;
 			//관리자모드 business code 변경
 			CWinceIni::WritePrivateProfileString(_T("MANAGER"), _T("BUSINESSCODE"), ManagerShare.Businesscode, _T("\\NandFlash\\Water\\managerinfo.ini"));
+			MessageBox(_T("business code change Complete"), _T("Manager"), MB_OK);
 		}
 	default:
 		{

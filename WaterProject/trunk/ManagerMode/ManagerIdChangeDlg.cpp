@@ -253,6 +253,7 @@ void CManagerIdChangeDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindo
 			ManagerShare.Managerid = newid;
 			//관리자모드 id 변경
 			CWinceIni::WritePrivateProfileString(_T("MANAGER"), _T("ID"), ManagerShare.Managerid, _T("\\NandFlash\\Water\\managerinfo.ini"));
+			MessageBox(_T("ID change Complete"), _T("Manager"), MB_OK);
 		}
 	default:
 		{
