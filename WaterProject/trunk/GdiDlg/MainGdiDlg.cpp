@@ -1093,15 +1093,22 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				NFCErrorCode rwerr;
 				//point count block write
 				rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+				if(rwerr!=DE_OK)
+				{
+					break;
+				}
 				//유효날자, 오늘날자 write
 				rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_date, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_date]);
 
 				//point block read 다시 저정
 				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
-				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
-				//카드 point, count
-				CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
-				CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
+				if(rwerr==DE_OK)
+				{
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
+					//카드 point, count
+					CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
+					CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
+				}
 				//날자 block
 				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
 				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
@@ -1159,14 +1166,20 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 				NFCErrorCode rwerr;
 				//point count block write
 				rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+				if(rwerr!=DE_OK)
+				{
+					break;
+				}
 
 				//point block read 다시 저정
 				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
-				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
-				//카드 point, count
-				CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
-				CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
-
+				if(rwerr==DE_OK)
+				{
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
+					//카드 point, count
+					CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
+					CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
+				}
 // 				str=_T("");
 // 				str.Format(_T("blockno:%d, data:%s"), 4+CWaterCmdFormat::carddata_point, HCTypeChanger::byteToHexbyteValue(CardShare.cardlowedata[CWaterCmdFormat::carddata_point], MAXLEN_CARDBLOCK));
 // 				//CDebugDlg::WriteDebug(str.GetBuffer(0));
@@ -1243,15 +1256,22 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					NFCErrorCode rwerr;
 					//point count block write
 					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+					if(rwerr!=DE_OK)
+					{
+						break;
+					}
 					//유효날자, 오늘날자 write
 					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_date, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_date]);
 
 					//point block read 다시 저정
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
-					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
-					//카드 point, count
-					CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], 8);
-					CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], 8);
+					if(rwerr==DE_OK)
+					{
+						memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
+						//카드 point, count
+						CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], 8);
+						CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], 8);
+					}
 					//날자 block
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
@@ -1347,15 +1367,22 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 					NFCErrorCode rwerr;
 					//point count block write
 					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_point, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_point]);
+					if(rwerr!=DE_OK)
+					{
+						break;
+					}
 					//유효날자, 오늘날자 write
 					rwerr = cardTtrl.DEA_Write(4+CWaterCmdFormat::carddata_date, MAXLEN_CARDBLOCK, CardShare.cardlowedata[CWaterCmdFormat::carddata_date]);
 
 					//point block read 다시 저정
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_point, &outdatalen, outdata);
-					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
-					//카드 point, count
-					CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
-					CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
+					if(rwerr==DE_OK)
+					{
+						memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], &outdata[1], MAXLEN_CARDBLOCK);
+						//카드 point, count
+						CardShare.cardpoint=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][0], MAXLEN_DATALEN);
+						CardShare.usecount=HCTypeChanger::byteTostringValueback(&CardShare.cardlowedata[CWaterCmdFormat::carddata_point][8], MAXLEN_DATALEN);
+					}
 					//날자 block
 					rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
 					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
@@ -1430,7 +1457,8 @@ DWORD CMainGdiDlg::MtypEventMessage(byte* eventdata, int eventdatalen)
 
 				//날자 block
 				rwerr = cardTtrl.DEA_Read(4+CWaterCmdFormat::carddata_date, &outdatalen, outdata);
-				memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
+				if(rwerr!=DE_OK)
+					memcpy(&CardShare.cardlowedata[CWaterCmdFormat::carddata_date][0], &outdata[1], MAXLEN_CARDBLOCK);
 
 // 				dlgWater[ActiveDlg]->Show(SW_HIDE);
 // 				ActiveDlg = dlgpointidentify;

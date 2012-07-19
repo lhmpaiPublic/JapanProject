@@ -92,42 +92,42 @@ BOOL CLogFile::WaterSaleLogWrite(int Usepoint)
 	COleDateTime dateTime;
 	CString filename=_T("");
 	dateTime = COleDateTime::GetCurrentTime();
-	{
-		vecFileStreamString logfilelist;
-		GAFileStream::DirectoryFileFind(_T("\\NandFlash\\Water\\LogFiles"), logfilelist);
-		CString CompareLogfile;
-		CompareLogfile.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
-		for(int i = 0; i < (int)logfilelist.size(); i++)
-		{
-			CString tempstr = logfilelist[i].Left(CompareLogfile.GetLength());
-			if(CompareLogfile.Compare(logfilelist[i].Left(CompareLogfile.GetLength()))==0)
-			{
-				filename = logfilelist[i]; break;
-			}
-		}
-	}
+// 	{
+// 		vecFileStreamString logfilelist;
+// 		GAFileStream::DirectoryFileFind(_T("\\NandFlash\\Water\\LogFiles"), logfilelist);
+// 		CString CompareLogfile;
+// 		CompareLogfile.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
+// 		for(int i = 0; i < (int)logfilelist.size(); i++)
+// 		{
+// 			CString tempstr = logfilelist[i].Left(CompareLogfile.GetLength());
+// 			if(CompareLogfile.Compare(logfilelist[i].Left(CompareLogfile.GetLength()))==0)
+// 			{
+// 				filename = logfilelist[i]; break;
+// 			}
+// 		}
+// 	}
 	//파일이름
 	if(filename.Compare(_T(""))==0)
 	{
 		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%02d%02d%02d.txt"),
 			dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay(),dateTime.GetHour(), 
 			dateTime.GetMinute(), dateTime.GetSecond());
-		SampleLogUpdate(TRUE);
+		//SampleLogUpdate(TRUE);
 	}
 
 	HANDLE hFile;
 	hFile = CreateFile(filename,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
 		FILE_ATTRIBUTE_NORMAL, NULL);
 
-	byte LogHeader[MAX_PATH];
+	//byte LogHeader[MAX_PATH];
 	byte LogData[MAX_PATH];
-	memset(LogHeader,0,MAX_PATH);
+	//memset(LogHeader,0,MAX_PATH);
 	memset(LogData,0,MAX_PATH);
-	memcpy(&LogHeader[0], &SampleLogfile[HIBYTE(header_samplepoint)],  LOBYTE(header_samplepoint));
+	//memcpy(&LogHeader[0], &SampleLogfile[HIBYTE(header_samplepoint)],  LOBYTE(header_samplepoint));
 	memcpy(&LogData[0], &SampleLogfile[HIBYTE(data_samplepoint)],  LOBYTE(data_samplepoint));
 
 	//Header 갱신
-	FileWrite(hFile, LogHeader, LOBYTE(header_samplepoint), FILE_BEGIN);
+	//FileWrite(hFile, LogHeader, LOBYTE(header_samplepoint), FILE_BEGIN);
 
 	char logdata[MAX_PATH];
 	//카드를 사용한 날자 시간
@@ -198,42 +198,42 @@ BOOL CLogFile::ChargeLogWrite(int Chargepoint, BOOL bCharge)
 	COleDateTime dateTime;
 	CString filename=_T("");
 	dateTime = COleDateTime::GetCurrentTime();
-	{
-		vecFileStreamString logfilelist;
-		GAFileStream::DirectoryFileFind(_T("\\NandFlash\\Water\\LogFiles"), logfilelist);
-		CString CompareLogfile;
-		CompareLogfile.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
-		for(int i = 0; i < (int)logfilelist.size(); i++)
-		{
-			CString tempstr = logfilelist[i].Left(CompareLogfile.GetLength());
-			if(CompareLogfile.Compare(logfilelist[i].Left(CompareLogfile.GetLength()))==0)
-			{
-				filename = logfilelist[i]; break;
-			}
-		}
-	}
+// 	{
+// 		vecFileStreamString logfilelist;
+// 		GAFileStream::DirectoryFileFind(_T("\\NandFlash\\Water\\LogFiles"), logfilelist);
+// 		CString CompareLogfile;
+// 		CompareLogfile.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d"),dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay());
+// 		for(int i = 0; i < (int)logfilelist.size(); i++)
+// 		{
+// 			CString tempstr = logfilelist[i].Left(CompareLogfile.GetLength());
+// 			if(CompareLogfile.Compare(logfilelist[i].Left(CompareLogfile.GetLength()))==0)
+// 			{
+// 				filename = logfilelist[i]; break;
+// 			}
+// 		}
+// 	}
 	//파일이름
 	if(filename.Compare(_T(""))==0)
 	{
 		filename.Format(_T("\\NandFlash\\Water\\LogFiles\\card_log%02d%02d%02d%02d%02d%02d.txt"),
 			dateTime.GetYear()-2000,dateTime.GetMonth(), dateTime.GetDay(),dateTime.GetHour(), 
 			dateTime.GetMinute(), dateTime.GetSecond());
-		SampleLogUpdate(TRUE);
+		//SampleLogUpdate(TRUE);
 	}
 
 	HANDLE hFile;
 	hFile = CreateFile(filename,GENERIC_WRITE,FILE_SHARE_READ,NULL,OPEN_ALWAYS,
 		FILE_ATTRIBUTE_NORMAL, NULL);
 
-	byte LogHeader[MAX_PATH];
+	//byte LogHeader[MAX_PATH];
 	byte LogData[MAX_PATH];
-	memset(LogHeader,0,MAX_PATH);
+	//memset(LogHeader,0,MAX_PATH);
 	memset(LogData,0,MAX_PATH);
-	memcpy(&LogHeader[0], &SampleLogfile[HIBYTE(header_samplepoint)],  LOBYTE(header_samplepoint));
+	//memcpy(&LogHeader[0], &SampleLogfile[HIBYTE(header_samplepoint)],  LOBYTE(header_samplepoint));
 	memcpy(&LogData[0], &SampleLogfile[HIBYTE(data_samplepoint)],  LOBYTE(data_samplepoint));
 
 	//Header 갱신
-	FileWrite(hFile, LogHeader, LOBYTE(header_samplepoint), FILE_BEGIN);
+	//FileWrite(hFile, LogHeader, LOBYTE(header_samplepoint), FILE_BEGIN);
 
 	char logdata[MAX_PATH];
 	//카드를 사용한 날자 시간
