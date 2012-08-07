@@ -95,11 +95,11 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//========================================
 	//디버그 생성
 // 	CDebugDlg::WriteDebug(_T("debug start"));
-// 	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
-// 	if(pTaskBar && ::IsWindow(pTaskBar))
-// 	{
-// 		pTaskBar.ShowWindow(SW_HIDE);
-// 	}
+	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+	if(pTaskBar && ::IsWindow(pTaskBar))
+	{
+		pTaskBar.ShowWindow(SW_HIDE);
+	}
 	//배경 이미지
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), backimage);
 	BITMAP bitmap;
@@ -113,12 +113,24 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	WaterClose.initRgnSuperButton(IDB_BTN_BACKGO, IDB_BTNMASK_04);
 
 	BOOL b = cardTtrl.initAQdeviceCmd(hWnd, _T("DualDlleMbedded.dll"));
-	cardTtrl.NFCAtypeConnect(this, AtypEventMessageCall, MtypEventMessageCall, DisConnectEventMessageCall);
+	b = cardTtrl.NFCAtypeConnect(this, AtypEventMessageCall, MtypEventMessageCall, DisConnectEventMessageCall);
+	if(b==FALSE)
+	{
+		MessageBox(hWnd, _T("NFC Card Error"), _T("MainGdiDlg"), MB_OK);
+		WPARAM wparam = MAKEWPARAM(IDOK,IDOK);
+		PostMessage(hWnd, WM_COMMAND, wparam, 0);
+		return;
+	}
 
 	//정수기 PCB
 	//
-	WaterCtrl.initWaterCtrl(this, WaterEventFunc, DebugFunc);
-
+	if(WaterCtrl.initWaterCtrl(this, WaterEventFunc, DebugFunc)!=CWaterCmdFormat::Any_Ok)
+	{
+		MessageBox(hWnd, _T("Water PCB"), _T("MainGdiDlg"), MB_OK);
+		WPARAM wparam = MAKEWPARAM(IDOK,IDOK);
+		PostMessage(hWnd, WM_COMMAND, wparam, 0);
+		return;
+	}
 	//null dlg
 	IMainGdiDlg* _dlgnull=NULL;
 	dlgWater[dlgnull]=_dlgnull;
@@ -213,7 +225,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	dlgChargeError = new CChargeErrorPopDlg();
 	//충전 전체 취소 확인 창
 	chargeallcancel = new CAllCancelInquireDlg();
-	//
+	//메인 작업 스래드 생성
 	ThreadMakeObject();
 
 	//카드 detect 시 flow가 충전이나 판매나 아니면 아무것도 아니냐 판단
@@ -232,7 +244,14 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//CDebugDlg::WriteDebug(_T("file make"));
 	//디버그 상태를 파일로 생성
 
-	logfile.initLogFile();
+	//카드거래 로그파일 초기화
+	if(logfile.initLogFile()==FALSE)
+	{
+		MessageBox(hWnd, _T("LogFile Error"), _T("MainGdiDlg"), MB_OK);
+		WPARAM wparam = MAKEWPARAM(IDOK,IDOK);
+		PostMessage(hWnd, WM_COMMAND, wparam, 0);
+		return;
+	}
 
 	//관리자모드 ini파일 로딩
 	CWinceIni::GetPrivateProfileString(_T("MANAGER"), _T("ID"), ManagerShare.Managerid, _T("\\NandFlash\\Water\\managerinfo.ini"));

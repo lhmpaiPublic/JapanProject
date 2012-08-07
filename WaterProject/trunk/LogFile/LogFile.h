@@ -57,6 +57,7 @@ public:
 	BOOL WaterSaleLogWrite(int Usepoint);
 	//
 	BOOL ChargeLogWrite(int Chargepoint, BOOL bCharge=TRUE);
+
 };
 
 #endif //__LOGFILE_B7A15A9D01DC403996FC45F7F92F52D3_H__

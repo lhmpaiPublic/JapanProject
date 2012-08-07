@@ -144,7 +144,15 @@ void CManuSelectDlg::OnLButtonDown(UINT nFlags, CPoint point)
 	if((point.x>710 && point.x < 760) && (point.y > 50 && point.y < 80))
 		GetParent().PostMessage(WM_MANAGERMODEBUTTONLICKMSG, IDC_MANAGERMODE_ACTIVE);
 	if((point.x>100 && point.x < 300)  && point.y < 50)
+	{
 		CDebugDlg::ShowDebug();
+		// Hide the task bar
+		CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+		if(pTaskBar && ::IsWindow(pTaskBar))
+		{
+			pTaskBar.ShowWindow(SW_SHOW);
+		}
+	}
 }
 //--------------------------------------------------------------
 //|

@@ -76,10 +76,12 @@ BOOL CLogFile::SampleLogUpdate(BOOL bReset)
 //---------------------------------------------------------------
 BOOL CLogFile::initLogFile()
 {
+	GAFileStream::IsExitFolder("\\NandFlash\\Water\\LogFiles");
 	SampleLogfilelen=BUFFSIZE_1024;
 	memset(SampleLogfile,0,SampleLogfilelen);
-	GAFileStream::CreateReadFile(_T("\\NandFlash\\Water\\CardlogSample.txt"), &SampleLogfile[0], SampleLogfilelen);
-	return TRUE;
+	if(GAFileStream::CreateReadFile(_T("\\NandFlash\\Water\\CardlogSample.txt"), &SampleLogfile[0], SampleLogfilelen))
+		return TRUE;
+	return FALSE;
 }
 //--------------------------------------------------------------
 //|

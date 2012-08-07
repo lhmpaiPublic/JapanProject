@@ -202,3 +202,23 @@ CString GAFileStream::XOREncryper(CString packet, CString secretkey)
 	}
 	return encryp;
 }
+BOOL GAFileStream::IsExitFolder(CString strPath)
+{
+	BOOL bFind = FALSE;
+
+	HANDLE hFile = INVALID_HANDLE_VALUE ;
+	WIN32_FIND_DATA FileData;
+
+	hFile = ::FindFirstFile((LPCTSTR)strPath, &FileData);
+
+	while(!bFind) 
+	{
+		if (FileData.dwFileAttributes == FILE_ATTRIBUTE_DIRECTORY)
+			return FALSE; // 폴더가 존재
+		else
+			CreateDirectory(strPath, NULL); // 폴더가 존재하지 않으므로 폴더 생성
+		bFind = !::FindNextFile(hFile,&FileData);
+	}
+	::FindClose(hFile);
+	return FALSE;
+}

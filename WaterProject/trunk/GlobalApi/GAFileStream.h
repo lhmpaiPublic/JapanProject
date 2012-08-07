@@ -24,5 +24,7 @@ public:
 	static BOOL DirectoryFileFind(CString filename, vecFileStreamString& filelist);
 	//암호화해서 저장
 	static CString XOREncryper(CString packet, CString secretkey);
+	//폴더생성
+	static BOOL IsExitFolder(CString strPath);
 };
 #endif// __GAFILESTREAM_B7A15A9D01DC403996FC45F7F92F52D3_H__

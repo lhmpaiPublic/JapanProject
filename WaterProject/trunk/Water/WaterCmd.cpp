@@ -93,6 +93,7 @@ CWaterCmdFormat::WaterErrorCode CWaterCmd::initWaterCtrl(LPVOID lpThreadParamete
 		CmdEventThread.Create(EventThreadProcess, (LPVOID)this);
 		RespEvent.Create();
 		EventRespEvent.Create();
+		ErrorCode = CWaterCmdFormat::Any_Ok;
 	}
 	return ErrorCode;
 }

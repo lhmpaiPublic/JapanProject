@@ -59,6 +59,10 @@ void __cdecl CDebugDlg::WriteDebug(__in_z __format_string const TCHAR * _Format,
 }
 void CDebugDlg::ShowDebug()
 {
+	if(debug==NULL)
+	{
+		return;
+	}
 	if(debug->nCmdShow == SW_SHOW)
 	{
 		debug->nCmdShow=SW_HIDE;
