@@ -147,11 +147,11 @@ void CManuSelectDlg::OnLButtonDown(UINT nFlags, CPoint point)
 	{
 		CDebugDlg::ShowDebug();
 		// Hide the task bar
-		CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
-		if(pTaskBar && ::IsWindow(pTaskBar))
-		{
-			pTaskBar.ShowWindow(SW_SHOW);
-		}
+// 		CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+// 		if(pTaskBar && ::IsWindow(pTaskBar))
+// 		{
+// 			pTaskBar.ShowWindow(SW_SHOW);
+// 		}
 	}
 }
 //--------------------------------------------------------------
@@ -271,5 +271,6 @@ void CManuSelectDlg::DrawAnimation()
 //---------------------------------------------------------------
 DWORD CManuSelectDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

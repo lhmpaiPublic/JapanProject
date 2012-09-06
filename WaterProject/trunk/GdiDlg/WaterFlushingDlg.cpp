@@ -217,5 +217,6 @@ void CWaterFlushingDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CWaterFlushingDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

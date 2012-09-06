@@ -226,5 +226,6 @@ void CPointcheckCardChargeDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CPointcheckCardChargeDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

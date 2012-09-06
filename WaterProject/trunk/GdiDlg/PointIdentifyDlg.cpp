@@ -220,5 +220,6 @@ void CPointIdentifyDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CPointIdentifyDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

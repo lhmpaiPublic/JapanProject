@@ -215,5 +215,6 @@ void CChargeCancelCompleteDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CChargeCancelCompleteDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

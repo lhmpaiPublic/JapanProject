@@ -148,7 +148,7 @@ void CContainerSetDlg::Show(int nCmdShow, int _startImage)
 			AniSelectNum=_startImage;
 		}
 		//창 생성 타임
-		//dwDlgActiveTime=GetTickCount();
+		dwDlgActiveTime=GetTickCount();
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -215,5 +215,6 @@ void CContainerSetDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CContainerSetDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

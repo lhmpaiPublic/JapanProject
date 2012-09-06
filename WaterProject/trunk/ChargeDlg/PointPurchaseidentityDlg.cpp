@@ -10,7 +10,8 @@ bDestoryFlag(FALSE),
 AniSelectNum(0),
 hWnd(NULL),
 ShowWin(SW_HIDE),
-dwDlgActiveTime(0)
+dwDlgActiveTime(0),
+bDecide(0)
 {
 
 }
@@ -193,6 +194,14 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 	case IDC_ZBTN_POINTPURCHASEIDENTITY_9:
 		{
 			if(nID==IDC_ZBTN_POINTPURCHASEIDENTITY_0&&chargelen==0) break;
+			if(bDecide)
+			{
+				chargelen=0;
+				ChargeShare.PurchasePoint=_T("0");
+				//
+				cardcharge.EnableWindow(FALSE);
+				bDecide=FALSE;
+			}
 			if((chargelen<MAXLEN_MAXMONEY))
 			{
 				chargemoney[chargelen++]=(nID-IDC_ZBTN_POINTPURCHASEIDENTITY_0)+0x30;
@@ -218,6 +227,7 @@ void CPointPurchaseidentityDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, 
 			ChargeShare.PurchaseMoney= HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
 			ChargeShare.PurchasePoint= HCTypeChanger::byteTostringValueback(chargemoney, chargelen);
 			//
+			bDecide=TRUE;
 			cardcharge.EnableWindow(TRUE);
 			InvalidateRect(NULL);
 			//InvalidateRect를 강제로 바로 실행 하기 위해존제..
@@ -283,6 +293,7 @@ void CPointPurchaseidentityDlg::Show(int nCmdShow, int _startImage)
 		//dwDlgActiveTime=GetTickCount();
 		//
 		cardcharge.EnableWindow(FALSE);
+		bDecide=FALSE;
 	}
 	else if(nCmdShow==SW_HIDE && ShowWin != SW_HIDE)
 	{
@@ -349,5 +360,6 @@ void CPointPurchaseidentityDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CPointPurchaseidentityDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

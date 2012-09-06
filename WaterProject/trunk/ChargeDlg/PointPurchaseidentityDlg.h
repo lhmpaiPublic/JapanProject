@@ -57,6 +57,8 @@ class CPointPurchaseidentityDlg : public CDialogImpl<CPointPurchaseidentityDlg>,
 	int chargelen;
 	//창이 활성화 타임
 	DWORD dwDlgActiveTime;
+	//확정
+	BOOL bDecide;
 public:
 	//이미지
 	static enum BackgrandSelect{

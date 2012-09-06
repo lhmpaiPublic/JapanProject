@@ -192,5 +192,6 @@ void CCardDetectDlg::DrawAnimation()
 //---------------------------------------------------------------
 DWORD CCardDetectDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

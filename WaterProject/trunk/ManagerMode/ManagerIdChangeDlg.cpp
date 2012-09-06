@@ -399,5 +399,6 @@ void CManagerIdChangeDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CManagerIdChangeDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

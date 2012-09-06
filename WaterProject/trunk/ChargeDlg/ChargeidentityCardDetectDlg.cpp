@@ -192,5 +192,6 @@ void CChargeidentityCardDetectDlg::DrawAnimation()
 //---------------------------------------------------------------
 DWORD CChargeidentityCardDetectDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

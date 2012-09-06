@@ -16,6 +16,7 @@ BOOL CMainDlg::OnIdle()
 
 LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
+	ShowCursor(FALSE);
 	// center the dialog on the screen
 	CenterWindow();
 

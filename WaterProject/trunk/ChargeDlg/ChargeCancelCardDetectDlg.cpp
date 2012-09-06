@@ -192,5 +192,6 @@ void CChargeCancelCardDetectDlg::DrawAnimation()
 //---------------------------------------------------------------
 DWORD CChargeCancelCardDetectDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

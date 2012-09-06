@@ -225,5 +225,6 @@ void CChargeTotalPointDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CChargeTotalPointDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

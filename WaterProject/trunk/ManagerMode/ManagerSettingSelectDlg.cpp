@@ -210,5 +210,6 @@ void CManagerSettingSelectDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CManagerSettingSelectDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

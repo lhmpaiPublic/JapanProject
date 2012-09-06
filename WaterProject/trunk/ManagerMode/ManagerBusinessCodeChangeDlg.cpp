@@ -445,5 +445,6 @@ void CManagerBusinessCodeChangeDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CManagerBusinessCodeChangeDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

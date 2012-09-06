@@ -192,5 +192,6 @@ void CPointcheckCardDetectDlg::DrawAnimation()
 //---------------------------------------------------------------
 DWORD CPointcheckCardDetectDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

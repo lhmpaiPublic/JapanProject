@@ -225,5 +225,6 @@ void CRollbackChargeidentityDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CRollbackChargeidentityDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }

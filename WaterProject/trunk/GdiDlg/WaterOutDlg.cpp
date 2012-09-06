@@ -217,5 +217,6 @@ void CWaterOutDlg::DrawWhiteText(CDC* pDC)
 //---------------------------------------------------------------
 DWORD CWaterOutDlg::GetCreateTime()
 {
-	return 0;
+	//창 생성 타임
+	return	dwDlgActiveTime;
 }
