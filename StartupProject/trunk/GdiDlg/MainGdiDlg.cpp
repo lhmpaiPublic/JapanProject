@@ -1,6 +1,7 @@
 #include "stdAfx.h"
 #include "MainGdiDlg.h"
 #include <imaging.h>
+
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -8,6 +9,9 @@
 //---------------------------------------------------------------
 //스래드 타임아웃
 #define THREAD_LOOPTIME 1000
+
+//실행파일 경로
+CString CMainGdiDlg::ExeLocalPath=_T("");
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -45,6 +49,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	hWnd = _hWnd;
 	//========================================
 	SetWindowPos(hWnd, NULL, 0, 0, 0, 0, 0);
+
 	PostMessage(hWnd, WM_MAINDLGCALLMSG, 0, 0);
 }
 //--------------------------------------------------------------
@@ -133,35 +138,41 @@ BOOL CMainGdiDlg::MainDlgCallMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 	{
 	case WM_MAINDLGCALLMSG:
 		{
-			if(ActiveExe(_T("\\NandFlash\\Water\\JapanWater.exe")))
-				_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
-			else
-				_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\error.wav"));
+
+			BOOL b = FALSE;
+			TCHAR ModuleName[MAX_PATH];
+			memset(&ModuleName[0], 0, MAX_PATH*sizeof(TCHAR));
+			GetModuleFileName(NULL, &ModuleName[0], MAX_PATH);
+			TCHAR* point = _tcsrchr(ModuleName, _T('.'));
+			_tcscpy_s(point, MAX_PATH - _tcslen(ModuleName), _T("_info.txt"));
+			vecFileStreamString ExeInfo;
+			if(GAFileStream::CreateLineReadFile(ModuleName, ExeInfo))
+			{
+				point = _tcsrchr(ModuleName, _T('\\'));
+				_tcscpy_s(point, MAX_PATH - _tcslen(ModuleName), _T("\\\0"));
+
+				vector<CString> posToken;
+				HCTypeChanger::Tokenize(ExeInfo[0].GetBuffer(0), posToken);
+				for (int i = 0; i < (int)posToken.size(); i++)
+				{
+					ExeLocalPath = _T("");
+					ExeLocalPath = ModuleName+posToken[i];
+					b = HCExecuter::ActiveExe(ExeLocalPath);
+					if(b)
+					{
+						_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
+					}
+					else
+					{
+						_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\error.wav"));
+					}
+					Sleep(1000);
+				}
+			}
 			WPARAM wparam = MAKEWPARAM(IDOK,IDOK);
 			PostMessage(hWnd, WM_COMMAND, wparam, 0);
 		}
 		break;
 	}
 	return b;
-}
-//--------------------------------------------------------------
-//|
-//|실행파일을 실행 시키고, bExitCode 코드 FALSE 면 실행시키고 빠져나가고, TRUE이면 종료할 때까지 기다린다
-//|
-//---------------------------------------------------------------
-BOOL CMainGdiDlg::ActiveExe(LPCTSTR ex)
-{
-	static PROCESS_INFORMATION pi;
-	DWORD dwCreationFlags = 0;
-	BOOL b=CreateProcess(ex, _T(""), NULL, NULL, FALSE, dwCreationFlags, NULL,NULL, NULL, &pi);
-	if(b) 
-	{
-		WaitForSingleObject(pi.hProcess, 2000);
-		if(pi.hProcess)
-			CloseHandle( pi.hProcess );
-		if(pi.hThread)
-			CloseHandle( pi.hThread );
-		return TRUE;
-	}			
-	return FALSE;
 }

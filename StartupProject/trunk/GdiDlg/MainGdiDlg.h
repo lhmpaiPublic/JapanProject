@@ -14,6 +14,7 @@ class CMainGdiDlg
 {
 	
 public:
+	static CString ExeLocalPath;
 	//생성자
 	CMainGdiDlg();
 	//소멸자
@@ -51,7 +52,6 @@ public:
 	//======================================================//
 	void DrawWhiteText(CDC* pDC, CRect textrc, CString text);
 
-	BOOL ActiveExe(LPCTSTR ex);
 	//=======================================================//
 	//======================================================//
 	//			변수

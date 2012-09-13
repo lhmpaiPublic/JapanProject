@@ -388,3 +388,20 @@ BOOL  HCTypeChanger::long64tobyte(LONG64 long64data, byte* strdata, int strdatal
 	sprintf_s((char*)strdata, strdatalen, "06%d", long64data);
 	return TRUE;
 }
+//--------------------------------------------------------------
+//|
+//|스트링 구분자로 스트링을 분류하여 CString로 넘긴다 vector
+//|
+//---------------------------------------------------------------
+void HCTypeChanger::Tokenize(const tstring& str, vector<CString>& tokens, const tstring& delimiters)
+{
+	//맨 첫 글자가 구분자인 경우 무시
+	tstring::size_type lastPos = str.find_first_not_of(delimiters,0);
+	tstring::size_type pos = str.find_first_of(delimiters, lastPos);
+	while(tstring::npos!=pos||tstring::npos!=lastPos)
+	{
+		tokens.push_back((str.substr(lastPos, pos-lastPos)).c_str());
+		lastPos = str.find_first_not_of(delimiters, pos);
+		pos=str.find_first_of(delimiters, lastPos);
+	}
+}

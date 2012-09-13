@@ -8,9 +8,9 @@
 
 
 #ifdef _UNICODE
-#define tstring wstring
+#define tstring std::wstring
 #else
-#define tstring string
+#define tstring std::string
 #endif 
 
 class HCTypeChanger
@@ -67,5 +67,8 @@ public:
 	//Long64 string로
 	static BOOL  long64tostring(LONG64 long64data, CString& strdata);
 	static BOOL  long64tobyte(LONG64 long64data, byte* strdata, int strdatalen);
+
+	//STL 알고리즘으로 ,(콤마)로 스트링을 분리하여 넘긴다
+	static void Tokenize(const tstring& str, vector<CString>& tokens, const tstring& delimiters=_T(","));
 };
 #endif// __HCTYPECHANGER_B7A15A9D01DC403996FC45F7F92F52D3_H__
