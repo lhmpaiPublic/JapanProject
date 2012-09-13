@@ -8,6 +8,7 @@ class CMainDlg : public CDialogImpl<CMainDlg>, public CUpdateUI<CMainDlg>,
 		public CMessageFilter, public CIdleHandler
 {
 	CMainGdiDlg maingdi;
+	int TaskbarShow;
 public:
 	enum { IDD = IDD_MAINDLG };
 
@@ -27,6 +28,7 @@ public:
 		MESSAGE_HANDLER(WM_WATERERRORPOP, OnWaterErrorPopEvent)
 		MESSAGE_HANDLER(WM_DLGACTIVEMSG, OnDlgActiveMsgEvent)
 		MESSAGE_HANDLER(WM_CHARGEERRORPOP, OnChargeErrorPopEvent)
+		MESSAGE_HANDLER(WM_TASKBARSETEVENT, OnTaskbarSetEvent)
 		MSG_WM_ERASEBKGND(OnEraseBkgnd)
 		MSG_WM_PAINT(OnPaint)
 		REFLECT_NOTIFICATIONS()
@@ -71,4 +73,6 @@ public:
 	LRESULT OnChargeErrorPopEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//
 	LRESULT OnDlgActiveMsgEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	//Task bar Set Event
+	LRESULT OnTaskbarSetEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 };

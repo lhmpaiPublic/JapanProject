@@ -59,12 +59,6 @@ void CMainGdiDlg::Release()
 	//
 	if(backimage)
 		backimage.DeleteObject();
-	// Hide the task bar
-// 	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
-// 	if(pTaskBar && ::IsWindow(pTaskBar))
-// 	{
-// 		pTaskBar.ShowWindow(SW_SHOW);
-// 	}
 	if(dlgWater.IsEmpty()==FALSE)
 	{
 		POSITION pos = dlgWater.GetStartPosition();
@@ -92,14 +86,12 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	// HWND 저장
 	//========================================
 	hWnd = _hWnd;
+
+	// 
+	PostMessage(_hWnd, WM_TASKBARSETEVENT, 1, 0);
 	//========================================
 	//디버그 생성
 // 	CDebugDlg::WriteDebug(_T("debug start"));
-// 	CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
-// 	if(pTaskBar && ::IsWindow(pTaskBar))
-// 	{
-// 		pTaskBar.ShowWindow(SW_HIDE);
-// 	}
 	//배경 이미지
 	_GARes::ImageLoad(GetModuleHandle(NULL),IDB_DLGBACK_BUTTONTOUCH_01,_T("PNG"), backimage);
 	BITMAP bitmap;
@@ -312,6 +304,8 @@ static int looptemp = 0;
 static int loopchargetemp = 0;
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
+	// 
+	PostMessage(hWnd, WM_TASKBARSETEVENT, 1, 0);
 	_GASOUND::SoundPlay(_T("\\NandFlash\\Water\\button.wav"));
 	BOOL b=TRUE;
 	switch(nID)
@@ -374,8 +368,11 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	case IDC_CONTAINERSETCARDDETECTDLGBTN_BACKGO:
 		{
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgwaterquantityselect;
-			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+// 			dlgWater[ActiveDlg]->Show(SW_HIDE);
+// 			ActiveDlg = dlgwaterquantityselect;
+// 			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
 		}break;
 	case IDC_CONTAINERSETDLGBTN_GETWATERBUTTON:
 		{
@@ -412,12 +409,12 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		}break;
 	case IDC_POINTIDENTIFYDLGBTN_BUYTHIS:
 		{
-// 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-// 			ActiveDlg = dlgmanuselect;
-// 			dlgWater[dlgmanuselect]->Show(SW_SHOW);
 			dlgWater[ActiveDlg]->Show(SW_HIDE);
-			ActiveDlg = dlgwaterquantityselect;
-			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
+			ActiveDlg = dlgmanuselect;
+			dlgWater[dlgmanuselect]->Show(SW_SHOW);
+// 			dlgWater[ActiveDlg]->Show(SW_HIDE);
+// 			ActiveDlg = dlgwaterquantityselect;
+// 			dlgWater[dlgwaterquantityselect]->Show(SW_SHOW);
 		}break;
 	case IDC_POINTIDENTIFYDLGBTN_NOTBUYCLOSE:
 		{

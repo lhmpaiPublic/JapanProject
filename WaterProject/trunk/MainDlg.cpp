@@ -59,6 +59,16 @@ LRESULT CMainDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/,
 	//|디버그 출력 창을 제일 나중에 종료한다
 	//|==================================================
 	CDebugDlg::ReleaseDebug();
+	if(TaskbarShow != SW_SHOW)
+	{
+		// Hide the task bar
+		CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+		if(pTaskBar && ::IsWindow(pTaskBar))
+		{
+			TaskbarShow = SW_SHOW;
+			pTaskBar.ShowWindow(SW_SHOW);
+		}
+	}
 	return 0;
 }
 LRESULT CMainDlg::OnOK(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -160,5 +170,58 @@ LRESULT CMainDlg::OnChargeErrorPopEvent(UINT uMsg, WPARAM wParam, LPARAM /*lPara
 {
 	if(maingdi.ChargeErrorPopMessage(uMsg,wParam)==FALSE)
 		SetMsgHandled(FALSE);
+	return S_OK;
+}
+//--------------------------------------------------------------
+//|
+//|Task bar Set Event
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnTaskbarSetEvent(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	switch (wParam)
+	{
+	case 0:
+		{
+			switch (TaskbarShow)
+			{
+			case SW_HIDE:
+				{
+					// Hide the task bar
+					CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+					if(pTaskBar && ::IsWindow(pTaskBar))
+					{
+						TaskbarShow = SW_SHOW;
+						pTaskBar.ShowWindow(TaskbarShow);
+					}
+				}
+				break;
+			case SW_SHOW:
+				{
+					// Hide the task bar
+					CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+					if(pTaskBar && ::IsWindow(pTaskBar))
+					{
+						TaskbarShow = SW_HIDE;
+						pTaskBar.ShowWindow(TaskbarShow);
+					}
+				}
+				break;
+			}
+		}break;
+	case 1:
+		{
+			if(TaskbarShow != SW_HIDE)
+			{
+				// Hide the task bar
+				CWindow pTaskBar = ::FindWindow(_T("HHTaskBar"), _T(""));
+				if(pTaskBar && ::IsWindow(pTaskBar))
+				{
+					TaskbarShow = SW_HIDE;
+					pTaskBar.ShowWindow(SW_HIDE);
+				}
+			}
+		}break;
+	}
 	return S_OK;
 }
