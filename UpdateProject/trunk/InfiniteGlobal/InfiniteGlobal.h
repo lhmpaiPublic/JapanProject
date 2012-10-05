@@ -15,4 +15,7 @@
 
 #define WM_MAINDLGCALLMSG WM_USER+11
 
+//자신의 파일 이름
+extern CString MyName;
+
 #endif //__INFINITEGLOBAL_B7A15A9D01DC403996FC45F7F92F52D3_H__

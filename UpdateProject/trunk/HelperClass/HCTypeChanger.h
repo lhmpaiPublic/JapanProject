@@ -61,6 +61,8 @@ public:
 	static LPCTSTR FindChars(LPCTSTR p1, LPCTSTR p2);
 	//byte배열에서 길이 만큼의 스트링을 리턴한다
 	static CString byteTostringValue(byte* data, int len) ;
+	//
+	static CString decode_utf8(LPCSTR utf8str);
 
 	//string Long64로
 	static BOOL  stringtolong64(CString strdata, LONG64& long64data);

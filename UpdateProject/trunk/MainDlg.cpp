@@ -3,7 +3,9 @@
 /////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
+#include "xml/MSXmlParser.h"
 #include "MainDlg.h"
+CString MyName=_T("");
 BOOL CMainDlg::PreTranslateMessage(MSG* pMsg)
 {
 	return CWindow::IsDialogMessage(pMsg);
@@ -19,6 +21,8 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	// center the dialog on the screen
 	CenterWindow();
 
+	//윈도우 이름 등록
+	SetWindowText(MyName);
 	//CDebugDlg::GetDebug();
 	// set icons
 	HICON hIcon = AtlLoadIconImage(IDR_MAINFRAME, LR_DEFAULTCOLOR, ::GetSystemMetrics(SM_CXICON), ::GetSystemMetrics(SM_CYICON));

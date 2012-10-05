@@ -1,4 +1,5 @@
 #include "stdAfx.h"
+#include "../xml/MSXmlParser.h"
 #include "MainGdiDlg.h"
 #include <imaging.h>
 

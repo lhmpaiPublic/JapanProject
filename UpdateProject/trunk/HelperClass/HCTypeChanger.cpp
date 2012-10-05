@@ -405,3 +405,15 @@ void HCTypeChanger::Tokenize(const tstring& str, vector<CString>& tokens, const 
 		pos=str.find_first_of(delimiters, lastPos);
 	}
 }
+/////////////////////////////////////////////////////////////////////
+//UTF-8 -> Ansi
+CString HCTypeChanger::decode_utf8(LPCSTR utf8str)
+{
+	int size = MultiByteToWideChar(CP_UTF8, 0, utf8str, -1, NULL, 0);
+	LPWSTR wStr = new WCHAR[size];
+	MultiByteToWideChar(CP_UTF8, 0, utf8str, -1, wStr, size);
+	USES_CONVERSION;
+	CString str = W2CT(wStr);
+	delete[] wStr;
+	return str;
+}

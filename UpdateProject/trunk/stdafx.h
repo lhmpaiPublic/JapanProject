@@ -40,6 +40,7 @@ using std::queue;
 using std::deque;
 using std::allocator;
 
+#include <wininet.h>
 
 //Àü¿ª
 #include "InfiniteGlobal/InfiniteGlobal.h"

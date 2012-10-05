@@ -202,3 +202,16 @@ CString GAFileStream::XOREncryper(CString packet, CString secretkey)
 	}
 	return encryp;
 }
+//--------------------------------------------------------------
+//|
+//|에러 파일 출력 전역함수
+//|
+//---------------------------------------------------------------
+void GAFileStream::ErrorWriteFile(CString ErrorString)
+{
+	COleDateTime dateTime;
+	dateTime = COleDateTime::GetCurrentTime();
+	CString strtime=_T("");
+	strtime.Format(_T("%s>> 날짜 : %d-%02d-%02d, 시간 : %02d시 %02d분 %02d초\r\n"),ErrorString, dateTime.GetYear(), dateTime.GetMonth(), dateTime.GetDay(), dateTime.GetHour(), dateTime.GetMinute(), dateTime.GetSecond());
+	GAFileStream::CreateWriteFile(MyName+_T(".log"),(BYTE*)strtime.GetBuffer(0), strtime.GetLength(), FILE_END);
+}

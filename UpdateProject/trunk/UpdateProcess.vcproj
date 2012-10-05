@@ -399,10 +399,6 @@
 				>
 			</File>
 			<File
-				RelativePath=".\UpdateProcess.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\stdafx.cpp"
 				>
 				<FileConfiguration
@@ -437,6 +433,10 @@
 						UsePrecompiledHeader="1"
 					/>
 				</FileConfiguration>
+			</File>
+			<File
+				RelativePath=".\UpdateProcess.cpp"
+				>
 			</File>
 		</Filter>
 		<Filter
@@ -821,6 +821,46 @@
 				>
 				<File
 					RelativePath=".\WinceIni\WinceIni.h"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="XML"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\XML\MSXmlParser.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\XML\MSXmlParser.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="HttpClient"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\HttpClient\HttpApi.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\HttpClient\HttpApi.cpp"
 					>
 				</File>
 			</Filter>

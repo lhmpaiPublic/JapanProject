@@ -27,7 +27,7 @@ HCExecuter::~HCExecuter(void)
 //---------------------------------------------------------------
 BOOL HCExecuter::RunProgram(LPCTSTR lpszImageName)
 {
-	UpdateProcessINFO si;	
+	STARTUPINFO si;	
 	PROCESS_INFORMATION pi;
 	ZeroMemory( &si, sizeof(si) );
 	si.cb = sizeof(si);
