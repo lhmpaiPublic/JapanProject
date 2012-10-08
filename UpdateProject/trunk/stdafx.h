@@ -41,6 +41,7 @@ using std::deque;
 using std::allocator;
 
 #include <wininet.h>
+#include <MsXml2.h>
 
 //전역
 #include "InfiniteGlobal/InfiniteGlobal.h"
@@ -65,6 +66,10 @@ using std::allocator;
 //Edit 슈퍼 클래싱 클래스
 #include "SubEdit/SubEdit.h"
 #include "Serial/Serial.h"
+
+#include "xml/MSXmlParser.h"
+#include "HttpClient/HttpApi.h"
+
 //ini파일 
 #include "WinceIni/WinceIni.h"
 //

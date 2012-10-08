@@ -26,5 +26,21 @@ public:
 	static CString XOREncryper(CString packet, CString secretkey);
 	//에러 파일 출력 전역함수
 	static void ErrorWriteFile(CString ErrorString);
+
+
+	//
+	static BOOL FileMove(LPCTSTR lpExistingFileName, LPCTSTR lpNewFileName);
+
+	static BOOL FileDelete(LPCTSTR lpFileName);
+
+	static BOOL FileExist(LPCTSTR lpPathName);
+
+	static BOOL FolderExist(LPCTSTR lpPathName);
+
+	static BOOL FolderMake(LPCTSTR lpPathName);
+	//
+	static BOOL PathStripPath(CString& lpPathName);
+	//
+	static BOOL PathAppend(LPTSTR pszPath, LPCTSTR pMore);
 };
 #endif// __GAFILESTREAM_B7A15A9D01DC403996FC45F7F92F52D3_H__

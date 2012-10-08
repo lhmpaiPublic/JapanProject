@@ -2,8 +2,8 @@
 //
 
 #include "stdafx.h"
-#include "xml/MSXmlParser.h"
 #include "MainDlg.h"
+#include <Shlwapi.h>
 
 CAppModule _Module;
 
@@ -31,17 +31,17 @@ int Run(LPTSTR /*lpstrCmdLine*/ = NULL, int nCmdShow = SW_SHOWNORMAL)
 int WINAPI _tWinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/, LPTSTR lpstrCmdLine, int nCmdShow)
 {
 	//윈도우 이름을 자신의 실행파일 이름으로 한다
-// 	TCHAR ModuleName[MAX_PATH];
-// 	memset(&ModuleName[0], 0, MAX_PATH*sizeof(TCHAR));
-// 	GetModuleFileName(NULL, &ModuleName[0], MAX_PATH);
-// 	//파일의 경로(path)를 지워준다
-// 	PathStripPath(ModuleName);
-// 	MyName = ModuleName;
-// 	HWND tohwnd=FindWindow(NULL, MyName);
-// 	if(tohwnd)
-// 	{
-// 		return FALSE;
-// 	}
+	TCHAR ModuleName[MAX_PATH];
+	memset(&ModuleName[0], 0, MAX_PATH*sizeof(TCHAR));
+	GetModuleFileName(NULL, &ModuleName[0], MAX_PATH);
+	MyName = ModuleName;
+	//파일의 경로(path)를 지워준다
+	GAFileStream::PathStripPath(MyName);
+	HWND tohwnd=FindWindow(NULL, MyName);
+	if(tohwnd)
+	{
+		return FALSE;
+	}
 	int nRet;
 	HRESULT hRes = ::CoInitializeEx(NULL, COINIT_MULTITHREADED);
 	ATLASSERT(SUCCEEDED(hRes));

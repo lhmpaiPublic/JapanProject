@@ -202,6 +202,7 @@ CString GAFileStream::XOREncryper(CString packet, CString secretkey)
 	}
 	return encryp;
 }
+
 //--------------------------------------------------------------
 //|
 //|에러 파일 출력 전역함수
@@ -214,4 +215,114 @@ void GAFileStream::ErrorWriteFile(CString ErrorString)
 	CString strtime=_T("");
 	strtime.Format(_T("%s>> 날짜 : %d-%02d-%02d, 시간 : %02d시 %02d분 %02d초\r\n"),ErrorString, dateTime.GetYear(), dateTime.GetMonth(), dateTime.GetDay(), dateTime.GetHour(), dateTime.GetMinute(), dateTime.GetSecond());
 	GAFileStream::CreateWriteFile(MyName+_T(".log"),(BYTE*)strtime.GetBuffer(0), strtime.GetLength(), FILE_END);
+}
+
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+
+BOOL GAFileStream::FileMove(LPCTSTR lpExistingFileName, LPCTSTR lpNewFileName)
+{
+	if(FileExist(lpExistingFileName) && FileExist(lpNewFileName))
+	{
+		DeleteFile(lpNewFileName);
+	}
+	return MoveFile(lpExistingFileName, lpNewFileName);
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+
+BOOL GAFileStream::FileDelete(LPCTSTR lpFileName)
+{
+	if(FileExist(lpFileName))
+	{
+		return DeleteFile(lpFileName);
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|//파일이 존재하는지 여부를 검사
+//|
+//---------------------------------------------------------------
+
+BOOL GAFileStream::FileExist(LPCTSTR lpPathName)
+{
+	if(lpPathName == NULL)
+		return FALSE;
+	DWORD attr = ::GetFileAttributes(lpPathName);
+	if(attr != 0xFFFFFFFFL)
+	{
+		return ((attr & FILE_ATTRIBUTE_DIRECTORY)==0);
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|//폴더가 존재하는지 여부를 검사
+//|
+//---------------------------------------------------------------
+
+BOOL GAFileStream::FolderExist(LPCTSTR lpPathName)
+{
+	if(lpPathName == NULL)
+		return FALSE;
+	DWORD attr = ::GetFileAttributes(lpPathName);
+	if(attr != 0xFFFFFFFFL)
+	{
+		return ((attr & FILE_ATTRIBUTE_DIRECTORY)!=0);
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|//폴더생성
+//|
+//---------------------------------------------------------------
+BOOL GAFileStream::FolderMake(LPCTSTR lpPathName)
+{
+	if(FolderExist(lpPathName)==FALSE)
+	{
+		return CreateDirectory(lpPathName,NULL);
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|//
+//|
+//---------------------------------------------------------------
+BOOL GAFileStream::PathStripPath(CString& lpPathName)
+{
+	CString str = lpPathName;
+	lpPathName = str.Mid(str.ReverseFind(_T('\\'))+1);
+	return TRUE; 
+}
+//--------------------------------------------------------------
+//|
+//|//
+//|
+//---------------------------------------------------------------
+BOOL GAFileStream::PathAppend(LPTSTR pszPath, LPCTSTR pMore)
+{
+	int len = _tcslen(pszPath);
+	if(pszPath[len-1]==_T('\\'))
+	{
+		_tcscpy_s(&pszPath[len], MAX_PATH-len, pMore);	
+	}
+	else if(len>0)
+	{
+		pszPath[len]=_T('\\');
+		_tcscpy_s(&pszPath[len+1], MAX_PATH-(len+1), pMore);	
+	}
+	else
+	{
+		_tcscpy_s(&pszPath[0], MAX_PATH, pMore);	
+	}
+	return TRUE; 
 }

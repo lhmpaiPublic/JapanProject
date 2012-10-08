@@ -1,9 +1,6 @@
 // MSXmlParser.cpp
 
 #include "stdafx.h"
-#include <MsXml2.h>
-#include "MSXmlParser.h"
-#include "../HttpClient/HttpApi.h"
 
 //--------------------------------------------------------------
 //|

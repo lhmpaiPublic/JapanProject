@@ -472,6 +472,14 @@
 				RelativePath=".\UpdateProcess.rc"
 				>
 			</File>
+			<Filter
+				Name="BtnImg"
+				>
+				<File
+					RelativePath=".\res\BtnImag\install.png"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="GdiDlg"
@@ -711,6 +719,10 @@
 					RelativePath=".\HelperClass\HelperClass.h"
 					>
 				</File>
+				<File
+					RelativePath=".\HelperClass\ProcControler.h"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="Source Files"
@@ -725,6 +737,10 @@
 				</File>
 				<File
 					RelativePath=".\HelperClass\HCTypeChanger.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\HelperClass\ProcControler.cpp"
 					>
 				</File>
 			</Filter>

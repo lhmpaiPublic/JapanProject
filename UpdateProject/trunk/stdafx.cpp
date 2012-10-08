@@ -4,3 +4,4 @@
 
 #include "stdafx.h"
 #pragma comment(lib, "Wininet.lib")
+#pragma comment(lib, "ws2.lib")

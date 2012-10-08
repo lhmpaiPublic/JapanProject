@@ -3,7 +3,6 @@
 /////////////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
-#include "xml/MSXmlParser.h"
 #include "MainDlg.h"
 CString MyName=_T("");
 BOOL CMainDlg::PreTranslateMessage(MSG* pMsg)
