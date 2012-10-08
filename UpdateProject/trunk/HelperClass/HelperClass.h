@@ -9,4 +9,5 @@
 #include "HCTypeChanger.h"
 #include "HCRegister.h"
 #include "HCExecuter.h"
+#include "ProcControler.h"
 #endif //__HELPERCLASS_B7A15A9D01DC403996FC45F7F92F52D3_H__
