@@ -39,8 +39,10 @@ public:
 
 	static BOOL FolderMake(LPCTSTR lpPathName);
 	//
-	static BOOL PathStripPath(CString& lpPathName);
+	static CString PathStripPath(CString& lpPathName);
 	//
-	static BOOL PathAppend(LPTSTR pszPath, LPCTSTR pMore);
+	static LPTSTR PathAppend(LPTSTR pszPath,LPCTSTR pMore, int MaxPathlen=MAX_PATH);
+	//
+	static LPTSTR PathCombine(LPTSTR pszDest, LPCTSTR pszDir, LPCTSTR pszFile, int MaxDestlen=MAX_PATH);
 };
 #endif// __GAFILESTREAM_B7A15A9D01DC403996FC45F7F92F52D3_H__

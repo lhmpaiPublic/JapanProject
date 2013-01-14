@@ -316,7 +316,7 @@ void CMainGdiDlg::ProcCheckLoopFunction()
 		{
 			TCHAR ExcutePath[MAX_PATH];
 			memset(&ExcutePath[0], 0, MAX_PATH*sizeof(TCHAR));
-			//PathCombine(ExcutePath, ExeInfobase.exepath, ExeInfobase.exe);
+			GAFileStream::PathCombine(ExcutePath, ExeInfobase.exepath, ExeInfobase.exe);
 			ActiveExe(ExcutePath);
 			bPostMessage=FALSE;
 			updateflage = updateflage_normal;
@@ -560,7 +560,7 @@ BOOL CMainGdiDlg::initUpdate()
 			{
 				TCHAR Updatepath[MAX_PATH];
 				memset(&Updatepath[0], 0, MAX_PATH*sizeof(TCHAR));
-				//PathCombine(Updatepath, ExeLocalPath, nodeText);
+				GAFileStream::PathCombine(Updatepath, ExeLocalPath, nodeText);
 				ExeInfobase.exepath=Updatepath;
 			}
 			break;
@@ -590,7 +590,7 @@ BOOL CMainGdiDlg::initUpdate()
 							CMSXmlParser::GetNodeText(pNode, item);
 
 							memset(&DownloadPath[0], 0, MAX_PATH*sizeof(TCHAR));
-							//PathCombine(DownloadPath, ExeLocalPath, item);
+							GAFileStream::PathCombine(DownloadPath, ExeLocalPath, item);
 							if(i==0)
 							{
 								ExeInfobase.downloadfolder =  DownloadPath;
@@ -671,7 +671,7 @@ BOOL CMainGdiDlg::ReLoadUpdateFile()
 			{
 				TCHAR Updatepath[MAX_PATH];
 				memset(&Updatepath[0], 0, MAX_PATH*sizeof(TCHAR));
-				//PathCombine(Updatepath, ExeLocalPath, nodeText);
+				GAFileStream::PathCombine(Updatepath, ExeLocalPath, nodeText);
 				ExeInfobase.exepath=Updatepath;
 			}
 			break;
@@ -701,7 +701,7 @@ BOOL CMainGdiDlg::ReLoadUpdateFile()
 							CMSXmlParser::GetNodeText(pNode, item);
 
 							memset(&DownloadPath[0], 0, MAX_PATH*sizeof(TCHAR));
-							//PathCombine(DownloadPath, ExeLocalPath, item);
+							GAFileStream::PathCombine(DownloadPath, ExeLocalPath, item);
 							if(i==0)
 							{
 								ExeInfobase.downloadfolder =  DownloadPath;

@@ -297,32 +297,64 @@ BOOL GAFileStream::FolderMake(LPCTSTR lpPathName)
 //|//
 //|
 //---------------------------------------------------------------
-BOOL GAFileStream::PathStripPath(CString& lpPathName)
+CString GAFileStream::PathStripPath(CString& lpPathName)
 {
 	CString str = lpPathName;
-	lpPathName = str.Mid(str.ReverseFind(_T('\\'))+1);
-	return TRUE; 
+	int pos = str.ReverseFind(_T('\\'));
+	if(pos>0)
+	{
+		lpPathName = str.Mid(pos+1);
+	}
+	return lpPathName; 
 }
 //--------------------------------------------------------------
 //|
 //|//
 //|
 //---------------------------------------------------------------
-BOOL GAFileStream::PathAppend(LPTSTR pszPath, LPCTSTR pMore)
+LPTSTR GAFileStream::PathAppend(LPTSTR pszPath, LPCTSTR pMore, int MaxPathlen)
 {
 	int len = _tcslen(pszPath);
-	if(pszPath[len-1]==_T('\\'))
+	if(len>0 && pszPath[len-1]==_T('\\'))
 	{
-		_tcscpy_s(&pszPath[len], MAX_PATH-len, pMore);	
+		_tcscpy_s(&pszPath[len], MaxPathlen-len, pMore);	
 	}
 	else if(len>0)
 	{
 		pszPath[len]=_T('\\');
-		_tcscpy_s(&pszPath[len+1], MAX_PATH-(len+1), pMore);	
+		_tcscpy_s(&pszPath[len+1], MaxPathlen-(len+1), pMore);	
 	}
 	else
 	{
-		_tcscpy_s(&pszPath[0], MAX_PATH, pMore);	
+		memset(&pszPath[0], 0, MaxPathlen*sizeof(TCHAR));
+		_tcscpy_s(&pszPath[0], MaxPathlen, pMore);	
 	}
-	return TRUE; 
+	return pszPath; 
+}
+//--------------------------------------------------------------
+//|
+//|//
+//|
+//---------------------------------------------------------------
+LPTSTR GAFileStream::PathCombine(LPTSTR pszDest, LPCTSTR pszDir, LPCTSTR pszFile, int MaxDestlen)
+{
+	int dirlen =  _tcslen(pszDir);
+	int filelen =  _tcslen(pszFile);
+	memset(&pszDest[0], 0, MaxDestlen*sizeof(TCHAR));
+	if(dirlen>0 && pszDir[dirlen-1]==_T('\\'))
+	{
+		_tcscpy_s(&pszDest[0], MaxDestlen, pszDir);	
+		_tcscpy_s(&pszDest[dirlen], MaxDestlen-dirlen, pszFile);	
+	}
+	else if(dirlen>0)
+	{
+		_tcscpy_s(&pszDest[0], MaxDestlen, pszDir);	
+		pszDest[dirlen]=_T('\\');
+		_tcscpy_s(&pszDest[dirlen+1], MaxDestlen-(dirlen+1), pszFile);	
+	}
+	else  if(filelen>0)
+	{
+		_tcscpy_s(&pszDest[0], MaxDestlen, pszFile);	
+	}
+	return pszDest; 
 }
